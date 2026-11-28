@@ -485,13 +485,13 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 {prescriptions.slice(0, 5).map((rx, idx) => (
 <div key={idx} className="p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex justify-between items-center">
 <div className="flex items-center gap-4">
-<div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+<div className="w-10 h-10 bg-blue-50 ring-1 ring-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold">
 Rx
 </div>
 <div>
 <p className="font-bold text-slate-900">{rx.patient?.name || rx.patientId}</p>
 {rx.familyMemberId && familyNameById[rx.familyMemberId] && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyNameById[rx.familyMemberId]}</p>
+<p className="text-[11px] font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
 )}
 <p className="text-xs text-slate-500">{rx.prescriptions.join(', ')}</p>
 </div>
@@ -519,7 +519,7 @@ type="button"
 onClick={() => setExpiryFilter(f => f === 'expired' ? 'all' : 'expired')}
 className={cn(
 "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors",
-expiryFilter === 'expired' ? "bg-red-500 text-white" : "bg-red-50 text-red-600 hover:bg-red-100"
+expiryFilter === 'expired' ? "bg-red-100 text-red-600 ring-1 ring-red-200" : "bg-red-50 text-red-600 hover:bg-red-100"
 )}
 >
 <CalendarClock className="w-3.5 h-3.5" /> Expired ({expiryCounts.expired})
@@ -529,7 +529,7 @@ type="button"
 onClick={() => setExpiryFilter(f => f === 'soon' ? 'all' : 'soon')}
 className={cn(
 "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors",
-expiryFilter === 'soon' ? "bg-amber-500 text-white" : "bg-amber-50 text-amber-600 hover:bg-amber-100"
+expiryFilter === 'soon' ? "bg-amber-100 text-amber-700 ring-1 ring-amber-200" : "bg-amber-50 text-amber-600 hover:bg-amber-100"
 )}
 >
 <CalendarClock className="w-3.5 h-3.5" /> Expiring ≤{EXPIRY_WARNING_DAYS}d ({expiryCounts.soon})
@@ -539,7 +539,7 @@ type="button"
 onClick={() => setShowLowStockOnly(v => !v)}
 className={cn(
 "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors",
-showLowStockOnly ? "bg-red-500 text-white" : "bg-red-50 text-red-500 hover:bg-red-100"
+showLowStockOnly ? "bg-red-100 text-red-600 ring-1 ring-red-200" : "bg-red-50 text-red-500 hover:bg-red-100"
 )}
 >
 <AlertCircle className="w-3.5 h-3.5" /> Low Stock Only
@@ -578,13 +578,13 @@ return (
 <p className="text-base font-bold text-slate-900">{item.name}</p>
 <span className="inline-block mt-1 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] font-bold uppercase">{item.category || 'General'}</span>
 </div>
-<p className="text-lg font-black text-blue-600 shrink-0">₦{item.price.toLocaleString()}</p>
+<p className="text-lg font-bold text-blue-500 shrink-0">₦{item.price.toLocaleString()}</p>
 </div>
-{!item.priceVerified && <p className="text-xs font-bold uppercase text-amber-700">Price not confirmed</p>}
+{!item.priceVerified && <p className="text-xs font-bold uppercase text-amber-600">Price not confirmed</p>}
 <div className="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl px-3 py-2.5">
 <div>
 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Stock</p>
-<p className={cn("text-sm font-bold", (item.stock || 0) < 10 ? "text-red-600" : "text-slate-700")}>{item.stock || 0}</p>
+<p className={cn("text-sm font-bold", (item.stock || 0) < 10 ? "text-red-500" : "text-slate-700")}>{item.stock || 0}</p>
 </div>
 <div>
 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Billed</p>
@@ -592,25 +592,25 @@ return (
 </div>
 <div>
 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Expiry</p>
-<p className={cn("text-sm font-bold", ex.state === 'expired' ? "text-red-600" : ex.state === 'soon' ? "text-amber-700" : "text-slate-700")}>
+<p className={cn("text-sm font-bold", ex.state === 'expired' ? "text-red-500" : ex.state === 'soon' ? "text-amber-600" : "text-slate-700")}>
 {ex.state === 'none' ? 'Not set' : formatExpiry(item.expiryDate as string)}
 </p>
 </div>
 </div>
-{!item.stockVerified && <p className="text-xs font-bold uppercase text-amber-700">Count not confirmed</p>}
-{(item.oversoldUnits || 0) > 0 && <p className="text-xs font-bold uppercase text-red-600">{item.oversoldUnits} dispensed beyond stock</p>}
-{ex.state === 'expired' && <p className="text-xs font-bold uppercase text-red-600">Expired {Math.abs(ex.daysLeft as number)} day{Math.abs(ex.daysLeft as number) === 1 ? '' : 's'} ago</p>}
-{ex.state === 'soon' && <p className="text-xs font-bold uppercase text-amber-700">{ex.daysLeft === 0 ? 'Expires today' : `Expires in ${ex.daysLeft} day${ex.daysLeft === 1 ? '' : 's'}`}</p>}
+{!item.stockVerified && <p className="text-xs font-bold uppercase text-amber-600">Count not confirmed</p>}
+{(item.oversoldUnits || 0) > 0 && <p className="text-xs font-bold uppercase text-red-500">{item.oversoldUnits} dispensed beyond stock</p>}
+{ex.state === 'expired' && <p className="text-xs font-bold uppercase text-red-500">Expired {Math.abs(ex.daysLeft as number)} day{Math.abs(ex.daysLeft as number) === 1 ? '' : 's'} ago</p>}
+{ex.state === 'soon' && <p className="text-xs font-bold uppercase text-amber-600">{ex.daysLeft === 0 ? 'Expires today' : `Expires in ${ex.daysLeft} day${ex.daysLeft === 1 ? '' : 's'}`}</p>}
 <div className="flex gap-2">
 <button
 onClick={() => startEditDrug(item)}
-className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-blue-50 text-blue-700 font-bold text-sm active:bg-blue-100"
+className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 font-bold text-sm active:bg-blue-100"
 >
 <Edit className="w-4 h-4" /> Edit
 </button>
 <button
 onClick={() => handleDeleteDrug(item.id)}
-className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-red-50 text-red-700 font-bold text-sm active:bg-red-100"
+className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100 font-bold text-sm active:bg-red-100"
 >
 <Trash2 className="w-4 h-4" /> Delete
 </button>
@@ -628,7 +628,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 <div className="p-4 text-center border-t border-slate-100">
 <button
 onClick={() => setVisibleCount(c => c + INVENTORY_PAGE)}
-className="px-6 min-h-11 rounded-xl bg-blue-50 text-blue-700 font-bold text-sm hover:bg-blue-100"
+className="px-6 min-h-11 rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 font-bold text-sm hover:bg-blue-100"
 >
 Show more ({filteredInventory.length - visibleCount} left)
 </button>
@@ -674,14 +674,14 @@ busy={rxBusy}
 <div key={rx.id} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <div className="flex justify-between items-start mb-4">
 <div className="flex items-center gap-3">
-<div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+<div className="w-10 h-10 bg-blue-50 ring-1 ring-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold">
 {rx.patient?.name.charAt(0)}
 </div>
 <div>
 <p className="font-bold text-slate-900">{rx.patient?.name}</p>
 <p className="text-[11px] text-slate-400">{rx.patientId}</p>
 {rx.familyMemberId && familyNameById[rx.familyMemberId] && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyNameById[rx.familyMemberId]}</p>
+<p className="text-[11px] font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
 )}
 </div>
 </div>
@@ -690,7 +690,7 @@ busy={rxBusy}
 {rx.paymentStatus && (
 <span className={cn(
 "text-[11px] font-bold uppercase",
-rx.paymentStatus === 'paid' ? "text-green-600" : "text-yellow-600"
+rx.paymentStatus === 'paid' ? "text-green-500" : "text-amber-500"
 )}>
 {rx.paymentStatus}
 </span>
@@ -701,7 +701,7 @@ rx.paymentStatus === 'paid' ? "text-green-600" : "text-yellow-600"
 <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Prescriptions</p>
 <div className="flex flex-wrap gap-2">
 {rx.prescriptions.map((p, i) => (
-<span key={i} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-medium border border-blue-100">
+<span key={i} className="px-3 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-medium border border-blue-100">
 {p}
 </span>
 ))}
@@ -709,7 +709,7 @@ rx.paymentStatus === 'paid' ? "text-green-600" : "text-yellow-600"
 </div>
 <button 
 onClick={() => handleDispense(rx)}
-className="w-full mt-6 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all text-sm"
+className="w-full mt-6 py-3 bg-slate-700 text-white rounded-xl font-bold hover:bg-slate-600 transition-all text-sm"
 >
 Mark as Dispensed
 </button>
@@ -735,9 +735,9 @@ animate={{ opacity: 1, scale: 1 }}
 exit={{ opacity: 0, scale: 0.95 }}
 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto pb-safe"
 >
-<div className="p-6 border-b border-slate-100 bg-slate-900 text-white flex items-center justify-between">
+<div className="p-6 border-b border-slate-100 bg-slate-700 text-white flex items-center justify-between">
 <h3 className="font-bold flex items-center gap-2">
-<Pill className="w-5 h-5 text-blue-400" /> {editingDrug ? 'Edit Drug' : 'Add New Drug'}
+<Pill className="w-5 h-5 text-blue-300" /> {editingDrug ? 'Edit Drug' : 'Add New Drug'}
 </h3>
 <button onClick={() => { setIsAddingDrug(false); setEditingDrug(null); }} className="p-1 hover:bg-white/10 rounded-lg">
 <X className="w-5 h-5" />
