@@ -163,12 +163,12 @@ return (
 <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
 <div className="relative flex justify-between items-start">
 <div className="flex items-center gap-6">
-<div className="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center text-3xl font-black shadow-xl shadow-blue-900/20">
+<div className="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-xl shadow-blue-900/20">
 {patient.name.charAt(0)}
 </div>
 <div>
 <div className="flex items-center gap-3 mb-1">
-<h3 className="text-2xl font-black tracking-tight">{patient.name}</h3>
+<h3 className="text-2xl font-bold tracking-tight">{patient.name}</h3>
 <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-[11px] font-black rounded-full uppercase tracking-widest border border-blue-500/30">
 {patient.cardId}
 </span>

@@ -644,40 +644,40 @@ className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all
 <button
 type="button"
 onClick={() => { setQueueStatusFilter('pending'); setView('queue'); }}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-orange-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-orange-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600">
-<Clock className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-orange-50 ring-1 ring-orange-100 rounded-2xl flex items-center justify-center text-orange-500">
+<Clock className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Tests</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.pending}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.pending}</h4>
 </div>
 </button>
 <button
 type="button"
 onClick={() => { setQueueStatusFilter('completed'); setView('queue'); }}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-green-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-green-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600">
-<CheckCircle2 className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-50 ring-1 ring-green-100 rounded-2xl flex items-center justify-center text-green-500">
+<CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Completed</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.completed}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.completed}</h4>
 </div>
 </button>
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <div className="flex items-center justify-between mb-4">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center">
 <Beaker className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Today</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-3xl font-black text-slate-900">{stats.today}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.today}</h4>
 <div className="flex items-end gap-0.5 h-8">
 {last7DaysTests.map((d, i) => {
 const max = Math.max(...last7DaysTests.map(x => x.count), 1);

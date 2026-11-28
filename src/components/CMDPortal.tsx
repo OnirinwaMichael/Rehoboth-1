@@ -535,35 +535,35 @@ Add Staff
 {/* Overview stat cards */}
 {!showLogsOnly && !loading && (
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600">
-<ShieldCheck className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-purple-50 ring-1 ring-purple-100 rounded-2xl flex items-center justify-center text-purple-500">
+<ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Staff</p>
-<h4 className="text-3xl font-black text-slate-900">{staff.length}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{staff.length}</h4>
 </div>
 </div>
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600">
-<CheckCircle className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-50 ring-1 ring-green-100 rounded-2xl flex items-center justify-center text-green-500">
+<CheckCircle className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Active Staff</p>
-<h4 className="text-3xl font-black text-slate-900">{activeStaffCount}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{activeStaffCount}</h4>
 </div>
 </div>
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <div className="flex items-center justify-between mb-4">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center">
 <Activity className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Audit Activity</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-3xl font-black text-slate-900">{last7DaysAuditActivity[6]?.count ?? 0}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{last7DaysAuditActivity[6]?.count ?? 0}</h4>
 <div className="flex items-end gap-0.5 h-8">
 {last7DaysAuditActivity.map((d, i) => {
 const max = Math.max(...last7DaysAuditActivity.map(x => x.count), 1);
@@ -688,8 +688,8 @@ exit={{ opacity: 0, scale: 0.95 }}
 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-sm max-h-[92dvh] overflow-y-auto pb-safe"
 >
 <div className="p-6 text-center space-y-4">
-<div className="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto">
-<AlertTriangle className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-red-50 ring-1 ring-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto">
+<AlertTriangle className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <h3 className="text-xl font-bold text-slate-900">Confirm Removal</h3>

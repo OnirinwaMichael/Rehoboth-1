@@ -732,14 +732,14 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 >
 <div className="flex items-center justify-between mb-4">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-teal-50 ring-1 ring-teal-100 text-teal-500 flex items-center justify-center">
 <UsersIcon className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Patients</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-3xl font-black text-slate-900">{stats.total}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.total}</h4>
 <div className="flex items-end gap-0.5 h-8">
 {last7DaysRegistrations.map((d, i) => {
 const max = Math.max(...last7DaysRegistrations.map(x => x.count), 1);
@@ -760,14 +760,14 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 <button
 type="button"
 onClick={() => { setRegDay(format(new Date(), 'yyyy-MM-dd')); setView('registrations'); }}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-emerald-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-emerald-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600">
-<UserPlus className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-50 ring-1 ring-emerald-100 rounded-2xl flex items-center justify-center text-emerald-500">
+<UserPlus className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">New Today</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.today}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.today}</h4>
 </div>
 </button>
 <button
@@ -777,14 +777,14 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 >
 <div className="flex items-center justify-between mb-4">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-violet-50 ring-1 ring-violet-100 text-violet-500 flex items-center justify-center">
 <Calendar className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Today's Appts</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-3xl font-black text-slate-900">{stats.appointmentsToday}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.appointmentsToday}</h4>
 <div className="flex items-end gap-0.5 h-8">
 {last7DaysAppointments.map((d, i) => {
 const max = Math.max(...last7DaysAppointments.map(x => x.count), 1);
@@ -805,14 +805,14 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 <button
 type="button"
 onClick={() => onNavigate?.('Finance')}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-orange-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-orange-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 shrink-0 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600">
-<DollarSign className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-orange-50 ring-1 ring-orange-100 rounded-2xl flex items-center justify-center text-orange-500">
+<DollarSign className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div className="min-w-0">
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Bills</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.pendingBills}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.pendingBills}</h4>
 <p className="text-xs text-slate-400 mt-0.5">{stats.pendingBills === 1 ? 'patient owing' : 'patients owing'}</p>
 </div>
 </button>
@@ -863,7 +863,7 @@ strokeDashoffset={seg.dashoffset}
 ))}
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center">
-<span className="text-2xl font-black text-slate-900">{registeredPatients.length}</span>
+<span className="text-2xl font-bold text-slate-900">{registeredPatients.length}</span>
 <span className="text-[11px] text-slate-400 uppercase tracking-wider">Total</span>
 </div>
 </div>
@@ -1687,7 +1687,7 @@ animate={{ opacity: 1, scale: 1 }}
 exit={{ opacity: 0, scale: 0.95 }}
 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full max-h-[92dvh] overflow-y-auto pb-safe text-center space-y-6"
 >
-<div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto">
+<div className="w-20 h-20 bg-red-50 ring-1 ring-red-100 rounded-full flex items-center justify-center mx-auto">
 <Trash2 className="w-10 h-10 text-red-500" />
 </div>
 <div className="space-y-2">

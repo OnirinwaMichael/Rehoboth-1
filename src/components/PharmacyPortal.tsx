@@ -411,39 +411,39 @@ view === 'inventory' ? "bg-blue-600 text-white" : "bg-white text-slate-600 borde
 </div>
 {view === 'dashboard' ? (
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
-<Package className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-50 ring-1 ring-blue-100 rounded-2xl flex items-center justify-center text-blue-500">
+<Package className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Drugs</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.totalDrugs}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.totalDrugs}</h4>
 </div>
 </div>
 <button
 type="button"
 onClick={() => { setShowLowStockOnly(true); setView('inventory'); }}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-red-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-red-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-red-600">
-<AlertCircle className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-red-50 ring-1 ring-red-100 rounded-2xl flex items-center justify-center text-red-500">
+<AlertCircle className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Low Stock</p>
-<h4 className="text-3xl font-black text-slate-900">{stats.lowStock}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{stats.lowStock}</h4>
 </div>
 </button>
 <button
 type="button"
 onClick={() => setView('prescriptions')}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-green-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-green-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600">
-<TrendingUp className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-50 ring-1 ring-green-100 rounded-2xl flex items-center justify-center text-green-500">
+<TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Rx</p>
-<h4 className="text-3xl font-black text-slate-900">
+<h4 className="text-3xl font-bold text-slate-900">
 {stats.pendingPrescriptions + pendingRxGroups.length}
 </h4>
 </div>
@@ -451,14 +451,14 @@ className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 fle
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <div className="flex items-center justify-between mb-4">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-emerald-50 ring-1 ring-emerald-100 text-emerald-500 flex items-center justify-center">
 <Package className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Dispensed This Week</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-3xl font-black text-slate-900">{last7DaysDispensed[6]?.count ?? 0}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{last7DaysDispensed[6]?.count ?? 0}</h4>
 <div className="flex items-end gap-0.5 h-8">
 {last7DaysDispensed.map((d, i) => {
 const max = Math.max(...last7DaysDispensed.map(x => x.count), 1);

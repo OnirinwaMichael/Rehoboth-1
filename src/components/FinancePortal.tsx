@@ -958,54 +958,54 @@ Search
 </div>
 {view === 'dashboard' ? (
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600">
-<Wallet className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-50 ring-1 ring-green-100 rounded-2xl flex items-center justify-center text-green-500">
+<Wallet className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Revenue</p>
-<h4 className="text-3xl font-black text-slate-900">₦{stats.totalRevenue.toLocaleString()}</h4>
+<h4 className="text-3xl font-bold text-slate-900">₦{stats.totalRevenue.toLocaleString()}</h4>
 </div>
 </div>
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
-<ArrowUpRight className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-50 ring-1 ring-blue-100 rounded-2xl flex items-center justify-center text-blue-500">
+<ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Today's Collection</p>
-<h4 className="text-3xl font-black text-slate-900">₦{stats.todayRevenue.toLocaleString()}</h4>
+<h4 className="text-3xl font-bold text-slate-900">₦{stats.todayRevenue.toLocaleString()}</h4>
 </div>
 </div>
 <button
 type="button"
 onClick={() => setView('pendingBills')}
-className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6 text-left hover:border-orange-200 hover:shadow-md transition-all"
+className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5 text-left hover:border-orange-200 hover:shadow-md transition-all"
 >
-<div className="w-16 h-16 shrink-0 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600">
-<Receipt className="w-8 h-8" />
+<div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-orange-50 ring-1 ring-orange-100 rounded-2xl flex items-center justify-center text-orange-500">
+<Receipt className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div className="min-w-0">
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Bills</p>
-<h4 className="text-3xl font-black text-slate-900">{pendingBills.length}</h4>
+<h4 className="text-3xl font-bold text-slate-900">{pendingBills.length}</h4>
 <p className="text-xs text-slate-400 mt-0.5">{pendingBills.length === 1 ? 'patient owing' : 'patients owing'}</p>
 </div>
 </button>
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-red-600">
-<TrendingDown className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-red-50 ring-1 ring-red-100 rounded-2xl flex items-center justify-center text-red-500">
+<TrendingDown className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Expenses</p>
-<h4 className="text-3xl font-black text-slate-900">₦{stats.totalExpenses.toLocaleString()}</h4>
+<h4 className="text-3xl font-bold text-slate-900">₦{stats.totalExpenses.toLocaleString()}</h4>
 </div>
 </div>
-<div className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-6">
-<div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600">
-<TrendingUp className="w-8 h-8" />
+<div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 sm:gap-5">
+<div className="w-12 h-12 sm:w-14 sm:h-14 bg-purple-50 ring-1 ring-purple-100 rounded-2xl flex items-center justify-center text-purple-500">
+<TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Net Profit</p>
-<h4 className="text-3xl font-black text-slate-900">₦{stats.netProfit.toLocaleString()}</h4>
+<h4 className="text-3xl font-bold text-slate-900">₦{stats.netProfit.toLocaleString()}</h4>
 </div>
 </div>
 <div className="md:col-span-3 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
@@ -1450,7 +1450,7 @@ No expenses recorded yet.
 <FileSpreadsheet className="w-12 h-12" />
 </div>
 <div>
-<h3 className="text-3xl font-black text-slate-900">Financial Reports</h3>
+<h3 className="text-3xl font-bold text-slate-900">Financial Reports</h3>
 <p className="text-slate-500 mt-2">Generate comprehensive Excel statements for the clinic's finances.</p>
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
@@ -1473,7 +1473,7 @@ No expenses recorded yet.
 <div className="flex justify-between items-center">
 <div className="text-left">
 <p className="text-blue-100 text-sm font-bold uppercase tracking-widest">Net Financial Position</p>
-<h4 className="text-4xl font-black mt-1">₦{stats.netProfit.toLocaleString()}</h4>
+<h4 className="text-4xl font-bold mt-1">₦{stats.netProfit.toLocaleString()}</h4>
 </div>
 <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
 <TrendingUp className="w-8 h-8" />
@@ -2026,7 +2026,7 @@ className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-
 </button>
 </div>
 <div className="p-5 sm:p-8 text-center space-y-6">
-<div className="w-20 h-20 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto">
+<div className="w-20 h-20 bg-green-50 ring-1 ring-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto">
 <DollarSign className="w-10 h-10" />
 </div>
 <div>

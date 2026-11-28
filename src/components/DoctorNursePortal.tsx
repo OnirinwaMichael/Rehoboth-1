@@ -1259,7 +1259,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 </div>
 <div>
 <p className="text-xs font-bold text-slate-400 uppercase">Total Patients</p>
-<h4 className="text-2xl font-black text-slate-900">{stats.totalPatients}</h4>
+<h4 className="text-2xl font-bold text-slate-900">{stats.totalPatients}</h4>
 </div>
 </button>
 <button
@@ -1269,14 +1269,14 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 >
 <div className="flex items-center justify-between mb-3">
 <div className="flex items-center gap-2">
-<span className="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
+<span className="w-8 h-8 rounded-lg bg-green-50 ring-1 ring-green-100 text-green-500 flex items-center justify-center">
 <ClipboardList className="w-4 h-4" />
 </span>
 <p className="text-xs font-bold text-slate-400 uppercase">Records Today</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
-<h4 className="text-2xl font-black text-slate-900">{stats.todayRecords}</h4>
+<h4 className="text-2xl font-bold text-slate-900">{stats.todayRecords}</h4>
 <div className="flex items-end gap-0.5 h-7">
 {last7DaysRecords.map((d, i) => {
 const max = Math.max(...last7DaysRecords.map(x => x.count), 1);
@@ -1304,7 +1304,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 </div>
 <div>
 <p className="text-xs font-bold text-slate-400 uppercase">Active Admissions</p>
-<h4 className="text-2xl font-black text-slate-900">{activeAdmissionsCount}</h4>
+<h4 className="text-2xl font-bold text-slate-900">{activeAdmissionsCount}</h4>
 </div>
 </button>
 <button
@@ -1317,7 +1317,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 </div>
 <div>
 <p className="text-xs font-bold text-slate-400 uppercase">Pending Lab Results</p>
-<h4 className="text-2xl font-black text-slate-900">{pendingLabResultsCount}</h4>
+<h4 className="text-2xl font-bold text-slate-900">{pendingLabResultsCount}</h4>
 </div>
 </button>
 <div className="md:col-span-2 lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between gap-4">
@@ -1327,7 +1327,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 </div>
 <div className="min-w-0">
 <p className="text-xs font-bold text-slate-400 uppercase">Standard Consultation Fee</p>
-<h4 className="text-2xl font-black text-slate-900">
+<h4 className="text-2xl font-bold text-slate-900">
 {standardFee.loading ? '…' : standardFee.fee === null ? 'Not set' : `₦${standardFee.fee.toLocaleString()}`}
 </h4>
 </div>
