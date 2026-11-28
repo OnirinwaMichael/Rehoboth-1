@@ -624,7 +624,7 @@ strokeDashoffset={seg.dashoffset}
 {/* Setup Help Card */}
 {!loading && (
 <div className="mb-8 p-6 bg-blue-50 border border-blue-100 rounded-2xl flex items-start gap-4 animate-in fade-in slide-in-from-top duration-500">
-<div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 shrink-0">
+<div className="w-10 h-10 bg-blue-50 ring-1 ring-blue-100 rounded-xl flex items-center justify-center text-blue-500 shrink-0">
 <ShieldCheck className="w-6 h-6" />
 </div>
 <div>
@@ -648,7 +648,7 @@ showLogs ? "lg:col-span-8" : "lg:col-span-12"
 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<ShieldCheck className="w-5 h-5 text-blue-600" /> Staff Directory
+<ShieldCheck className="w-5 h-5 text-blue-500" /> Staff Directory
 </h3>
 <span className="text-xs font-bold text-slate-400 uppercase">{staff.length} Members</span>
 </div>
@@ -863,8 +863,8 @@ animate={{ opacity: 1, scale: 1 }}
 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md p-5 sm:p-8 max-h-[92dvh] overflow-y-auto pb-safe space-y-6"
 >
 <div className="text-center space-y-2">
-<div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-<CheckCircle className="w-7 h-7 text-green-600" />
+<div className="w-14 h-14 bg-green-50 ring-1 ring-green-100 rounded-full flex items-center justify-center mx-auto">
+<CheckCircle className="w-7 h-7 text-green-500" />
 </div>
 <h3 className="text-lg font-bold text-slate-900">Staff Account Created</h3>
 <p className="text-sm text-slate-500">

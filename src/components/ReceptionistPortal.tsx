@@ -664,7 +664,7 @@ className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border
 {view === 'registrations' && (
 <div className="space-y-6">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<UserPlus className="w-6 h-6 text-emerald-600" /> Patients Registered by Day
+<UserPlus className="w-6 h-6 text-emerald-500" /> Patients Registered by Day
 </h3>
 <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1">
 {registrationsByDay.map(([day, list]) => (
@@ -895,7 +895,7 @@ onCreated={() => { setShowWalkIn(false); fetchAllPatients(); }}
 <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
 <div className="flex items-center gap-2">
-<UserPlus className="w-5 h-5 text-blue-600" />
+<UserPlus className="w-5 h-5 text-blue-500" />
 <h3 className="font-bold text-slate-900">{editingPatient ? 'Edit Patient Record' : 'New Patient Registration'}</h3>
 </div>
 {!editingPatient && (
@@ -1223,7 +1223,7 @@ Cancel
 <div className="space-y-6">
 <div className="flex items-center justify-between">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<Calendar className="w-6 h-6 text-blue-600" /> Appointment Management
+<Calendar className="w-6 h-6 text-blue-500" /> Appointment Management
 </h3>
 <button 
 onClick={() => {
@@ -1385,7 +1385,7 @@ No appointments found.
 <div className="space-y-6">
 <div className="flex items-center justify-between flex-wrap gap-4">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<UsersIcon className="w-6 h-6 text-blue-600" /> Patient Directory
+<UsersIcon className="w-6 h-6 text-blue-500" /> Patient Directory
 </h3>
 <div className="flex items-center gap-3">
 <div className="relative w-72">
@@ -1688,7 +1688,7 @@ exit={{ opacity: 0, scale: 0.95 }}
 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md w-full max-h-[92dvh] overflow-y-auto pb-safe text-center space-y-6"
 >
 <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto">
-<Trash2 className="w-10 h-10 text-red-600" />
+<Trash2 className="w-10 h-10 text-red-500" />
 </div>
 <div className="space-y-2">
 <h3 className="text-xl font-bold text-slate-900">Delete Patient & All Records?</h3>
@@ -1728,7 +1728,7 @@ className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-
 >
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<Calendar className="w-5 h-5 text-blue-600" />
+<Calendar className="w-5 h-5 text-blue-500" />
 {editingAppointment ? 'Edit Appointment' : 'Book New Appointment'}
 </h3>
 <button onClick={() => setShowAppointmentModal(false)} className="p-2 hover:bg-slate-200 rounded-full transition-colors">

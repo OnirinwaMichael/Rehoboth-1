@@ -138,7 +138,7 @@ export const IdleLogout: React.FC = () => {
       aria-labelledby="idle-title"
     >
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
-        <div className="mx-auto w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+        <div className="mx-auto w-14 h-14 rounded-full bg-amber-50 ring-1 ring-amber-100 text-amber-500 flex items-center justify-center">
           <ShieldAlert className="w-7 h-7" />
         </div>
         <h2 id="idle-title" className="text-lg font-bold text-slate-900">Still there?</h2>

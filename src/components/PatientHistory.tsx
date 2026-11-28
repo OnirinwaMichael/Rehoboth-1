@@ -145,7 +145,7 @@ return () => { supabase.removeChannel(channel); };
 if (loading) {
 return (
 <div className="flex items-center justify-center p-12">
-<Activity className="w-8 h-8 text-blue-600 animate-pulse" />
+<Activity className="w-8 h-8 text-blue-500 animate-pulse" />
 </div>
 );
 }
@@ -233,7 +233,7 @@ visits.map((visit) => (
 <div key={visit.id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
 <div className="flex justify-between items-start mb-6">
 <div className="flex items-center gap-3">
-<div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+<div className="w-10 h-10 bg-purple-50 ring-1 ring-purple-100 rounded-xl flex items-center justify-center text-purple-500">
 <FolderOpen className="w-5 h-5" />
 </div>
 <div>
@@ -313,7 +313,7 @@ medicalRecords.map((record) => (
 <div key={record.id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
 <div className="flex justify-between items-start mb-6">
 <div className="flex items-center gap-3">
-<div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+<div className="w-10 h-10 bg-blue-50 ring-1 ring-blue-100 rounded-xl flex items-center justify-center text-blue-500">
 <Activity className="w-5 h-5" />
 </div>
 <div>
@@ -536,7 +536,7 @@ return (
 <div key={group.key} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
 <div className="flex justify-between items-start gap-3">
 <div className="flex items-center gap-4 min-w-0">
-<div className="w-12 h-12 rounded-xl flex items-center justify-center bg-green-50 text-green-600 shrink-0">
+<div className="w-12 h-12 rounded-xl flex items-center justify-center bg-green-50 ring-1 ring-green-100 text-green-500 shrink-0">
 <Pill className="w-6 h-6" />
 </div>
 <div className="min-w-0">
@@ -603,7 +603,7 @@ className="space-y-4"
 {letters.map((letter) => (
 <div key={letter.id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center">
 <div className="flex items-center gap-4">
-<div className="w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-50 text-emerald-600">
+<div className="w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-50 ring-1 ring-emerald-100 text-emerald-500">
 <FileText className="w-6 h-6" />
 </div>
 <div>

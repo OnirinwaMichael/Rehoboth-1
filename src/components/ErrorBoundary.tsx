@@ -33,7 +33,7 @@ animate={{ opacity: 1, scale: 1 }}
 className="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-slate-100 p-10 text-center space-y-8"
 >
 <div className="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto">
-<AlertTriangle className="w-12 h-12 text-red-600" />
+<AlertTriangle className="w-12 h-12 text-red-500" />
 </div>
 <div className="space-y-2">
 <h1 className="text-2xl font-black text-slate-900">Something went wrong</h1>

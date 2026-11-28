@@ -80,7 +80,7 @@ return (
 {/* Search Panel */}
 <div className="lg:col-span-4 space-y-6">
 <form onSubmit={handleSearch} className="relative group">
-<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
+<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
 <input
 value={searchTerm}
 onChange={e => setSearchTerm(e.target.value)}

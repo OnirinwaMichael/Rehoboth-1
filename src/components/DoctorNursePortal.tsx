@@ -1254,7 +1254,7 @@ type="button"
 onClick={() => { setPatientsSearch(''); setView('patients'); }}
 className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 text-left hover:border-blue-200 hover:shadow-md transition-all"
 >
-<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+<div className="w-12 h-12 bg-blue-50 ring-1 ring-blue-100 rounded-xl flex items-center justify-center text-blue-500">
 <UsersIcon className="w-6 h-6" />
 </div>
 <div>
@@ -1299,7 +1299,7 @@ type="button"
 onClick={handleActiveAdmissionsClick}
 className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 text-left hover:border-purple-200 hover:shadow-md transition-all"
 >
-<div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+<div className="w-12 h-12 bg-purple-50 ring-1 ring-purple-100 rounded-xl flex items-center justify-center text-purple-500">
 <Activity className="w-6 h-6" />
 </div>
 <div>
@@ -1312,7 +1312,7 @@ type="button"
 onClick={handlePendingLabResultsClick}
 className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 text-left hover:border-orange-200 hover:shadow-md transition-all"
 >
-<div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600">
+<div className="w-12 h-12 bg-orange-50 ring-1 ring-orange-100 rounded-xl flex items-center justify-center text-orange-500">
 <FlaskConical className="w-6 h-6" />
 </div>
 <div>
@@ -1322,7 +1322,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 </button>
 <div className="md:col-span-2 lg:col-span-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between gap-4">
 <div className="flex items-center gap-4 min-w-0">
-<div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 shrink-0">
+<div className="w-12 h-12 bg-green-50 ring-1 ring-green-100 rounded-xl flex items-center justify-center text-green-500 shrink-0">
 <CreditCard className="w-6 h-6" />
 </div>
 <div className="min-w-0">
@@ -1676,7 +1676,7 @@ record.paymentStatus === 'paid' ? "bg-green-100 text-green-700" : "bg-yellow-100
 <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
 <div className="flex items-center gap-2">
-<Stethoscope className="w-5 h-5 text-blue-600" />
+<Stethoscope className="w-5 h-5 text-blue-500" />
 <h3 className="font-bold text-slate-900">Clinical Assessment</h3>
 </div>
 <span className="text-xs font-medium text-slate-400">
@@ -2200,7 +2200,7 @@ className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-l
 >
 <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<FileText className="w-5 h-5 text-emerald-600" /> New Letter — {patient.name}
+<FileText className="w-5 h-5 text-emerald-500" /> New Letter — {patient.name}
 </h3>
 <button type="button" onClick={() => setShowLetterModal(false)} className="p-2 hover:bg-slate-200 rounded-lg transition-colors">
 <X className="w-4 h-4" />
@@ -2474,7 +2474,7 @@ className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-m
 >
 <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<Plus className="w-5 h-5 text-green-600" /> Start Routine Check-up
+<Plus className="w-5 h-5 text-green-500" /> Start Routine Check-up
 </h3>
 <button onClick={() => setShowGlobalConsultation(false)} className="p-2 hover:bg-slate-200 rounded-lg transition-colors">
 <X className="w-5 h-5 text-slate-500" />

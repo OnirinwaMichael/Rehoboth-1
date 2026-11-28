@@ -55,7 +55,7 @@ return (
 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
 <div className="flex items-center gap-2">
-<Activity className="w-5 h-5 text-red-600" />
+<Activity className="w-5 h-5 text-red-500" />
 <h3 className="font-bold text-slate-900">Record Vital Signs</h3>
 </div>
 {onCancel && (

@@ -1235,7 +1235,7 @@ className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover
 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
 <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<FlaskConical className="w-5 h-5 text-purple-600" /> Test Queue
+<FlaskConical className="w-5 h-5 text-purple-500" /> Test Queue
 </h3>
 <div className="flex gap-2 text-xs font-bold uppercase tracking-wider">
 <button type="button" onClick={() => setQueueStatusFilter('all')} className={cn("px-3 py-1 rounded-full transition-colors", queueStatusFilter === 'all' ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200")}>All</button>

@@ -1456,14 +1456,14 @@ No expenses recorded yet.
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
 <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
 <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
-<TrendingUp className="w-4 h-4 text-green-600" /> Income Summary
+<TrendingUp className="w-4 h-4 text-green-500" /> Income Summary
 </h4>
 <p className="text-sm text-slate-500">Total revenue from patient billings and medical services.</p>
 <p className="text-xl font-black text-green-600 mt-4">₦{stats.totalRevenue.toLocaleString()}</p>
 </div>
 <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
 <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
-<TrendingDown className="w-4 h-4 text-red-600" /> Expense Summary
+<TrendingDown className="w-4 h-4 text-red-500" /> Expense Summary
 </h4>
 <p className="text-sm text-slate-500">Total expenditures including salaries, utilities, and supplies.</p>
 <p className="text-xl font-black text-red-600 mt-4">₦{stats.totalExpenses.toLocaleString()}</p>

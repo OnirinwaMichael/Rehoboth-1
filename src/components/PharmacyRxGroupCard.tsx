@@ -88,7 +88,7 @@ export const PharmacyRxGroupCard: React.FC<Props> = ({
 
       <div className="flex items-center justify-between mb-2">
         <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-          <Pill className="w-4 h-4 text-green-600" />
+          <Pill className="w-4 h-4 text-green-500" />
           {sum.count} drug{sum.count === 1 ? '' : 's'}
           <span className="font-normal text-slate-400">· {sum.dispensed} of {sum.count} dispensed</span>
         </p>
@@ -112,7 +112,7 @@ export const PharmacyRxGroupCard: React.FC<Props> = ({
           if (rx.dispensed) {
             return (
               <div key={rx.id} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-50 border border-purple-100 text-xs">
-                <Check className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-purple-500 shrink-0" />
                 <span className="font-bold text-purple-800 flex-1 min-w-0 break-words">{rx.drugName}</span>
                 <span className="text-[11px] font-bold uppercase text-purple-600 shrink-0">Dispensed</span>
               </div>

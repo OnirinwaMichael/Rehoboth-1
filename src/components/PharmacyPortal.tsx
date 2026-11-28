@@ -510,7 +510,7 @@ Rx
 <div className="space-y-6">
 <div className="flex items-center justify-between flex-wrap gap-4">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<Package className="w-6 h-6 text-blue-600" /> Drug Inventory
+<Package className="w-6 h-6 text-blue-500" /> Drug Inventory
 </h3>
 <div className="flex items-center gap-3 flex-wrap">
 <button
@@ -639,7 +639,7 @@ Show more ({filteredInventory.length - visibleCount} left)
 <div className="space-y-8">
 <div className="space-y-6">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<Pill className="w-6 h-6 text-green-600" /> Prescriptions
+<Pill className="w-6 h-6 text-green-500" /> Prescriptions
 </h3>
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 {pendingRxGroups.map(group => (

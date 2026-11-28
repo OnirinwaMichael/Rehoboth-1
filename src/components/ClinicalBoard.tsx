@@ -177,7 +177,7 @@ className="grid grid-cols-1 lg:grid-cols-2 gap-6"
 <div key={record.id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
 <div className="flex items-start justify-between mb-6">
 <div className="flex items-center gap-4">
-<div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+<div className="w-12 h-12 bg-blue-50 ring-1 ring-blue-100 rounded-2xl flex items-center justify-center text-blue-500">
 <User className="w-6 h-6" />
 </div>
 <div>
@@ -251,7 +251,7 @@ className="space-y-4"
 {filteredLabs.map((result) => (
 <div key={result.id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between group hover:border-blue-200 transition-all">
 <div className="flex items-center gap-6">
-<div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
+<div className="w-14 h-14 bg-purple-50 ring-1 ring-purple-100 rounded-2xl flex items-center justify-center text-purple-500">
 <FlaskConical className="w-7 h-7" />
 </div>
 <div>

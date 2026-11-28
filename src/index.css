@@ -62,6 +62,11 @@
     max-width: 100%;
   }
 
+  /* Icons: slightly finer line weight for a lighter, more natural look. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+
   /* Money and counts line up in columns. */
   td,
   th {
