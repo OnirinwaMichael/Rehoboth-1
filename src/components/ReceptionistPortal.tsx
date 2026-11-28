@@ -47,6 +47,7 @@ import { PatientHistory } from './PatientHistory';
 import { ConfirmModal } from './ConfirmModal';
 import { FinancePortal } from './FinancePortal';
 import { WalkInPatientDialog } from './WalkInPatientDialog';
+import { EmptyState } from './EmptyState';
 interface Props {
 userId: string;
 section: 'dashboard' | 'register' | 'appointments' | 'directory' | 'patients' | 'finance' | 'reconciliation' | 'expenses' | 'reports';
@@ -674,7 +675,7 @@ type="button"
 onClick={() => setRegDay(day)}
 className={cn(
 "shrink-0 px-4 py-2 rounded-xl text-left border transition-colors",
-regDay === day ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+regDay === day ? "bg-emerald-500 border-emerald-600 text-white" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
 )}
 >
 <span className="block text-[11px] font-bold uppercase tracking-wider opacity-80">
@@ -697,7 +698,7 @@ regDay === day ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white bord
 Couldn't load the patient list. <button type="button" onClick={fetchAllPatients} className="underline">Try again</button>.
 </p>
 ) : regDayPatients.length === 0 ? (
-<p className="p-10 text-center text-slate-500 italic">No patients were registered on this day.</p>
+<EmptyState message="No patients were registered on this day." className="p-10" />
 ) : (
 <div className="divide-y divide-slate-100 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-4 md:p-4 md:divide-y-0">
 {regDayPatients.map(p => (
@@ -845,7 +846,7 @@ className="p-4 rounded-xl border border-slate-100 bg-slate-50/50 text-left hover
 <div className="lg:col-span-1 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-6">Patients by Category</h3>
 {allPatients.length === 0 ? (
-<p className="text-sm text-slate-400 text-center py-8">No patients yet.</p>
+<EmptyState message="No patients yet." className="py-8" />
 ) : (
 <>
 <div className="relative w-44 h-44 mx-auto mb-6">
@@ -1175,7 +1176,7 @@ className="flex items-center gap-2 text-sm font-bold text-blue-600 hover:underli
 <button
 type="submit"
 disabled={loading}
-className="flex-1 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 disabled:opacity-50"
+className="flex-1 bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm disabled:opacity-50"
 >
 {loading ? 'Processing...' : (editingPatient ? 'Update Patient Record' : 'Register Patient & Assign Card')}
 </button>
@@ -1212,7 +1213,7 @@ Cancel
 <PatientCard key={p.id || idx} patient={p} />
 ))}
 {patients.length === 0 && (
-<p className="text-center text-slate-400 text-sm py-8">No recent registrations</p>
+<EmptyState message="No recent registrations" className="py-8" />
 )}
 </div>
 </div>
@@ -1234,7 +1235,7 @@ date: format(new Date(), 'yyyy-MM-dd'), time: '09:00', reason: ''
 });
 setShowAppointmentModal(true);
 }}
-className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-200"
+className="flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all shadow-sm"
 >
 <Plus className="w-4 h-4" /> Book Appointment
 </button>
@@ -1289,7 +1290,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 </div>
 ))}
 {appointments.length === 0 && (
-<p className="p-12 text-center text-slate-500 italic">No appointments found.</p>
+<EmptyState message="No appointments found." className="p-12" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1401,7 +1402,7 @@ className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 focus:ring-
 <button
 onClick={handleExportRegister}
 disabled={exporting}
-className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50 shrink-0"
+className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 text-white text-sm font-semibold hover:bg-emerald-600 transition-colors disabled:opacity-50 shrink-0"
 title="Download the entire patient register as a spreadsheet"
 >
 <Download className="w-4 h-4" /> Download Register
@@ -1415,7 +1416,7 @@ key={key}
 onClick={() => setDirectoryFilter(key)}
 className={cn(
 "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors",
-directoryFilter === key ? "bg-blue-600 text-white" : "bg-white text-slate-500 border border-slate-200 hover:bg-slate-50"
+directoryFilter === key ? "bg-blue-500 text-white" : "bg-white text-slate-500 border border-slate-200 hover:bg-slate-50"
 )}
 >
 {label}
@@ -1425,7 +1426,7 @@ directoryFilter === key ? "bg-blue-600 text-white" : "bg-white text-slate-500 bo
 onClick={() => setDirectoryTodayOnly(v => !v)}
 className={cn(
 "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors",
-directoryTodayOnly ? "bg-emerald-600 text-white" : "bg-white text-slate-500 border border-slate-200 hover:bg-slate-50"
+directoryTodayOnly ? "bg-emerald-500 text-white" : "bg-white text-slate-500 border border-slate-200 hover:bg-slate-50"
 )}
 >
 Registered Today
@@ -1509,10 +1510,10 @@ Couldn't load the patient list. Check your connection and{' '}
 </p>
 )}
 {!patientsLoading && !patientsLoadError && allPatients.length === 0 && (
-<p className="p-12 text-center text-slate-500 italic">No patients found.</p>
+<EmptyState message="No patients found." className="p-12" />
 )}
 {!patientsLoading && !patientsLoadError && allPatients.length > 0 && filteredDirectoryPatients.length === 0 && (
-<p className="p-12 text-center text-slate-500 italic">No patients match your search.</p>
+<EmptyState message="No patients match your search." className="p-12" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1707,7 +1708,7 @@ Cancel
 <button
 onClick={() => handleDeletePatient(patientToDelete)}
 disabled={loading}
-className="flex-1 px-6 py-3 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 transition-all shadow-lg shadow-red-200 disabled:opacity-50"
+className="flex-1 px-6 py-3 rounded-xl font-bold text-white bg-red-500 hover:bg-red-600 transition-all shadow-sm disabled:opacity-50"
 >
 {loading ? 'Deleting...' : 'Delete Everything'}
 </button>
@@ -1824,7 +1825,7 @@ placeholder="e.g. Routine checkup, Fever, etc."
 <button
 type="submit"
 disabled={loading}
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 disabled:opacity-50 mt-4"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm disabled:opacity-50 mt-4"
 >
 {loading ? 'Processing...' : (editingAppointment ? 'Update Appointment' : 'Confirm Booking')}
 </button>
@@ -1911,7 +1912,7 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 onChange={e => setFeeEditorForm({ ...feeEditorForm, antenatalReturning: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold" />
 </div>
-<button type="submit" className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
+<button type="submit" className="w-full py-3 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600 transition-all">
 Save Prices
 </button>
 </form>
@@ -1975,7 +1976,7 @@ Skip for now
 </button>
 <button
 onClick={handleConfirmRegPayment}
-className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition-all"
+className="flex-1 bg-blue-500 text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition-all"
 >
 Record Payment
 </button>

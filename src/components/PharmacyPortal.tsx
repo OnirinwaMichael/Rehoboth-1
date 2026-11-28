@@ -12,6 +12,7 @@ import { logAction } from '../lib/audit';
 import { groupPrescriptions } from '../lib/groupPrescriptions';
 import { paymentRecorded } from '../lib/paymentGate';
 import { PharmacyRxGroupCard } from './PharmacyRxGroupCard';
+import { EmptyState } from './EmptyState';
 const patientFromRow = (r: any): Patient => ({
 cardId: r.card_id, name: r.name, gender: r.gender,
 stateOfOrigin: r.state_of_origin, age: r.age, occupation: r.occupation,
@@ -384,7 +385,7 @@ return (
 onClick={() => setView('dashboard')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'dashboard' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <LayoutDashboard className="w-4 h-4" /> Dashboard
@@ -393,7 +394,7 @@ view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 borde
 onClick={() => setView('prescriptions')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'prescriptions' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'prescriptions' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <ClipboardList className="w-4 h-4" /> Prescriptions
@@ -402,7 +403,7 @@ view === 'prescriptions' ? "bg-blue-600 text-white" : "bg-white text-slate-600 b
 onClick={() => { setShowLowStockOnly(false); setView('inventory'); }}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'inventory' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'inventory' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <Package className="w-4 h-4" /> Inventory
@@ -501,7 +502,7 @@ Rx
 </div>
 ))}
 {prescriptions.length === 0 && (
-<p className="text-center text-slate-400 py-10">No prescriptions found.</p>
+<EmptyState message="No prescriptions found." className="py-10" />
 )}
 </div>
 </div>
@@ -518,7 +519,7 @@ type="button"
 onClick={() => setExpiryFilter(f => f === 'expired' ? 'all' : 'expired')}
 className={cn(
 "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors",
-expiryFilter === 'expired' ? "bg-red-600 text-white" : "bg-red-50 text-red-600 hover:bg-red-100"
+expiryFilter === 'expired' ? "bg-red-500 text-white" : "bg-red-50 text-red-600 hover:bg-red-100"
 )}
 >
 <CalendarClock className="w-3.5 h-3.5" /> Expired ({expiryCounts.expired})
@@ -559,7 +560,7 @@ setEditingDrug(null);
 setDrugForm({ name: '', price: '', stock: '', billingBasis: 'per_unit', expiryDate: '', priceVerified: false, stockVerified: false });
 setIsAddingDrug(true);
 }}
-className="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center gap-2"
+className="bg-blue-500 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all flex items-center gap-2"
 >
 <Plus className="w-4 h-4" /> Add Drug
 </button>
@@ -807,7 +808,7 @@ className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </label>
 <button
 type="submit"
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center gap-2"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm flex items-center justify-center gap-2"
 >
 <Save className="w-5 h-5" />
 {editingDrug ? 'Update Drug' : 'Save Drug'}

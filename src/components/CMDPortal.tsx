@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ConfirmModal } from './ConfirmModal';
 import { logAction } from '../lib/audit';
 import { useAuth } from '../lib/auth';
+import { EmptyState } from './EmptyState';
 const userFromRow = (r: any): User => ({
 uid: r.id, email: r.email, role: r.role, name: r.name, status: r.status,
 photoURL: r.photo_url, phone: r.phone,
@@ -505,7 +506,7 @@ logs.map((log) => (
 </div>
 )}
 {logs.length === 0 && showLogs && (
-<p className="text-center text-slate-400 text-sm py-20">No logs recorded yet.</p>
+<EmptyState message="No logs recorded yet." className="py-20" />
 )}
 </div>
 ), [logs, showLogs, staffNameById]);
@@ -595,7 +596,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-4 text-sm">Staff by Role</h3>
 {staff.length === 0 ? (
-<p className="text-sm text-slate-400 text-center py-8">No staff yet.</p>
+<EmptyState message="No staff yet." className="py-8" />
 ) : (
 <>
 <div className="relative w-28 h-28 mx-auto mb-4">
@@ -762,7 +763,7 @@ className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-
 <UserIcon className="w-8 h-8 text-slate-300" />
 )}
 </div>
-<label className="absolute bottom-0 right-0 p-1.5 bg-blue-600 rounded-full text-white cursor-pointer shadow-lg hover:bg-blue-700 transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center">
+<label className="absolute bottom-0 right-0 p-1.5 bg-blue-500 rounded-full text-white cursor-pointer shadow-lg hover:bg-blue-600 transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center">
 <Camera className="w-4 h-4" />
 <input 
 type="file" 
@@ -855,7 +856,7 @@ They'll be required to set their own password on first login. You'll relay this 
 </div>
 <button
 type="submit"
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center gap-2 min-h-[48px]"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm flex items-center justify-center gap-2 min-h-[48px]"
 >
 <Save className="w-5 h-5" />
 Save Staff Member

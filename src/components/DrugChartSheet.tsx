@@ -232,7 +232,7 @@ export const DrugChartSheet: React.FC<Props> = ({ patient, admission, userId, on
         <button
           onClick={handleSave}
           disabled={saving || !dirty}
-          className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white rounded-lg font-bold text-xs hover:bg-blue-700 disabled:opacity-40"
+          className="flex items-center gap-2 px-3 py-2 bg-blue-500 text-white rounded-lg font-bold text-xs hover:bg-blue-600 disabled:opacity-40"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save'}
         </button>
@@ -323,7 +323,7 @@ export const DrugChartSheet: React.FC<Props> = ({ patient, admission, userId, on
                                 onClick={() => (mark ? setUntickTarget({ row: rowIndex, col: colIndex }) : toggleGiven(rowIndex, colIndex))}
                                 className={`flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold border transition-colors disabled:opacity-50 ${
                                   mark
-                                    ? 'bg-emerald-600 text-white border-emerald-600'
+                                    ? 'bg-emerald-500 text-white border-emerald-600'
                                     : 'bg-white text-slate-500 border-slate-300 hover:border-emerald-500 hover:text-emerald-700'
                                 }`}
                               >

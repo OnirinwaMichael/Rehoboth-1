@@ -178,7 +178,7 @@ export const PharmacyRxGroupCard: React.FC<Props> = ({
                       <button
                         onClick={() => onConfirm(rx)}
                         disabled={busy}
-                        className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-xs font-bold hover:bg-blue-700 disabled:opacity-50"
+                        className="flex-1 py-2 bg-blue-500 text-white rounded-lg text-xs font-bold hover:bg-blue-600 disabled:opacity-50"
                       >
                         Confirm {rx.billingBasis === 'per_pack' ? 'packs' : 'quantity'}
                       </button>

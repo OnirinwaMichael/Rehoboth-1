@@ -80,7 +80,7 @@ export const WalkInPatientDialog: React.FC<Props> = ({ userId, onClose, onCreate
               className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Phone number" />
           </div>
           <button type="submit" disabled={saving}
-            className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 disabled:opacity-50">
+            className="w-full py-3 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600 disabled:opacity-50">
             {saving ? 'Adding…' : 'Add walk-in'}
           </button>
         </div>

@@ -83,7 +83,7 @@ const ImageAttach: React.FC<{ value: string; onChange: (v: string) => void }> = 
       {value && (
         <div className="relative w-full h-40 rounded-xl overflow-hidden border border-slate-200">
           <img src={value} alt="Attachment" className="w-full h-full object-cover" />
-          <button type="button" onClick={() => onChange('')} className="absolute top-2 right-2 p-1.5 bg-red-600 text-white rounded-lg">
+          <button type="button" onClick={() => onChange('')} className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-lg">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -280,7 +280,7 @@ export const LabGroupEntryPanel: React.FC<Props> = ({
           <button
             onClick={handleSaveAll}
             disabled={saving}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-bold hover:bg-blue-600 disabled:opacity-50"
           >
             <Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save all'}
           </button>
@@ -411,7 +411,7 @@ export const LabGroupEntryPanel: React.FC<Props> = ({
           onClick={handleSaveAll}
           disabled={saving}
           className={cn(
-            'w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center gap-2 disabled:opacity-50'
+            'w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50'
           )}
         >
           <Save className="w-5 h-5" />

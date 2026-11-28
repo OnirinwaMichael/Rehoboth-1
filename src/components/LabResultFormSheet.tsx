@@ -230,7 +230,7 @@ const ResultFormEditor: React.FC<EditorProps> = ({ patient, userId, readOnly = f
         <button
           onClick={handleSave}
           disabled={saving || loading}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-bold hover:bg-blue-600 disabled:opacity-50"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save'}
         </button>
@@ -250,7 +250,7 @@ const ResultFormEditor: React.FC<EditorProps> = ({ patient, userId, readOnly = f
               onClick={() => openForm('new')}
               className={cn(
                 'shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold border',
-                selectedId === 'new' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-blue-700 border-blue-200'
+                selectedId === 'new' ? 'bg-blue-500 text-white border-blue-600' : 'bg-white text-blue-700 border-blue-200'
               )}
             >
               <Plus className="w-3.5 h-3.5" /> New form

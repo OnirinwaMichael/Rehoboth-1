@@ -282,7 +282,7 @@ result.status === 'completed' ? "bg-green-100 text-green-600" : "bg-orange-100 t
 <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Result</span>
 <p className="text-lg font-bold text-slate-900">{result.result || 'Pending...'}</p>
 </div>
-<button className="p-3 bg-slate-50 text-slate-400 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+<button className="p-3 bg-slate-50 text-slate-400 rounded-xl group-hover:bg-blue-500 group-hover:text-white transition-all">
 <ChevronRight className="w-5 h-5" />
 </button>
 </div>

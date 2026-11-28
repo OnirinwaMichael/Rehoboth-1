@@ -133,7 +133,7 @@ onClick={(e) => e.stopPropagation()}
 </div>
 )}
 </div>
-<label className="absolute bottom-0 right-0 p-2 bg-blue-600 rounded-full text-white cursor-pointer shadow-lg hover:bg-blue-700 transition-colors">
+<label className="absolute bottom-0 right-0 p-2 bg-blue-500 rounded-full text-white cursor-pointer shadow-lg hover:bg-blue-600 transition-colors">
 <Camera className="w-4 h-4" />
 <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
 </label>
@@ -242,7 +242,7 @@ className="w-full bg-slate-900 text-white py-2 rounded-lg font-bold text-sm hove
 <button
 onClick={handleSave}
 disabled={isSaving}
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center gap-2 disabled:opacity-50"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
 >
 {isSaving ? 'Saving...' : (
 <>

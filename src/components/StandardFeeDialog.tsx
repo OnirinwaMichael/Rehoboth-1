@@ -57,7 +57,7 @@ export const StandardFeeDialog: React.FC<Props> = ({ state, onClose }) => {
         )}
         <div className="flex gap-2">
           <button onClick={onClose} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">Cancel</button>
-          <button onClick={handleSave} disabled={saving} className="flex-1 py-3 rounded-xl bg-blue-600 text-white font-bold disabled:opacity-50">
+          <button onClick={handleSave} disabled={saving} className="flex-1 py-3 rounded-xl bg-blue-500 text-white font-bold disabled:opacity-50">
             {saving ? 'Saving…' : 'Save'}
           </button>
         </div>

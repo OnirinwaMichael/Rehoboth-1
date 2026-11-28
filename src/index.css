@@ -35,6 +35,11 @@
     cursor: not-allowed;
   }
 
+  /* Gentle press feedback on every button. */
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
   /* Touch screens: 16px form text stops mobile browsers zooming into fields,
      and a little more room makes controls easier to hit. */
   @media (pointer: coarse), (min-width: 64rem) {

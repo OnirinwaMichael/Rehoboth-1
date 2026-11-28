@@ -63,6 +63,7 @@ import { expiryStatus, formatExpiry } from '../lib/expiry';
 import { LabReportPrint } from './LabReportPrint';
 import { VoiceDictationButton } from './VoiceDictationButton';
 import { parseSpokenAmount } from '../hooks/useVoiceDictation';
+import { EmptyState } from './EmptyState';
 interface Props {
 role: UserRole;
 userId: string;
@@ -848,7 +849,7 @@ return (
 onClick={() => { setView('dashboard'); setPatient(null); }}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'dashboard' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <LayoutDashboard className="w-4 h-4" /> Dashboard
@@ -857,14 +858,14 @@ view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 borde
 onClick={() => { setView('labResults'); setPatient(null); }}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'labResults' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'labResults' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <FlaskConical className="w-4 h-4" /> Lab Results
 </button>
 <button 
 onClick={() => { setShowGlobalConsultation(true); }}
-className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all bg-green-600 text-white hover:bg-green-700"
+className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all bg-green-500 text-white hover:bg-green-600"
 >
 <Plus className="w-4 h-4" /> New Routine Check-up
 </button>
@@ -896,7 +897,7 @@ className="w-full flex items-center justify-between text-left px-4 py-2 text-sm 
 </div>
 )}
 </div>
-<button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all">
+<button type="submit" className="bg-blue-500 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all">
 Search
 </button>
 </form>
@@ -913,14 +914,14 @@ Search
 <button
 type="button"
 onClick={() => setRecordsFilter('all')}
-className={cn("px-3 py-2 text-xs font-bold transition-all", recordsFilter === 'all' ? "bg-green-600 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
+className={cn("px-3 py-2 text-xs font-bold transition-all", recordsFilter === 'all' ? "bg-green-500 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
 >
 All
 </button>
 <button
 type="button"
 onClick={() => setRecordsFilter('today')}
-className={cn("px-3 py-2 text-xs font-bold transition-all", recordsFilter === 'today' ? "bg-green-600 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
+className={cn("px-3 py-2 text-xs font-bold transition-all", recordsFilter === 'today' ? "bg-green-500 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
 >
 Today
 </button>
@@ -1377,7 +1378,7 @@ className="w-full p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex just
 </button>
 ))}
 {globalRecords.length === 0 && (
-<p className="text-center text-slate-400 py-10">No recent clinical records found.</p>
+<EmptyState message="No recent clinical records found." className="py-10" />
 )}
 </div>
 </div>
@@ -1419,7 +1420,7 @@ className="w-full p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex just
 onClick={() => setView('assessment')}
 className={cn(
 "w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold transition-all border",
-view === 'assessment' ? "bg-blue-600 text-white border-blue-600" : "bg-blue-50 text-blue-600 hover:bg-blue-100 border-blue-100"
+view === 'assessment' ? "bg-blue-500 text-white border-blue-600" : "bg-blue-50 text-blue-600 hover:bg-blue-100 border-blue-100"
 )}
 >
 <Stethoscope className="w-4 h-4" /> Standard Assessment
@@ -1665,7 +1666,7 @@ record.paymentStatus === 'paid' ? "bg-green-100 text-green-700" : "bg-yellow-100
 </div>
 ))}
 {records.length === 0 && (
-<p className="text-center text-slate-400 text-sm py-8">No previous records</p>
+<EmptyState message="No previous records" className="py-8" />
 )}
 </div>
 </div>
@@ -2153,7 +2154,7 @@ className="sr-only"
 <button
 type="submit"
 disabled={loading}
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 disabled:opacity-50 flex items-center justify-center gap-2"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
 >
 <Save className="w-5 h-5" />
 {loading ? 'Saving Record...' : 'Save Clinical Record'}
@@ -2248,7 +2249,7 @@ placeholder={letterDraft.letterType === 'referral' ? 'Reason for referral, findi
 </div>
 <button
 type="submit"
-className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all flex items-center justify-center gap-2"
+className="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2"
 >
 <Save className="w-4 h-4" /> Save Letter
 </button>
@@ -2505,7 +2506,7 @@ required
 </div>
 <button
 type="submit"
-className="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition-all shadow-lg shadow-green-200"
+className="w-full bg-green-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-600 transition-all shadow-sm"
 >
 Find Patient & Start
 </button>

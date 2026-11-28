@@ -218,7 +218,7 @@ setIsManual(true);
 className={cn(
 "h-8 w-full flex items-center justify-center rounded-lg text-xs transition-all",
 !isSameMonth(day, monthStart) ? "text-slate-300" : "text-slate-700",
-isSameDay(day, displayedTime) ? "bg-blue-600 text-white font-bold shadow-lg shadow-blue-200" : "hover:bg-slate-100"
+isSameDay(day, displayedTime) ? "bg-blue-500 text-white font-bold shadow-sm" : "hover:bg-slate-100"
 )}
 >
 {format(day, 'd')}

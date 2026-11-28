@@ -20,6 +20,7 @@ import { WalkInPatientDialog } from './WalkInPatientDialog';
 import { LabRequestFormPaper } from './LabRequestFormPaper';
 import { buildPaperValues, toRequestDetails, PaperValues } from '../lib/labRequestForm';
 import { LabResultFormSheet } from './LabResultFormSheet';
+import { EmptyState } from './EmptyState';
 const patientFromRow = (r: any): Patient => ({
 cardId: r.card_id, name: r.name, gender: r.gender,
 stateOfOrigin: r.state_of_origin, age: r.age, occupation: r.occupation,
@@ -590,7 +591,7 @@ onPrint={(list) => setPrintTests(list)}
 onClick={() => setView('dashboard')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'dashboard' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <LayoutDashboard className="w-4 h-4" /> Dashboard
@@ -599,7 +600,7 @@ view === 'dashboard' ? "bg-blue-600 text-white" : "bg-white text-slate-600 borde
 onClick={() => { setQueueStatusFilter('all'); setView('queue'); }}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'queue' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'queue' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <Clock className="w-4 h-4" /> Test Queue
@@ -608,7 +609,7 @@ view === 'queue' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border bo
 onClick={() => setView('catalog')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'catalog' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'catalog' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <Beaker className="w-4 h-4" /> Test Catalog
@@ -617,7 +618,7 @@ view === 'catalog' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border 
 onClick={() => setView('resources')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'resources' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'resources' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <Package className="w-4 h-4" /> Resources
@@ -626,7 +627,7 @@ view === 'resources' ? "bg-blue-600 text-white" : "bg-white text-slate-600 borde
 onClick={() => setView('manual')}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-view === 'manual' ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+view === 'manual' ? "bg-blue-500 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
 )}
 >
 <Plus className="w-4 h-4" /> Manual Entry
@@ -698,7 +699,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 <div className="md:col-span-3 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-6">Tests by Type</h3>
 {testsByType.length === 0 ? (
-<p className="text-sm text-slate-400 text-center py-8">No lab tests yet.</p>
+<EmptyState message="No lab tests yet." className="py-8" />
 ) : (
 <div className="space-y-3">
 {testsByType.map((row) => (
@@ -744,7 +745,7 @@ test.result ? "bg-green-100 text-green-600" : "bg-orange-100 text-orange-600"
 </div>
 ))}
 {tests.length === 0 && (
-<p className="text-center text-slate-400 py-10">No lab activity recorded.</p>
+<EmptyState message="No lab activity recorded." className="py-10" />
 )}
 </div>
 </div>
@@ -786,7 +787,7 @@ onChange={e => setNewCatalogTest({ ...newCatalogTest, price: e.target.value })}
 placeholder="Price (₦)"
 className="w-32 p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm"
 />
-<button type="submit" className="px-5 py-3 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-blue-700 flex items-center gap-2">
+<button type="submit" className="px-5 py-3 bg-blue-500 text-white rounded-xl font-bold text-sm hover:bg-blue-600 flex items-center gap-2">
 <Plus className="w-4 h-4" /> Add
 </button>
 </form>
@@ -882,7 +883,7 @@ setEditingResource(null);
 setResourceForm({ name: '', unit: 'strips', stock: '', lowStockThreshold: '10' });
 setIsAddingResource(true);
 }}
-className="bg-blue-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center gap-2 whitespace-nowrap"
+className="bg-blue-500 text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all flex items-center gap-2 whitespace-nowrap"
 >
 <Plus className="w-4 h-4" /> Add Resource
 </button>
@@ -1004,7 +1005,7 @@ className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 placeholder="10"
 />
 </div>
-<button type="submit" className="w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
+<button type="submit" className="w-full py-4 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600 transition-all">
 {editingResource ? 'Update Resource' : 'Save Resource'}
 </button>
 </form>
@@ -1220,7 +1221,7 @@ className="absolute top-2 right-2 p-1 bg-white rounded-full text-red-500 hover:b
 <button
 type="submit"
 disabled={loading}
-className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 disabled:opacity-50 flex items-center justify-center gap-2"
+className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
 >
 <Save className="w-5 h-5" />
 {loading ? 'Adding Record...' : 'Add Lab Record'}

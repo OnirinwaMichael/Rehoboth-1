@@ -51,7 +51,7 @@ onClick={() => {
 onConfirm();
 onCancel();
 }}
-className="flex-1 px-4 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors shadow-lg shadow-red-200"
+className="flex-1 px-4 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition-colors shadow-sm"
 >
 {confirmText}
 </button>

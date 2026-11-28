@@ -24,7 +24,7 @@ export const VoiceDictationButton: React.FC<Props> = ({ onFinalResult, className
           'shrink-0 rounded-full flex items-center justify-center transition-all',
           size === 'sm' ? 'w-7 h-7' : 'w-9 h-9',
           isListening
-            ? 'bg-red-500 text-white animate-pulse shadow-lg shadow-red-200'
+            ? 'bg-red-500 text-white animate-pulse shadow-sm'
             : 'bg-slate-100 text-slate-500 hover:bg-blue-50 hover:text-blue-600',
           className
         )}

@@ -159,7 +159,7 @@ export const IdleLogout: React.FC = () => {
             type="button"
             autoFocus
             onClick={stay}
-            className="flex-1 min-h-12 px-4 rounded-xl bg-blue-600 text-sm font-bold text-white hover:bg-blue-700"
+            className="flex-1 min-h-12 px-4 rounded-xl bg-blue-500 text-sm font-bold text-white hover:bg-blue-600"
           >
             Stay signed in
           </button>

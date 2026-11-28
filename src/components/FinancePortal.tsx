@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useFormDraft } from '../hooks/useFormDraft';
 import { ConfirmModal } from './ConfirmModal';
 import { useAuth } from '../lib/auth';
+import { EmptyState } from './EmptyState';
 // One row of the pending_bills_summary() database function: every unpaid item for a
 // patient (consultation, lab tests, prescriptions, visits), whether or not any payment
 // has been recorded against it yet.
@@ -950,7 +951,7 @@ className="w-full flex items-center justify-between text-left px-4 py-2 text-sm 
 </div>
 )}
 </div>
-<button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all">
+<button type="submit" className="bg-blue-500 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all">
 Search
 </button>
 </form>
@@ -1034,7 +1035,7 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 </div>
 ))}
 {records.length === 0 && (
-<p className="text-center text-slate-400 py-10">No transactions recorded yet.</p>
+<EmptyState message="No transactions recorded yet." className="py-10" />
 )}
 </div>
 </div>
@@ -1073,7 +1074,7 @@ title="View Patient History"
 </div>
 <button
 onClick={openCombined}
-className="shrink-0 min-h-11 px-4 bg-blue-600 text-white rounded-xl font-bold text-sm hover:bg-blue-700 transition-all flex items-center gap-2"
+className="shrink-0 min-h-11 px-4 bg-blue-500 text-white rounded-xl font-bold text-sm hover:bg-blue-600 transition-all flex items-center gap-2"
 >
 <Wallet className="w-4 h-4" /> Pay together
 </button>
@@ -1081,7 +1082,7 @@ className="shrink-0 min-h-11 px-4 bg-blue-600 text-white rounded-xl font-bold te
 )}
 <div className="divide-y divide-slate-100">
 {billingItems.length === 0 ? (
-<p className="text-center text-slate-400 text-sm py-12">No billable items found for this patient.</p>
+<EmptyState message="No billable items found for this patient." className="py-12" />
 ) : (
 billingItems.map((item) => (
 <div key={`${item.itemType}-${item.id}`} className="p-4 flex items-center justify-between gap-4">
@@ -1110,7 +1111,7 @@ item.paymentStatus === 'pending' && "bg-orange-50 text-orange-600 border-orange-
 {item.balance > 0 ? (
 <button
 onClick={() => setPayModal({ item, amount: item.balance.toString(), method: 'cash' })}
-className="min-h-11 px-4 py-2 bg-blue-600 text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-all"
+className="min-h-11 px-4 py-2 bg-blue-500 text-white rounded-lg font-bold text-xs hover:bg-blue-600 transition-all"
 >
 Pay
 </button>
@@ -1167,7 +1168,7 @@ refundTargets={refundTargets}
 />
 ))}
 {records.length === 0 && !loading && (
-<p className="px-6 py-16 text-center text-slate-500">No transactions found.</p>
+<EmptyState message="No transactions found." className="px-6 py-16" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1240,7 +1241,7 @@ No transactions found.
 {!record.reconciled && (
 <button
 onClick={() => handleReconcile(record.id)}
-className="w-full min-h-11 bg-blue-600 text-white rounded-xl text-sm font-bold active:bg-blue-700"
+className="w-full min-h-11 bg-blue-500 text-white rounded-xl text-sm font-bold active:bg-blue-700"
 >
 Mark Reconciled
 </button>
@@ -1248,7 +1249,7 @@ Mark Reconciled
 </div>
 ))}
 {records.filter(r => r.paymentMethod === 'bank transfer').length === 0 && !loading && (
-<p className="px-6 py-16 text-center text-slate-500">No bank transfers found.</p>
+<EmptyState message="No bank transfers found." className="px-6 py-16" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1297,7 +1298,7 @@ Mark Reconciled
 {!record.reconciled && (
 <button
 onClick={() => handleReconcile(record.id)}
-className="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors"
+className="bg-blue-500 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-600 transition-colors"
 >
 Mark Reconciled
 </button>
@@ -1367,7 +1368,7 @@ className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </div>
 <button
 type="submit"
-className="w-full bg-red-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-red-700 transition-all shadow-lg shadow-red-200 flex items-center justify-center gap-2"
+className="w-full bg-red-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-red-600 transition-all shadow-sm flex items-center justify-center gap-2"
 >
 <Save className="w-5 h-5" />
 Save Expense
@@ -1406,7 +1407,7 @@ className="p-3 rounded-xl bg-red-50 text-red-700 active:bg-red-100 shrink-0"
 </div>
 ))}
 {expenses.length === 0 && (
-<p className="px-6 py-16 text-center text-slate-500">No expenses recorded.</p>
+<EmptyState message="No expenses recorded." className="px-6 py-16" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1469,7 +1470,7 @@ No expenses recorded yet.
 <p className="text-xl font-black text-red-600 mt-4">₦{stats.totalExpenses.toLocaleString()}</p>
 </div>
 </div>
-<div className="p-5 sm:p-8 rounded-3xl bg-blue-600 text-white space-y-6 shadow-2xl shadow-blue-200">
+<div className="p-5 sm:p-8 rounded-3xl bg-blue-500 text-white space-y-6 shadow-2xl shadow-blue-200">
 <div className="flex justify-between items-center">
 <div className="text-left">
 <p className="text-blue-100 text-sm font-bold uppercase tracking-widest">Net Financial Position</p>
@@ -1673,7 +1674,7 @@ className="w-full text-left p-4 flex flex-col gap-3 active:bg-orange-50 hover:bg
 </button>
 ))}
 {pendingBills.length === 0 && (
-<p className="px-6 py-16 text-center text-slate-500">No pending bills right now.</p>
+<EmptyState message="No pending bills right now." className="px-6 py-16" />
 )}
 </div>
 {/* Tablet and desktop: table */}
@@ -1798,7 +1799,7 @@ payModal.method === 'bank transfer' ? "bg-blue-50 border-blue-600 text-blue-600 
 </div>
 <button
 onClick={handleConfirmPayment}
-className="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center justify-center gap-2"
+className="w-full bg-blue-500 text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition-all flex items-center justify-center gap-2"
 >
 <Save className="w-4 h-4" />
 {parseFloat(payModal.amount || '0') >= payModal.item.balance ? 'Mark as Paid' : 'Record Partial Payment'}
@@ -1901,7 +1902,7 @@ combinedModal.method === 'bank transfer' ? "bg-blue-50 border-blue-600 text-blue
 <button
 onClick={handleConfirmCombined}
 disabled={combinedModal.busy || combinedTotal <= 0}
-className="w-full min-h-12 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+className="w-full min-h-12 bg-blue-500 text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
 >
 <Save className="w-4 h-4" />
 {combinedModal.busy ? 'Recording...' : `Pay ₦${combinedTotal.toLocaleString()}`}
@@ -2042,7 +2043,7 @@ Done
 </button>
 <button
 onClick={() => handlePrint(printingRecord)}
-className="flex-1 px-4 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center gap-2"
+className="flex-1 px-4 py-3 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-600 transition-all shadow-sm flex items-center justify-center gap-2"
 >
 <Receipt className="w-5 h-5" /> Print Receipt
 </button>

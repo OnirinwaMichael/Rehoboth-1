@@ -126,7 +126,7 @@ export const VitalSignsSheet: React.FC<Props> = ({ patient, admission, userId, o
         <button
           onClick={handleSave}
           disabled={saving || !dirty}
-          className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white rounded-lg font-bold text-xs hover:bg-blue-700 disabled:opacity-40"
+          className="flex items-center gap-2 px-3 py-2 bg-blue-500 text-white rounded-lg font-bold text-xs hover:bg-blue-600 disabled:opacity-40"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save'}
         </button>

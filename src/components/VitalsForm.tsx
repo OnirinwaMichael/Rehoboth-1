@@ -159,7 +159,7 @@ Cancel
 <button
 type="submit"
 disabled={loading}
-className="flex-[2] bg-red-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-red-700 transition-all shadow-lg shadow-red-200 disabled:opacity-50 flex items-center justify-center gap-2"
+className="flex-[2] bg-red-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-red-600 transition-all shadow-sm disabled:opacity-50 flex items-center justify-center gap-2"
 >
 <Save className="w-5 h-5" />
 {loading ? 'Saving...' : 'Save Vital Signs'}
