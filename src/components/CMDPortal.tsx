@@ -17,6 +17,17 @@ photoURL: r.photo_url, phone: r.phone,
 const auditLogFromRow = (r: any): AuditLog => ({
 id: r.id, staffId: r.staff_id, action: r.action, details: r.details, timestamp: r.timestamp,
 });
+// Soft, muted tint per role (badges and initials). Matches the Staff by Role chart.
+const ROLE_TONE: Record<string, string> = {
+CMD: 'bg-violet-50 text-violet-600 ring-1 ring-violet-100',
+Doctor: 'bg-blue-50 text-blue-600 ring-1 ring-blue-100',
+Nurse: 'bg-rose-50 text-rose-600 ring-1 ring-rose-100',
+Lab: 'bg-amber-50 text-amber-700 ring-1 ring-amber-100',
+Pharmacy: 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100',
+Receptionist: 'bg-cyan-50 text-cyan-600 ring-1 ring-cyan-100',
+Accountant: 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100',
+};
+const roleTone = (role: string) => ROLE_TONE[role] || 'bg-slate-50 text-slate-600 ring-1 ring-slate-200';
 // --- Sub-components for Performance ---
 const StaffRow = memo(({ member, currentUserId, onToggleStatus, onDelete }: {
 member: User,
@@ -27,7 +38,7 @@ onDelete: (uid: string) => void
 <tr className="hover:bg-slate-50 transition-colors">
 <td className="px-6 py-4">
 <div className="flex items-center gap-3">
-<div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 font-bold overflow-hidden">
+<div className={cn("w-10 h-10 rounded-full flex items-center justify-center font-bold overflow-hidden", roleTone(member.role))}>
 {member.photoURL ? (
 <img src={member.photoURL} alt="" className="w-full h-full object-cover" />
 ) : (
@@ -43,7 +54,7 @@ member.name.charAt(0)
 <td className="px-6 py-4">
 <span className={cn(
 "text-[11px] font-bold px-2 py-1 rounded-full uppercase",
-member.role === 'CMD' ? "bg-purple-100 text-purple-600" : "bg-blue-100 text-blue-600"
+roleTone(member.role)
 )}>
 {member.role}
 </span>
@@ -53,7 +64,7 @@ member.role === 'CMD' ? "bg-purple-100 text-purple-600" : "bg-blue-100 text-blue
 onClick={() => onToggleStatus(member.uid, member.status)}
 className={cn(
 "flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-lg transition-all",
-member.status === 'active' ? "bg-green-50 text-green-600 hover:bg-green-100" : "bg-red-50 text-red-500 hover:bg-red-100"
+member.status === 'active' ? "bg-green-50 text-green-600 ring-1 ring-green-100 hover:bg-green-100" : "bg-red-50 text-red-500 ring-1 ring-red-100 hover:bg-red-100"
 )}
 >
 {member.status === 'active' ? <CheckCircle className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
@@ -174,7 +185,7 @@ const staffByRole = useMemo(() => {
 const counts: Record<string, number> = {};
 staff.forEach(s => { counts[s.role] = (counts[s.role] || 0) + 1; });
 const colors: Record<string, string> = {
-CMD: '#a78bfa', Doctor: '#60a5fa', Nurse: '#fb7185', Lab: '#fbbf24', Pharmacy: '#34d399', Receptionist: '#22d3ee',
+CMD: '#a78bfa', Doctor: '#60a5fa', Nurse: '#fb7185', Lab: '#fbbf24', Pharmacy: '#34d399', Receptionist: '#22d3ee', Accountant: '#818cf8',
 };
 const total = staff.length || 1;
 const circumference = 2 * Math.PI * 70;
@@ -334,7 +345,7 @@ Deactivate All
 </div>
 <button 
 onClick={() => setBulkDeleteConfirm(true)}
-className="flex items-center gap-2 bg-red-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700 transition-all"
+className="flex items-center gap-2 bg-red-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-red-600 transition-all"
 >
 <Trash2 className="w-3.5 h-3.5" /> Remove Selected
 </button>
@@ -352,7 +363,7 @@ onChange={() => toggleSelectStaff(member.uid)}
 aria-label={`Select ${member.name}`}
 className="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0"
 />
-<div className="w-11 h-11 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 font-bold overflow-hidden shrink-0">
+<div className={cn("w-11 h-11 rounded-full flex items-center justify-center font-bold overflow-hidden shrink-0", roleTone(member.role))}>
 {member.photoURL ? (
 <img src={member.photoURL} alt="" className="w-full h-full object-cover" />
 ) : (
@@ -365,7 +376,7 @@ member.name.charAt(0)
 </div>
 <span className={cn(
 "text-[11px] font-bold px-2.5 py-1 rounded-full uppercase shrink-0",
-member.role === 'CMD' ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700"
+roleTone(member.role)
 )}>
 {member.role}
 </span>
@@ -375,7 +386,7 @@ member.role === 'CMD' ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue
 onClick={() => toggleStaffStatus(member.uid, member.status)}
 className={cn(
 "flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl text-sm font-bold",
-member.status === 'active' ? "bg-green-50 text-green-700 active:bg-green-100" : "bg-red-50 text-red-700 active:bg-red-100"
+member.status === 'active' ? "bg-green-50 text-green-600 ring-1 ring-green-100 active:bg-green-100" : "bg-red-50 text-red-500 ring-1 ring-red-100 active:bg-red-100"
 )}
 >
 {member.status === 'active' ? <CheckCircle className="w-4 h-4" /> : <Clock className="w-4 h-4" />}
@@ -384,7 +395,7 @@ member.status === 'active' ? "bg-green-50 text-green-700 active:bg-green-100" : 
 {member.uid !== userId && (
 <button
 onClick={() => setDeleteConfirm(member.uid)}
-className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-red-50 text-red-700 text-sm font-bold active:bg-red-100"
+className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100 text-sm font-bold active:bg-red-100"
 >
 <Trash2 className="w-4 h-4" /> Remove
 </button>
@@ -424,7 +435,7 @@ className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
 </td>
 <td className="px-6 py-4">
 <div className="flex items-center gap-3">
-<div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 font-bold overflow-hidden">
+<div className={cn("w-10 h-10 rounded-full flex items-center justify-center font-bold overflow-hidden", roleTone(member.role))}>
 {member.photoURL ? (
 <img src={member.photoURL} alt="" className="w-full h-full object-cover" />
 ) : (
@@ -440,7 +451,7 @@ member.name.charAt(0)
 <td className="px-6 py-4">
 <span className={cn(
 "text-[11px] font-bold px-2 py-1 rounded-full uppercase",
-member.role === 'CMD' ? "bg-purple-100 text-purple-600" : "bg-blue-100 text-blue-600"
+roleTone(member.role)
 )}>
 {member.role}
 </span>
@@ -450,7 +461,7 @@ member.role === 'CMD' ? "bg-purple-100 text-purple-600" : "bg-blue-100 text-blue
 onClick={() => toggleStaffStatus(member.uid, member.status)}
 className={cn(
 "flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-lg transition-all",
-member.status === 'active' ? "bg-green-50 text-green-600 hover:bg-green-100" : "bg-red-50 text-red-500 hover:bg-red-100"
+member.status === 'active' ? "bg-green-50 text-green-600 ring-1 ring-green-100 hover:bg-green-100" : "bg-red-50 text-red-500 ring-1 ring-red-100 hover:bg-red-100"
 )}
 >
 {member.status === 'active' ? <CheckCircle className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
@@ -706,7 +717,7 @@ Cancel
 </button>
 <button
 onClick={() => handleDeleteStaff(deleteConfirm)}
-className="flex-1 px-4 py-3 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-all shadow-lg shadow-red-200"
+className="flex-1 px-4 py-3 rounded-xl bg-red-500 text-white font-bold hover:bg-red-600 transition-all shadow-sm"
 >
 Remove
 </button>
