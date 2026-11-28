@@ -79,7 +79,7 @@ return (
 <tr className="hover:bg-slate-50 transition-colors group">
 <td className="px-6 py-4">
 <div className="flex items-center gap-3">
-<div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xs">
+<div className="w-8 h-8 bg-blue-50 ring-1 ring-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold text-xs">
 {first.patient?.name.charAt(0)}
 </div>
 <div>
@@ -952,7 +952,7 @@ className="p-2 text-slate-400 hover:text-red-600 transition-colors"
 {isAddingResource && (
 <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
 <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto pb-safe">
-<div className="p-6 border-b border-slate-100 bg-slate-900 text-white flex items-center justify-between">
+<div className="p-6 border-b border-slate-100 bg-slate-700 text-white flex items-center justify-between">
 <h3 className="text-lg font-bold flex items-center gap-2">
 <Package className="w-5 h-5 text-blue-400" /> {editingResource ? 'Edit Resource' : 'Add Resource'}
 </h3>
@@ -1024,7 +1024,7 @@ onCancel={() => setDeletingResource(null)}
 ) : view === 'manual' ? (
 <div className="max-w-2xl mx-auto">
 <form onSubmit={handleManualEntry} className="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
-<div className="p-6 border-b border-slate-100 bg-slate-900 text-white flex items-center gap-2">
+<div className="p-6 border-b border-slate-100 bg-slate-700 text-white flex items-center gap-2">
 <Plus className="w-5 h-5 text-blue-400" />
 <h3 className="font-bold">Manual Lab Entry</h3>
 </div>
@@ -1239,7 +1239,7 @@ className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover
 <FlaskConical className="w-5 h-5 text-purple-500" /> Test Queue
 </h3>
 <div className="flex gap-2 text-xs font-bold uppercase tracking-wider">
-<button type="button" onClick={() => setQueueStatusFilter('all')} className={cn("px-3 py-1 rounded-full transition-colors", queueStatusFilter === 'all' ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200")}>All</button>
+<button type="button" onClick={() => setQueueStatusFilter('all')} className={cn("px-3 py-1 rounded-full transition-colors", queueStatusFilter === 'all' ? "bg-slate-700 text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200")}>All</button>
 <button type="button" onClick={() => setQueueStatusFilter('pending')} className={cn("flex items-center gap-1 px-3 py-1 rounded-full transition-colors", queueStatusFilter === 'pending' ? "bg-orange-500 text-white" : "bg-orange-50 text-orange-500 hover:bg-orange-100")}><Clock className="w-3 h-3" /> Pending</button>
 <button type="button" onClick={() => setQueueStatusFilter('completed')} className={cn("flex items-center gap-1 px-3 py-1 rounded-full transition-colors", queueStatusFilter === 'completed' ? "bg-green-500 text-white" : "bg-green-50 text-green-500 hover:bg-green-100")}><CheckCircle className="w-3 h-3" /> Completed</button>
 </div>

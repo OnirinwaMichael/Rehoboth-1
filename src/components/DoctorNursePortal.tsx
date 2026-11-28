@@ -959,7 +959,7 @@ return (
 <td className="py-4 text-sm text-slate-600"><Time value={record.createdAt} pattern="MMM d, yyyy HH:mm" /></td>
 <td className="py-4">
 <div className="flex items-center gap-3">
-<div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs">
+<div className="w-8 h-8 rounded-full bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center font-bold text-xs">
 {(record.patient?.name || record.patientId).charAt(0)}
 </div>
 <div>
@@ -1070,7 +1070,7 @@ placeholder="Search by name or Card ID"
 <tr key={p.cardId} className="hover:bg-slate-50 transition-colors cursor-pointer" onClick={() => selectPatientDirectly(p)}>
 <td className="py-4">
 <div className="flex items-center gap-3">
-<div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs">
+<div className="w-8 h-8 rounded-full bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center font-bold text-xs">
 {p.name.charAt(0)}
 </div>
 <p className="text-sm font-bold text-slate-900">{p.name}</p>
@@ -1102,14 +1102,14 @@ placeholder="Search by name or Card ID"
 <button
 type="button"
 onClick={() => setLabResultsFilter('all')}
-className={cn("px-3 py-2 text-xs font-bold transition-all", labResultsFilter === 'all' ? "bg-purple-600 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
+className={cn("px-3 py-2 text-xs font-bold transition-all", labResultsFilter === 'all' ? "bg-purple-500 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
 >
 All
 </button>
 <button
 type="button"
 onClick={() => setLabResultsFilter('pending')}
-className={cn("px-3 py-2 text-xs font-bold transition-all", labResultsFilter === 'pending' ? "bg-purple-600 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
+className={cn("px-3 py-2 text-xs font-bold transition-all", labResultsFilter === 'pending' ? "bg-purple-500 text-white" : "bg-white text-slate-500 hover:bg-slate-50")}
 >
 Pending
 </button>
@@ -1149,7 +1149,7 @@ className={cn("hover:bg-slate-50 transition-colors", test.patient && "cursor-poi
 </td>
 <td className="py-4">
 <div className="flex items-center gap-3">
-<div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs">
+<div className="w-8 h-8 rounded-full bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center font-bold text-xs">
 {test.patient?.name?.charAt(0) || test.patientId.charAt(0)}
 </div>
 <div>
@@ -1225,7 +1225,7 @@ className={cn("hover:bg-slate-50 transition-colors", admission.patient && "curso
 </td>
 <td className="py-4">
 <div className="flex items-center gap-3">
-<div className="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs">
+<div className="w-8 h-8 rounded-full bg-purple-50 ring-1 ring-purple-100 text-purple-500 flex items-center justify-center font-bold text-xs">
 {admission.patient?.name?.charAt(0) || admission.patientId.charAt(0)}
 </div>
 <div>
@@ -1361,7 +1361,7 @@ onClick={() => record.patient && selectPatientDirectly(record.patient)}
 className="w-full p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex justify-between items-center text-left hover:bg-slate-100 transition-colors"
 >
 <div className="flex items-center gap-4">
-<div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+<div className="w-10 h-10 bg-blue-50 ring-1 ring-blue-100 rounded-full flex items-center justify-center text-blue-500 font-bold">
 {(record.patient?.name || record.patientId).charAt(0)}
 </div>
 <div>
@@ -1446,7 +1446,7 @@ className="w-full flex items-center justify-center gap-2 py-3 bg-sky-50 text-sky
 {activeAdmission ? (
 <>
 <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center">
-<p className="text-[11px] font-black uppercase tracking-widest text-amber-700">Currently Admitted</p>
+<p className="text-[11px] font-bold uppercase tracking-widest text-amber-700">Currently Admitted</p>
 <p className="text-[11px] text-amber-600">since <Time value={activeAdmission.admittedAt} pattern="MMM d, yyyy HH:mm" /></p>
 </div>
 <button
@@ -1463,7 +1463,7 @@ className="w-full flex items-center justify-center gap-2 py-3 bg-rose-50 text-ro
 </button>
 <button
 onClick={() => setShowDischargeConfirm(true)}
-className="w-full flex items-center justify-center gap-2 py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all"
+className="w-full flex items-center justify-center gap-2 py-3 bg-slate-700 text-white rounded-xl font-bold hover:bg-slate-700 transition-all"
 >
 Discharge Patient
 </button>
@@ -1511,7 +1511,7 @@ Antenatal Follow-up
 </div>
 <button
 onClick={() => { setContinueRecord(rec); setContinueRxItems([]); setContinueNote(''); }}
-className="shrink-0 px-4 py-2 bg-amber-600 text-white rounded-lg font-bold text-xs hover:bg-amber-700"
+className="shrink-0 px-4 py-2 bg-amber-500 text-white rounded-lg font-bold text-xs hover:bg-amber-600"
 >
 Continue
 </button>
@@ -1535,13 +1535,13 @@ Continue
 )}
 <div className="flex items-center gap-2 mt-1">
 <span className={cn(
-"text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border",
+"text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
 test.result ? "bg-green-50 text-green-600 border-green-100" : "bg-orange-50 text-orange-600 border-orange-100"
 )}>
 {test.result ? 'Completed' : 'Pending'}
 </span>
 <span className={cn(
-"text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border",
+"text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
 test.paymentStatus === 'paid' && "bg-green-50 text-green-600 border-green-100",
 test.paymentStatus === 'partial' && "bg-blue-50 text-blue-600 border-blue-100",
 test.paymentStatus === 'pending' && "bg-slate-100 text-slate-500 border-slate-200",
@@ -1655,7 +1655,7 @@ record.paymentStatus === 'paid' ? "bg-green-100 text-green-700" : "bg-yellow-100
 {record.paymentStatus}
 </span>
 )}
-<span className="font-black text-orange-700">₦{record.paymentFee.toLocaleString()}</span>
+<span className="font-bold text-orange-700">₦{record.paymentFee.toLocaleString()}</span>
 </div>
 </div>
 )}
@@ -1717,7 +1717,7 @@ className="flex-1 p-3 rounded-xl border border-amber-300 bg-white focus:ring-2 f
 type="button"
 onClick={handleAddFamilyMember}
 disabled={addingFamilyMember || !newFamilyMemberName.trim()}
-className="px-4 rounded-xl bg-amber-600 text-white font-bold text-sm hover:bg-amber-700 disabled:opacity-50 flex items-center gap-1"
+className="px-4 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 disabled:opacity-50 flex items-center gap-1"
 >
 <Plus className="w-4 h-4" /> Add
 </button>
@@ -1986,7 +1986,7 @@ className="flex-1 p-2 text-xs border border-slate-200 rounded-lg outline-none fo
 {formData.prescriptionItems.length > 0 && (
 <div className="flex items-center justify-between px-2 pt-2 border-t border-slate-200">
 <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">Prescription Total</span>
-<span className="text-lg font-black text-green-700">₦{prescriptionTotal.toLocaleString()}</span>
+<span className="text-lg font-bold text-green-700">₦{prescriptionTotal.toLocaleString()}</span>
 </div>
 )}
 </div>
@@ -2048,7 +2048,7 @@ className="p-1 text-red-500 hover:bg-red-50 rounded"
 {formData.recommendedTests.length > 0 && (
 <div className="flex items-center justify-between px-2 pt-2 border-t border-slate-200">
 <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">Tests Total</span>
-<span className="text-lg font-black text-purple-700">
+<span className="text-lg font-bold text-purple-700">
 ₦{formData.recommendedTests.reduce((sum, t) => sum + (parseFloat(t.price) || 0), 0).toLocaleString()}
 </span>
 </div>
@@ -2122,7 +2122,7 @@ checked={formData.admissionRecommended}
 onChange={e => setFormData({ ...formData, admissionRecommended: e.target.checked })}
 className="sr-only"
 />
-<div className={cn("w-14 h-7 rounded-full transition-colors", formData.admissionRecommended ? "bg-blue-600" : "bg-slate-300")}></div>
+<div className={cn("w-14 h-7 rounded-full transition-colors", formData.admissionRecommended ? "bg-blue-500" : "bg-slate-300")}></div>
 <div className={cn("absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-300", formData.admissionRecommended && "translate-x-7")}></div>
 </div>
 </label>
@@ -2146,7 +2146,7 @@ checked={formData.cSectionRecommended}
 onChange={e => setFormData({ ...formData, cSectionRecommended: e.target.checked })}
 className="sr-only"
 />
-<div className={cn("w-14 h-7 rounded-full transition-colors", formData.cSectionRecommended ? "bg-red-600" : "bg-slate-300")}></div>
+<div className={cn("w-14 h-7 rounded-full transition-colors", formData.cSectionRecommended ? "bg-red-500" : "bg-slate-300")}></div>
 <div className={cn("absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-300", formData.cSectionRecommended && "translate-x-7")}></div>
 </div>
 </label>
@@ -2295,7 +2295,7 @@ Cancel
 </button>
 <button
 onClick={confirmAdmitPatient}
-className="flex-1 px-4 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors shadow-lg shadow-amber-200"
+className="flex-1 px-4 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors shadow-sm"
 >
 Admit Patient
 </button>
@@ -2454,7 +2454,7 @@ className="w-full p-2 text-xs border border-slate-200 rounded-lg outline-none bg
 <div className="p-6 border-t border-slate-100 shrink-0">
 <button
 onClick={handleContinueSubmit}
-className="w-full bg-amber-600 text-white py-3 rounded-xl font-bold hover:bg-amber-700 transition-all flex items-center justify-center gap-2"
+className="w-full bg-amber-500 text-white py-3 rounded-xl font-bold hover:bg-amber-600 transition-all flex items-center justify-center gap-2"
 >
 <Save className="w-4 h-4" /> Save & Continue
 </button>

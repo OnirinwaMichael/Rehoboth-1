@@ -690,7 +690,7 @@ busy={rxBusy}
 {rx.paymentStatus && (
 <span className={cn(
 "text-[11px] font-bold uppercase",
-rx.paymentStatus === 'paid' ? "text-green-500" : "text-amber-500"
+rx.paymentStatus === 'paid' ? "text-green-600" : "text-amber-600"
 )}>
 {rx.paymentStatus}
 </span>
