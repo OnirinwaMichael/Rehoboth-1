@@ -174,7 +174,7 @@ const staffByRole = useMemo(() => {
 const counts: Record<string, number> = {};
 staff.forEach(s => { counts[s.role] = (counts[s.role] || 0) + 1; });
 const colors: Record<string, string> = {
-CMD: '#7c3aed', Doctor: '#2563eb', Nurse: '#e11d48', Lab: '#d97706', Pharmacy: '#059669', Receptionist: '#0891b2',
+CMD: '#a78bfa', Doctor: '#60a5fa', Nurse: '#fb7185', Lab: '#fbbf24', Pharmacy: '#34d399', Receptionist: '#22d3ee',
 };
 const total = staff.length || 1;
 const circumference = 2 * Math.PI * 70;
@@ -511,7 +511,7 @@ return (
 onClick={() => setShowLogs(!showLogs)}
 className={cn(
 "flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all",
-showLogs ? "bg-slate-900 text-white" : "bg-white border border-slate-200 text-slate-600"
+showLogs ? "bg-slate-700 text-white" : "bg-white border border-slate-200 text-slate-600"
 )}
 >
 {showLogs ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
@@ -519,7 +519,7 @@ showLogs ? "bg-slate-900 text-white" : "bg-white border border-slate-200 text-sl
 </button>
 <button
 onClick={() => setIsAddingStaff(true)}
-className="flex items-center gap-2 bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
+className="flex items-center gap-2 bg-blue-500 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-600 transition-all shadow-sm"
 >
 <UserPlus className="w-5 h-5" />
 Add Staff
@@ -568,7 +568,7 @@ Add Staff
 {last7DaysAuditActivity.map((d, i) => {
 const max = Math.max(...last7DaysAuditActivity.map(x => x.count), 1);
 return (
-<div key={i} className={cn("w-1.5 rounded-sm", i === 6 ? "bg-blue-500" : "bg-slate-200")}
+<div key={i} className={cn("w-1.5 rounded-sm", i === 6 ? "bg-blue-400" : "bg-slate-200")}
 style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}: ${d.count}`} />
 );
 })}
@@ -576,7 +576,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
 <span className="text-slate-400">vs yesterday</span>
-<span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", auditActivityTrendPct >= 0 ? "text-blue-600 bg-blue-50" : "text-red-500 bg-red-50")}>
+<span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", auditActivityTrendPct >= 0 ? "text-blue-500 bg-blue-50" : "text-red-500 bg-red-50")}>
 {auditActivityTrendPct >= 0 ? '↑' : '↓'} {Math.abs(auditActivityTrendPct)}%
 </span>
 </div>
@@ -595,14 +595,14 @@ key={seg.key}
 cx="100" cy="100" r="70"
 fill="none"
 stroke={seg.color}
-strokeWidth="28"
+strokeWidth="20"
 strokeDasharray={seg.dasharray}
 strokeDashoffset={seg.dashoffset}
 />
 ))}
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center">
-<span className="text-xl font-black text-slate-900">{staff.length}</span>
+<span className="text-xl font-bold text-slate-900">{staff.length}</span>
 </div>
 </div>
 <div className="space-y-1.5">
