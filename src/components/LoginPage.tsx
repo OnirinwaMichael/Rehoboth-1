@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 import { toast } from 'sonner';
 import { LogIn, Users, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../lib/auth';
+import { ChristmasHero, queueChristmasGreeting, clearChristmasGreeting } from './Christmas';
+import { isFestiveSeason } from '../lib/season';
 // Unchanged from the original — kept exactly as designed.
 export const ECGLogo = () => {
 return (
@@ -55,6 +57,7 @@ const [submitting, setSubmitting] = useState(false);
 useEffect(() => {
 if (user) navigate('/dashboard');
 }, [user, navigate]);
+const festive = isFestiveSeason();
 if (loading) return <div className="flex items-center justify-center h-dvh">Loading...</div>;
 const handleLogin = async (e: React.FormEvent) => {
 e.preventDefault();
@@ -64,15 +67,19 @@ return;
 }
 setSubmitting(true);
 try {
+queueChristmasGreeting();
 await loginWithPassword(email, password);
 } catch {
+clearChristmasGreeting();
 // toast already shown inside loginWithPassword
 } finally {
 setSubmitting(false);
 }
 };
 return (
-<div className="min-h-dvh flex flex-col items-center justify-center bg-slate-50 p-4 pt-safe pb-safe">
+<div className={`min-h-dvh flex flex-col items-center justify-center bg-slate-50 p-4 pt-safe pb-safe ${festive ? 'lg:flex-row lg:gap-10 lg:py-6' : ''}`}>
+{festive && <ChristmasHero className="w-full max-w-md md:max-w-xl mt-4 mb-6 lg:my-0" />}
+<div className={`w-full max-w-md flex flex-col items-center ${festive ? 'xmas-login-col' : ''}`}>
 <ECGLogo />
 <motion.div
 initial={{ opacity: 0, y: 20 }}
@@ -138,6 +145,7 @@ New staff: your CMD will give you a temporary password to log in with.
 </p>
 </div>
 </motion.div>
+</div>
 </div>
 );
 };

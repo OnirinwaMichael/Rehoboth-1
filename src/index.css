@@ -134,3 +134,30 @@
     min-height: 0 !important;
   }
 }
+
+/* Christmas decorations (see components/Christmas.tsx). Every element is visible
+   without animation, so reduced-motion users get a still picture. */
+.xmas-night { background: radial-gradient(120% 90% at 75% 15%, #2f7a45 0%, #14532d 45%, #06281a 100%); }
+.xmas-flake { animation: xmas-fall 7s linear infinite; }
+@keyframes xmas-fall { 0% { transform: translateY(-10px) rotate(0); opacity: 0; } 20%, 80% { opacity: 0.85; } 100% { transform: translateY(40px) rotate(120deg); opacity: 0; } }
+.xmas-greeting {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fde68a;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+}
+.xmas-letter { display: inline-block; animation: xmas-wave 2.8s ease-in-out infinite; }
+.xmas-twinkle { animation: xmas-twinkle 2s ease-in-out infinite; }
+.xmas-glow, .xmas-star, .xmas-breathe { transform-box: fill-box; transform-origin: center; }
+.xmas-glow { animation: xmas-glow 3s ease-in-out infinite; }
+.xmas-star { animation: xmas-star 2.4s ease-in-out infinite; }
+.xmas-breathe { animation: xmas-breathe 4s ease-in-out infinite; }
+@keyframes xmas-wave { 0%, 40%, 100% { transform: translateY(0); color: #fde68a; } 20% { transform: translateY(-0.18em); color: #fff; } }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes xmas-glow { 0%, 100% { opacity: 0.75; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes xmas-star { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes xmas-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+/* Short laptop screens: shrink the sign-in column so it fits beside the scene. */
+@media (min-width: 64rem) and (max-height: 56rem) { .xmas-login-col { zoom: 0.82; } }

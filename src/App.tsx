@@ -19,6 +19,8 @@ import { PatientSearch } from './components/PatientSearch';
 import { SystemClock } from './components/SystemClock';
 import { TimeFormatSync } from './components/TimeFormatSync';
 import { IdleLogout } from './components/IdleLogout';
+import { ChristmasBanner, ChristmasPopup } from './components/Christmas';
+import { isFestiveSeason } from './lib/season';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { checkSystemHealth } from './lib/supabase';
 import { usePendingBillsAlert } from './lib/usePendingBillsAlert';
@@ -214,6 +216,7 @@ user.name.charAt(0)
 </div>
 </div>
 </main>
+<ChristmasPopup name={user.name} />
 {/* Profile Modal */}
 <AnimatePresence>
 {isProfileOpen && (
@@ -282,6 +285,7 @@ default: return (
 };
 return (
 <div className="space-y-4 sm:space-y-8">
+{isFestiveSeason() && <ChristmasBanner />}
 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6">
 <div>
 <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
