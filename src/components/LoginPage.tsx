@@ -98,10 +98,10 @@ className="max-w-md w-full"
 </div>
 <form onSubmit={handleLogin} className="space-y-4">
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+<label htmlFor="login-email" className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
 <Mail className="w-3 h-3" /> Email Address
 </label>
-<input
+<input id="login-email" autoComplete="username"
 type="email"
 value={email}
 onChange={(e) => setEmail(e.target.value)}
@@ -111,7 +111,7 @@ placeholder="staff@rehoboth.com"
 </div>
 <div className="space-y-1.5">
 <div className="flex items-center justify-between">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+<label htmlFor="login-password" className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
 <Lock className="w-3 h-3" /> Password
 </label>
 <button
@@ -123,7 +123,7 @@ className="text-blue-600 hover:text-blue-700 text-xs font-bold flex items-center
 {showPassword ? 'Hide' : 'Show'}
 </button>
 </div>
-<input
+<input id="login-password" autoComplete="current-password"
 type={showPassword ? 'text' : 'password'}
 value={password}
 onChange={(e) => setPassword(e.target.value)}
@@ -140,7 +140,7 @@ className="w-full bg-slate-900 text-white py-4 rounded-xl font-bold text-lg hove
 {submitting ? 'Signing in...' : 'Login'}
 </button>
 </form>
-<p className="text-[10px] text-slate-400 text-center">
+<p className="text-xs text-slate-500 text-center">
 New staff: your CMD will give you a temporary password to log in with.
 </p>
 </div>

@@ -10,7 +10,7 @@ export function EmptyState({ message, className }: { message: string; className?
   return (
     <p className={cn('flex flex-col items-center justify-center gap-2 text-center', className)}>
       <Inbox className="w-8 h-8 text-slate-300" strokeWidth={1.5} aria-hidden="true" />
-      <span className="text-sm text-slate-400">{message}</span>
+      <span className="text-sm text-slate-500">{message}</span>
     </p>
   );
 }

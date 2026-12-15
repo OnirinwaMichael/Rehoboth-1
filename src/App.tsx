@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { X, LogOut, LayoutDashboard, Users, ClipboardList, FlaskConical, Pill, ShieldCheck, Activity, Search, Menu, Settings, History, Calendar, UserPlus, UserSearch, Wallet, CheckCircle, TrendingDown, FileSpreadsheet } from 'lucide-react';
@@ -7,24 +7,25 @@ import { format } from 'date-fns';
 import { AuthProvider, useAuth } from './lib/auth';
 import { LoginPage } from './components/LoginPage';
 import { ForcePasswordChange } from './components/ForcePasswordChange';
-import { ReceptionistPortal } from './components/ReceptionistPortal';
-import { DoctorNursePortal } from './components/DoctorNursePortal';
-import { LabPortal } from './components/LabPortal';
-import { FinancePortal } from './components/FinancePortal';
-import { PharmacyPortal } from './components/PharmacyPortal';
-import { CMDPortal } from './components/CMDPortal';
-import { ProfileSettings } from './components/ProfileSettings';
-import { ClinicalBoard } from './components/ClinicalBoard';
-import { PatientSearch } from './components/PatientSearch';
 import { SystemClock } from './components/SystemClock';
 import { TimeFormatSync } from './components/TimeFormatSync';
 import { IdleLogout } from './components/IdleLogout';
 import { ChristmasBanner, ChristmasPopup } from './components/Christmas';
 import { isFestiveSeason } from './lib/season';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { checkSystemHealth } from './lib/supabase';
 import { usePendingBillsAlert } from './lib/usePendingBillsAlert';
 import { AnimatePresence } from 'motion/react';
+import { lazyNamed } from './lib/lazyNamed';
+import { StatusBadge } from './components/StatusBadge';
+const ReceptionistPortal = lazyNamed(() => import('./components/ReceptionistPortal'), 'ReceptionistPortal');
+const DoctorNursePortal = lazyNamed(() => import('./components/DoctorNursePortal'), 'DoctorNursePortal');
+const LabPortal = lazyNamed(() => import('./components/LabPortal'), 'LabPortal');
+const PharmacyPortal = lazyNamed(() => import('./components/PharmacyPortal'), 'PharmacyPortal');
+const CMDPortal = lazyNamed(() => import('./components/CMDPortal'), 'CMDPortal');
+const ProfileSettings = lazyNamed(() => import('./components/ProfileSettings'), 'ProfileSettings');
+const ClinicalBoard = lazyNamed(() => import('./components/ClinicalBoard'), 'ClinicalBoard');
+const PatientSearch = lazyNamed(() => import('./components/PatientSearch'), 'PatientSearch');
+
 const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 const { user, logout } = useAuth();
 const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
@@ -122,7 +123,7 @@ lastGroup = item.group;
 return (
 <React.Fragment key={idx}>
 {showGroupLabel && (
-<p className="px-3 pt-4 pb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">{item.group}</p>
+<p className="px-3 pt-4 pb-1 text-xs font-bold text-slate-400 uppercase tracking-wider">{item.group}</p>
 )}
 <button
 onClick={() => {
@@ -149,7 +150,7 @@ currentView === item.label
 </span>
 {showLabels && <span className="font-medium text-sm truncate">{item.label}</span>}
 {showLabels && item.label === 'Finance' && pendingBillPatients > 0 && (
-<span className="ml-auto bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full" title="Patients with unpaid bills">{pendingBillPatients}</span>
+<span className="ml-auto bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full" title="Patients with unpaid bills">{pendingBillPatients}</span>
 )}
 </button>
 </React.Fragment>
@@ -226,10 +227,10 @@ onClick={(e) => {
 if (e.target === e.currentTarget) setIsProfileOpen(false);
 }}
 >
-<ProfileSettings
+<Suspense fallback={null}><ProfileSettings
 user={{ uid: user.id, email: user.email, role: user.role, name: user.name, status: user.status, photoURL: user.photoUrl, phone: user.phone }}
 onClose={() => setIsProfileOpen(false)}
-/>
+/></Suspense>
 </div>
 )}
 </AnimatePresence>
@@ -300,21 +301,17 @@ Welcome back, {user.name.split(' ')[0]}!
 <Calendar className="w-5 h-5 sm:w-6 sm:h-6" />
 </div>
 <div>
-<p className="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider">{format(new Date(), 'EEEE')}</p>
+<p className="text-xs sm:text-xs font-bold text-slate-400 uppercase tracking-wider">{format(new Date(), 'EEEE')}</p>
 <p className="text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap">{format(new Date(), 'MMMM do, yyyy')}</p>
 </div>
 </div>
 </div>
-{renderContent()}
+<Suspense fallback={<p role="status" className="py-16 text-center text-sm text-slate-500">Loading…</p>}>{renderContent()}</Suspense>
 </div>
 );
 };
 // --- App ---
 export default function App() {
-const [systemStatus, setSystemStatus] = useState<{ auth: boolean; database: boolean; online: boolean } | null>(null);
-useEffect(() => {
-checkSystemHealth().then(setSystemStatus);
-}, []);
 return (
 <ErrorBoundary>
 <AuthProvider>
@@ -332,22 +329,7 @@ return (
 <TimeFormatSync />
 <IdleLogout />
 <Toaster position="top-center" richColors />
-{/* System Status Indicator: a compact dot on phones so it never covers content, full label from sm up */}
-<div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 pointer-events-none">
-<div
-role="status"
-aria-label={systemStatus?.database ? 'System online' : 'System offline'}
-className={cn(
-"flex items-center gap-2 rounded-full text-[10px] font-bold shadow-lg backdrop-blur-md transition-all p-2 sm:px-3 sm:py-1.5",
-systemStatus?.database ? "bg-green-500/15 text-green-700" : "bg-red-500/15 text-red-700"
-)}>
-<div className={cn(
-"w-2 h-2 rounded-full animate-pulse",
-systemStatus?.database ? "bg-green-500" : "bg-red-500"
-)} />
-<span className="hidden sm:inline">{systemStatus?.database ? 'SYSTEM ONLINE' : 'SYSTEM OFFLINE'}</span>
-</div>
-</div>
+<StatusBadge />
 </AuthProvider>
 </ErrorBoundary>
 );

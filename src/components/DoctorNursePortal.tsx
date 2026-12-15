@@ -871,7 +871,7 @@ className="flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all
 </button>
 <form onSubmit={handleSearch} className="flex gap-2">
 <div className="relative">
-<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
 <input
 value={searchId}
 onChange={e => setSearchId(e.target.value)}
@@ -889,7 +889,7 @@ className="w-full flex items-center justify-between text-left px-4 py-2 text-sm 
 >
 <div className="min-w-0">
 <p className="font-bold text-slate-900 truncate">{p.name}</p>
-<p className="text-[11px] text-slate-400">{p.age} · {p.gender}</p>
+<p className="text-xs text-slate-500">{p.age} · {p.gender}</p>
 </div>
 <span className="text-xs font-bold text-blue-600 shrink-0 ml-2">{p.cardId}</span>
 </button>
@@ -927,7 +927,7 @@ Today
 </button>
 </div>
 <div className="relative">
-<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
 <input
 value={recordsSearch}
 onChange={e => setRecordsSearch(e.target.value)}
@@ -940,7 +940,7 @@ placeholder="Search patient or Card ID"
 <div className="overflow-x-auto scroll-thin table-scroll [&_table]:block [&_thead]:hidden [&_tbody]:block [&_tr]:block [&_tr]:p-4 [&_tr]:border-b [&_tr]:border-slate-100 [&_td]:block [&_td]:!px-0 [&_td]:!py-1 [&_td:empty]:hidden">
 <table className="w-full">
 <thead>
-<tr className="text-left text-xs font-bold text-slate-400 uppercase border-b border-slate-100">
+<tr className="text-left text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
 <th className="pb-4 font-bold">Date</th>
 <th className="pb-4 font-bold">Patient</th>
 <th className="pb-4 font-bold">Diagnosis</th>
@@ -966,7 +966,7 @@ return (
 <p className="text-sm font-bold text-slate-900">{record.patient?.name || 'Unknown Patient'}</p>
 <p className="text-xs text-slate-500">{record.patientId}</p>
 {familyLabel(record.familyMemberId) && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
+<p className="text-xs font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
 )}
 </div>
 </div>
@@ -998,7 +998,7 @@ className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:underli
 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
 {recTests.length > 0 && (
 <div>
-<p className="font-bold text-slate-400 uppercase mb-1">Lab tests</p>
+<p className="font-bold text-slate-500 uppercase mb-1">Lab tests</p>
 <div className="space-y-1">
 {recTests.map(t => (
 <div key={t.id} className="flex justify-between gap-2">
@@ -1011,11 +1011,11 @@ className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:underli
 )}
 {recDrugs.length > 0 && (
 <div>
-<p className="font-bold text-slate-400 uppercase mb-1">Drugs</p>
+<p className="font-bold text-slate-500 uppercase mb-1">Drugs</p>
 <div className="space-y-1">
 {recDrugs.map(d => (
 <div key={d.id} className="flex justify-between gap-2">
-<span className="font-semibold text-slate-700 break-words">{d.drugName} <span className="font-normal text-slate-400">x{d.quantity}</span></span>
+<span className="font-semibold text-slate-700 break-words">{d.drugName} <span className="font-normal text-slate-500">x{d.quantity}</span></span>
 <span className={cn("font-bold uppercase shrink-0", d.dispensed ? "text-purple-600" : "text-slate-500")}>{d.dispensed ? 'Dispensed' : 'Not dispensed'}</span>
 </div>
 ))}
@@ -1031,7 +1031,7 @@ className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:underli
 })}
 {filteredGlobalRecords.length === 0 && (
 <tr>
-<td colSpan={5} className="py-8 text-center text-slate-400">No records found.</td>
+<td colSpan={5} className="py-8 text-center text-slate-500">No records found.</td>
 </tr>
 )}
 </tbody>
@@ -1045,7 +1045,7 @@ className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:underli
 <UsersIcon className="w-5 h-5 text-blue-500" /> All Patients
 </h3>
 <div className="relative">
-<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
 <input
 value={patientsSearch}
 onChange={e => setPatientsSearch(e.target.value)}
@@ -1057,7 +1057,7 @@ placeholder="Search by name or Card ID"
 <div className="overflow-x-auto scroll-thin table-scroll [&_table]:block [&_thead]:hidden [&_tbody]:block [&_tr]:block [&_tr]:p-4 [&_tr]:border-b [&_tr]:border-slate-100 [&_td]:block [&_td]:!px-0 [&_td]:!py-1 [&_td:empty]:hidden">
 <table className="w-full">
 <thead>
-<tr className="text-left text-xs font-bold text-slate-400 uppercase border-b border-slate-100">
+<tr className="text-left text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
 <th className="pb-4 font-bold">Patient</th>
 <th className="pb-4 font-bold">Card ID</th>
 <th className="pb-4 font-bold">Age / Gender</th>
@@ -1084,7 +1084,7 @@ placeholder="Search by name or Card ID"
 ))}
 {filteredAllPatients.length === 0 && (
 <tr>
-<td colSpan={5} className="py-8 text-center text-slate-400">No patients found.</td>
+<td colSpan={5} className="py-8 text-center text-slate-500">No patients found.</td>
 </tr>
 )}
 </tbody>
@@ -1115,7 +1115,7 @@ Pending
 </button>
 </div>
 <div className="relative">
-<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+<Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
 <input
 value={labResultsSearch}
 onChange={e => setLabResultsSearch(e.target.value)}
@@ -1128,7 +1128,7 @@ placeholder="Search patient or test"
 <div className="overflow-x-auto scroll-thin table-scroll [&_table]:block [&_thead]:hidden [&_tbody]:block [&_tr]:block [&_tr]:p-4 [&_tr]:border-b [&_tr]:border-slate-100 [&_td]:block [&_td]:!px-0 [&_td]:!py-1 [&_td:empty]:hidden">
 <table className="w-full">
 <thead>
-<tr className="text-left text-xs font-bold text-slate-400 uppercase border-b border-slate-100">
+<tr className="text-left text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
 <th className="pb-4 font-bold">Date</th>
 <th className="pb-4 font-bold">Patient</th>
 <th className="pb-4 font-bold">Test Type</th>
@@ -1156,7 +1156,7 @@ className={cn("hover:bg-slate-50 transition-colors", test.patient && "cursor-poi
 <p className="text-sm font-bold text-slate-900">{test.patient?.name || 'Unknown Patient'}</p>
 <p className="text-xs text-slate-500">{test.patientId}</p>
 {familyLabel(test.familyMemberId) && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyLabel(test.familyMemberId)}</p>
+<p className="text-xs font-bold text-amber-700">For: {familyLabel(test.familyMemberId)}</p>
 )}
 </div>
 </div>
@@ -1190,7 +1190,7 @@ View Attached Image
 ))}
 {filteredGlobalLabTests.length === 0 && (
 <tr>
-<td colSpan={5} className="py-8 text-center text-slate-400">
+<td colSpan={5} className="py-8 text-center text-slate-500">
 No lab tests found.
 </td>
 </tr>
@@ -1207,7 +1207,7 @@ No lab tests found.
 <div className="overflow-x-auto scroll-thin table-scroll [&_table]:block [&_thead]:hidden [&_tbody]:block [&_tr]:block [&_tr]:p-4 [&_tr]:border-b [&_tr]:border-slate-100 [&_td]:block [&_td]:!px-0 [&_td]:!py-1 [&_td:empty]:hidden">
 <table className="w-full">
 <thead>
-<tr className="text-left text-xs font-bold text-slate-400 uppercase border-b border-slate-100">
+<tr className="text-left text-xs font-bold text-slate-500 uppercase border-b border-slate-100">
 <th className="pb-4 font-bold">Admitted</th>
 <th className="pb-4 font-bold">Patient</th>
 <th className="pb-4 font-bold">Reason</th>
@@ -1239,7 +1239,7 @@ className={cn("hover:bg-slate-50 transition-colors", admission.patient && "curso
 ))}
 {globalAdmissions.length === 0 && (
 <tr>
-<td colSpan={3} className="py-8 text-center text-slate-400">
+<td colSpan={3} className="py-8 text-center text-slate-500">
 No active admissions.
 </td>
 </tr>
@@ -1259,7 +1259,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 <UsersIcon className="w-6 h-6" />
 </div>
 <div>
-<p className="text-xs font-bold text-slate-400 uppercase">Total Patients</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Total Patients</p>
 <h4 className="text-2xl font-bold text-slate-900">{stats.totalPatients}</h4>
 </div>
 </button>
@@ -1273,7 +1273,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 <span className="w-8 h-8 rounded-lg bg-green-50 ring-1 ring-green-100 text-green-500 flex items-center justify-center">
 <ClipboardList className="w-4 h-4" />
 </span>
-<p className="text-xs font-bold text-slate-400 uppercase">Records Today</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Records Today</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
@@ -1289,7 +1289,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
-<span className="text-slate-400">vs yesterday</span>
+<span className="text-slate-500">vs yesterday</span>
 <span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", recordsTrendPct >= 0 ? "text-green-600 bg-green-50" : "text-red-500 bg-red-50")}>
 {recordsTrendPct >= 0 ? '↑' : '↓'} {Math.abs(recordsTrendPct)}%
 </span>
@@ -1304,7 +1304,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 <Activity className="w-6 h-6" />
 </div>
 <div>
-<p className="text-xs font-bold text-slate-400 uppercase">Active Admissions</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Active Admissions</p>
 <h4 className="text-2xl font-bold text-slate-900">{activeAdmissionsCount}</h4>
 </div>
 </button>
@@ -1317,7 +1317,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 <FlaskConical className="w-6 h-6" />
 </div>
 <div>
-<p className="text-xs font-bold text-slate-400 uppercase">Pending Lab Results</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Pending Lab Results</p>
 <h4 className="text-2xl font-bold text-slate-900">{pendingLabResultsCount}</h4>
 </div>
 </button>
@@ -1327,7 +1327,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 <CreditCard className="w-6 h-6" />
 </div>
 <div className="min-w-0">
-<p className="text-xs font-bold text-slate-400 uppercase">Standard Consultation Fee</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Standard Consultation Fee</p>
 <h4 className="text-2xl font-bold text-slate-900">
 {standardFee.loading ? '…' : standardFee.fee === null ? 'Not set' : `₦${standardFee.fee.toLocaleString()}`}
 </h4>
@@ -1342,7 +1342,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items
 <div className="md:col-span-2 lg:col-span-4 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
 <div className="flex items-center justify-between mb-6">
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-<History className="w-5 h-5 text-slate-400" /> Recent Clinical Activity
+<History className="w-5 h-5 text-slate-500" /> Recent Clinical Activity
 </h3>
 <button
 type="button"
@@ -1368,12 +1368,12 @@ className="w-full p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex just
 <p className="font-bold text-slate-900">{record.patient?.name || `Patient ID: ${record.patientId}`}</p>
 <p className="text-xs text-slate-500">{record.diagnosis || 'General Checkup'}</p>
 {familyLabel(record.familyMemberId) && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
+<p className="text-xs font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
 )}
 </div>
 </div>
 <div className="text-right">
-<p className="text-xs font-bold text-slate-400"><Time value={record.createdAt} pattern="MMM d, HH:mm" /></p>
+<p className="text-xs font-bold text-slate-500"><Time value={record.createdAt} pattern="MMM d, HH:mm" /></p>
 </div>
 </button>
 ))}
@@ -1399,19 +1399,19 @@ className="w-full p-4 rounded-xl border border-slate-50 bg-slate-50/50 flex just
 </div>
 <div className="grid grid-cols-2 gap-4 text-sm">
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-<p className="text-[11px] font-bold text-slate-400 uppercase mb-1">Gender</p>
+<p className="text-xs font-bold text-slate-500 uppercase mb-1">Gender</p>
 <p className="font-bold text-slate-700 capitalize">{patient.gender}</p>
 </div>
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-<p className="text-[11px] font-bold text-slate-400 uppercase mb-1">Age</p>
+<p className="text-xs font-bold text-slate-500 uppercase mb-1">Age</p>
 <p className="font-bold text-slate-700">{patient.age}</p>
 </div>
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-<p className="text-[11px] font-bold text-slate-400 uppercase mb-1">Category</p>
+<p className="text-xs font-bold text-slate-500 uppercase mb-1">Category</p>
 <p className="font-bold text-slate-700 capitalize">{patient.category}</p>
 </div>
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-<p className="text-[11px] font-bold text-slate-400 uppercase mb-1">Phone</p>
+<p className="text-xs font-bold text-slate-500 uppercase mb-1">Phone</p>
 <p className="font-bold text-slate-700">{patient.phone}</p>
 </div>
 </div>
@@ -1446,8 +1446,8 @@ className="w-full flex items-center justify-center gap-2 py-3 bg-sky-50 text-sky
 {activeAdmission ? (
 <>
 <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center">
-<p className="text-[11px] font-bold uppercase tracking-widest text-amber-700">Currently Admitted</p>
-<p className="text-[11px] text-amber-600">since <Time value={activeAdmission.admittedAt} pattern="MMM d, yyyy HH:mm" /></p>
+<p className="text-xs font-bold uppercase tracking-widest text-amber-700">Currently Admitted</p>
+<p className="text-xs text-amber-600">since <Time value={activeAdmission.admittedAt} pattern="MMM d, yyyy HH:mm" /></p>
 </div>
 <button
 onClick={() => setShowDrugChart(true)}
@@ -1494,7 +1494,7 @@ Antenatal Follow-up
 )}
 </div>
 <div className="mt-6 pt-6 border-t border-slate-100 space-y-2">
-<p className="text-xs font-bold text-slate-400 uppercase">Address</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Address</p>
 <p className="text-sm text-slate-600">{patient.address}</p>
 </div>
 </div>
@@ -1507,7 +1507,7 @@ Antenatal Follow-up
 <div key={rec.id} className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-amber-100">
 <div className="min-w-0">
 <p className="text-xs font-bold text-slate-900 truncate">{rec.diagnosis || 'No diagnosis yet'}</p>
-<p className="text-[11px] text-slate-400"><Time value={rec.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
+<p className="text-xs text-slate-500"><Time value={rec.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
 </div>
 <button
 onClick={() => { setContinueRecord(rec); setContinueRxItems([]); setContinueNote(''); }}
@@ -1517,7 +1517,7 @@ Continue
 </button>
 </div>
 ))}
-<p className="text-[11px] text-amber-600">Continue lets you review results and prescribe once they're in, without starting a new consultation.</p>
+<p className="text-xs text-amber-600">Continue lets you review results and prescribe once they're in, without starting a new consultation.</p>
 </div>
 )}
 {patientLabTests.length > 0 && (
@@ -1531,17 +1531,17 @@ Continue
 <div className="min-w-0 flex-1">
 <p className="text-xs font-bold text-slate-900 truncate">{test.testType}</p>
 {familyLabel(test.familyMemberId) && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyLabel(test.familyMemberId)}</p>
+<p className="text-xs font-bold text-amber-700">For: {familyLabel(test.familyMemberId)}</p>
 )}
 <div className="flex items-center gap-2 mt-1">
 <span className={cn(
-"text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
+"text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
 test.result ? "bg-green-50 text-green-600 border-green-100" : "bg-orange-50 text-orange-600 border-orange-100"
 )}>
 {test.result ? 'Completed' : 'Pending'}
 </span>
 <span className={cn(
-"text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
+"text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
 test.paymentStatus === 'paid' && "bg-green-50 text-green-600 border-green-100",
 test.paymentStatus === 'partial' && "bg-blue-50 text-blue-600 border-blue-100",
 test.paymentStatus === 'pending' && "bg-slate-100 text-slate-500 border-slate-200",
@@ -1558,7 +1558,7 @@ className="shrink-0 text-xs font-bold text-blue-600 hover:text-blue-700 underlin
 View Result
 </button>
 ) : (
-<span className="shrink-0 text-[11px] text-slate-400 italic">Awaiting lab</span>
+<span className="shrink-0 text-xs text-slate-500 italic">Awaiting lab</span>
 )}
 </div>
 ))}
@@ -1575,7 +1575,7 @@ View Result
 <div key={letter.id} className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
 <div>
 <p className="text-xs font-bold text-slate-900 capitalize">{letter.letterType} Letter</p>
-<p className="text-[11px] text-slate-400">{format(new Date(letter.createdAt), 'MMM d, yyyy')} · {letter.ourRef}</p>
+<p className="text-xs text-slate-500">{format(new Date(letter.createdAt), 'MMM d, yyyy')} · {letter.ourRef}</p>
 </div>
 <button
 onClick={() => setPrintLetter(letter)}
@@ -1590,7 +1590,7 @@ View / Print
 )}
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-<History className="w-4 h-4 text-slate-400" /> Medical History
+<History className="w-4 h-4 text-slate-500" /> Medical History
 </h4>
 <div className="space-y-4">
 {records.map((record, idx) => (
@@ -1603,9 +1603,9 @@ className="w-full p-4 bg-slate-50 hover:bg-slate-100 transition-colors flex item
 <p className="text-xs font-bold text-slate-900">
 {format(new Date(record.createdAt), 'MMM d, yyyy')}
 </p>
-<p className="text-[11px] text-slate-500">{record.diagnosis || 'No diagnosis'}</p>
+<p className="text-xs text-slate-500">{record.diagnosis || 'No diagnosis'}</p>
 {familyLabel(record.familyMemberId) && (
-<p className="text-[11px] font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
+<p className="text-xs font-bold text-amber-700">For: {familyLabel(record.familyMemberId)}</p>
 )}
 </div>
 {expandedRecord === record.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1621,21 +1621,21 @@ className="overflow-hidden bg-white"
 <div className="p-4 space-y-4 text-xs">
 <div className="grid grid-cols-3 gap-2">
 <div className="p-2 bg-blue-50 rounded-lg">
-<p className="text-[11px] font-bold text-blue-400 uppercase">BP</p>
+<p className="text-xs font-bold text-blue-400 uppercase">BP</p>
 <p className="font-bold text-blue-700">{record.vitals?.bloodPressure || '-'}</p>
 </div>
 <div className="p-2 bg-red-50 rounded-lg">
-<p className="text-[11px] font-bold text-red-400 uppercase">Temp</p>
+<p className="text-xs font-bold text-red-400 uppercase">Temp</p>
 <p className="font-bold text-red-700">{record.vitals?.temperature || '-'}</p>
 </div>
 <div className="p-2 bg-green-50 rounded-lg">
-<p className="text-[11px] font-bold text-green-400 uppercase">Sugar</p>
+<p className="text-xs font-bold text-green-400 uppercase">Sugar</p>
 <p className="font-bold text-green-700">{record.vitals?.sugarLevel || '-'}</p>
 </div>
 </div>
 {record.prescriptions && record.prescriptions.length > 0 && (
 <div>
-<p className="font-bold text-slate-400 uppercase mb-1">Prescriptions</p>
+<p className="font-bold text-slate-500 uppercase mb-1">Prescriptions</p>
 <div className="flex flex-wrap gap-1">
 {record.prescriptions.map((p, i) => (
 <span key={i} className="px-2 py-0.5 bg-slate-100 rounded-md">{p}</span>
@@ -1649,7 +1649,7 @@ className="overflow-hidden bg-white"
 <div className="flex items-center gap-2">
 {record.paymentStatus && (
 <span className={cn(
-"px-2 py-0.5 text-[11px] font-bold rounded-full uppercase",
+"px-2 py-0.5 text-xs font-bold rounded-full uppercase",
 record.paymentStatus === 'paid' ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
 )}>
 {record.paymentStatus}
@@ -1680,7 +1680,7 @@ record.paymentStatus === 'paid' ? "bg-green-100 text-green-700" : "bg-yellow-100
 <Stethoscope className="w-5 h-5 text-blue-500" />
 <h3 className="font-bold text-slate-900">Clinical Assessment</h3>
 </div>
-<span className="text-xs font-medium text-slate-400">
+<span className="text-xs font-medium text-slate-500">
 Recording as: <span className="text-blue-600 font-bold">{role}</span>
 </span>
 </div>
@@ -1732,7 +1732,7 @@ className="px-4 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-am
 <div className="overflow-hidden border border-slate-200 rounded-xl">
 <table className="w-full text-left border-collapse">
 <thead>
-<tr className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+<tr className="bg-slate-50 text-xs font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
 <th className="px-4 py-3">Vital Sign</th>
 <th className="px-4 py-3">Value / Observation</th>
 <th className="px-4 py-3">Unit</th>
@@ -1751,7 +1751,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 120/80"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">mmHg</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">mmHg</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1765,7 +1765,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 36.5"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">°C</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">°C</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1779,7 +1779,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 95"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">mg/dL</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">mg/dL</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1793,7 +1793,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 72"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">bpm</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">bpm</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1807,7 +1807,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 16"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">breaths/min</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">breaths/min</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1821,7 +1821,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 98"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">%</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">%</td>
 </tr>
 <tr>
 <td className="px-4 py-3 text-sm font-medium text-slate-700 flex items-center gap-2">
@@ -1835,7 +1835,7 @@ className="w-full p-2 bg-transparent border-none focus:ring-1 focus:ring-blue-50
 placeholder="e.g. 70"
 />
 </td>
-<td className="px-4 py-3 text-xs text-slate-400 font-mono">kg</td>
+<td className="px-4 py-3 text-xs text-slate-500 font-mono">kg</td>
 </tr>
 </tbody>
 </table>
@@ -1874,7 +1874,7 @@ placeholder="Search pharmacy drugs & injections by name..."
 {drugSearch && (
 <div className="absolute z-10 w-full mt-1 top-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden max-h-64 overflow-y-auto">
 {filteredDrugs.length === 0 ? (
-<p className="px-4 py-3 text-sm text-slate-400">No matching drugs in pharmacy inventory.</p>
+<p className="px-4 py-3 text-sm text-slate-500">No matching drugs in pharmacy inventory.</p>
 ) : (
 filteredDrugs.map((drug) => (
 <button
@@ -1883,7 +1883,7 @@ type="button"
 onClick={() => addDrug(drug)}
 className="w-full flex items-center justify-between text-left px-4 py-2 text-sm hover:bg-slate-50 transition-colors"
 >
-<span className={cn("font-medium", expiryStatus(drug.expiryDate).state === 'expired' && "text-slate-400 line-through")}>{drug.name}</span>
+<span className={cn("font-medium", expiryStatus(drug.expiryDate).state === 'expired' && "text-slate-500 line-through")}>{drug.name}</span>
 <span className={cn("text-xs font-bold", expiryStatus(drug.expiryDate).state === 'expired' ? "text-red-600" : "text-slate-500")}>
 {expiryStatus(drug.expiryDate).state === 'expired' ? 'EXPIRED' : `₦${drug.price.toLocaleString()} · Stock: ${drug.stock}`}
 </span>
@@ -1895,7 +1895,7 @@ className="w-full flex items-center justify-between text-left px-4 py-2 text-sm 
 </div>
 <div className="space-y-3">
 {formData.prescriptionItems.length === 0 ? (
-<p className="text-sm text-slate-400 italic p-3">Search and tap a drug or injection above to add it — keep typing to add more.</p>
+<p className="text-sm text-slate-500 italic p-3">Search and tap a drug or injection above to add it — keep typing to add more.</p>
 ) : (
 formData.prescriptionItems.map((item, index) => {
 const { units, total } = prescriptionUnitsAndTotal(item);
@@ -1915,7 +1915,7 @@ className="p-1 text-red-500 hover:bg-red-50 rounded"
 </div>
 </div>
 <div className="flex items-center gap-2">
-<label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Route</label>
+<label className="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0">Route</label>
 <select
 value={item.route}
 onChange={e => updatePrescriptionItem(index, { route: e.target.value as typeof item.route })}
@@ -1930,7 +1930,7 @@ className="flex-1 p-2 text-xs border border-slate-200 rounded-lg outline-none fo
 </div>
 <div className="grid grid-cols-4 gap-2">
 <div>
-<label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Morning</label>
+<label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Morning</label>
 <input
 type="number" min={0}
 value={item.morning}
@@ -1939,7 +1939,7 @@ className="w-full p-2 text-sm text-center border border-slate-200 rounded-lg out
 />
 </div>
 <div>
-<label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Afternoon</label>
+<label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Afternoon</label>
 <input
 type="number" min={0}
 value={item.afternoon}
@@ -1948,7 +1948,7 @@ className="w-full p-2 text-sm text-center border border-slate-200 rounded-lg out
 />
 </div>
 <div>
-<label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Night</label>
+<label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Night</label>
 <input
 type="number" min={0}
 value={item.night}
@@ -1957,7 +1957,7 @@ className="w-full p-2 text-sm text-center border border-slate-200 rounded-lg out
 />
 </div>
 <div>
-<label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Days</label>
+<label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Days</label>
 <input
 type="number" min={1}
 value={item.durationDays}
@@ -2011,7 +2011,7 @@ placeholder="Search approved tests & scans..."
 {testSearch && (
 <div className="absolute z-10 w-full mt-1 top-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden max-h-64 overflow-y-auto">
 {filteredTests.length === 0 ? (
-<p className="px-4 py-3 text-sm text-slate-400">No matching tests in the catalog.</p>
+<p className="px-4 py-3 text-sm text-slate-500">No matching tests in the catalog.</p>
 ) : (
 filteredTests.map((test) => (
 <button
@@ -2106,13 +2106,13 @@ Use standard
 <div className="flex items-center gap-3">
 <div className={cn(
 "w-10 h-10 rounded-lg flex items-center justify-center transition-colors",
-formData.admissionRecommended ? "bg-blue-100 text-blue-600" : "bg-slate-200 text-slate-400"
+formData.admissionRecommended ? "bg-blue-100 text-blue-600" : "bg-slate-200 text-slate-500"
 )}>
 <AlertTriangle className="w-5 h-5" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-900">Recommend Admission</p>
-<p className="text-[11px] text-slate-500 uppercase font-bold">Clinical Alert</p>
+<p className="text-xs text-slate-500 uppercase font-bold">Clinical Alert</p>
 </div>
 </div>
 <div className="relative">
@@ -2130,13 +2130,13 @@ className="sr-only"
 <div className="flex items-center gap-3">
 <div className={cn(
 "w-10 h-10 rounded-lg flex items-center justify-center transition-colors",
-formData.cSectionRecommended ? "bg-red-100 text-red-600" : "bg-slate-200 text-slate-400"
+formData.cSectionRecommended ? "bg-red-100 text-red-600" : "bg-slate-200 text-slate-500"
 )}>
 <Activity className="w-5 h-5" />
 </div>
 <div>
 <p className="text-sm font-bold text-slate-900">Recommend C-SECTION</p>
-<p className="text-[11px] text-slate-500 uppercase font-bold">Surgical Alert</p>
+<p className="text-xs text-slate-500 uppercase font-bold">Surgical Alert</p>
 </div>
 </div>
 <div className="relative">
@@ -2209,8 +2209,8 @@ className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-l
 </div>
 <div className="p-6 space-y-4">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Letter Type</label>
-<select
+<label htmlFor="doctornurseportal-field-1" className="text-sm font-bold text-slate-700">Letter Type</label>
+<select id="doctornurseportal-field-1"
 value={letterDraft.letterType}
 onChange={e => setLetterDraft({ ...letterDraft, letterType: e.target.value as 'diagnosis' | 'referral' })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -2221,8 +2221,8 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </div>
 {letterDraft.letterType === 'referral' && (
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Referred To</label>
-<input
+<label htmlFor="doctornurseportal-field-2" className="text-sm font-bold text-slate-700">Referred To</label>
+<input id="doctornurseportal-field-2"
 value={letterDraft.referredTo}
 onChange={e => setLetterDraft({ ...letterDraft, referredTo: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -2231,16 +2231,16 @@ placeholder="Receiving hospital / specialist"
 </div>
 )}
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Your Ref (optional)</label>
-<input
+<label htmlFor="doctornurseportal-field-3" className="text-sm font-bold text-slate-700">Your Ref (optional)</label>
+<input id="doctornurseportal-field-3"
 value={letterDraft.yourRef}
 onChange={e => setLetterDraft({ ...letterDraft, yourRef: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Letter Content</label>
-<textarea
+<label htmlFor="doctornurseportal-field-4" className="text-sm font-bold text-slate-700">Letter Content</label>
+<textarea id="doctornurseportal-field-4"
 value={letterDraft.body}
 onChange={e => setLetterDraft({ ...letterDraft, body: e.target.value })}
 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none min-h-[180px]"
@@ -2277,8 +2277,8 @@ className="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-e
 </div>
 <div className="p-6 space-y-4">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Reason for Admission (optional)</label>
-<textarea
+<label htmlFor="doctornurseportal-field-5" className="text-sm font-bold text-slate-700">Reason for Admission (optional)</label>
+<textarea id="doctornurseportal-field-5"
 value={admitReason}
 onChange={e => setAdmitReason(e.target.value)}
 autoFocus
@@ -2349,20 +2349,20 @@ className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-l
 </div>
 <div className="p-6 space-y-5 overflow-y-auto">
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-<p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Original Diagnosis</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Original Diagnosis</p>
 <p className="text-sm text-slate-700 whitespace-pre-wrap">{continueRecord.diagnosis || 'None recorded'}</p>
 </div>
 {patientLabTests.filter(t => t.recordId === continueRecord.id).length > 0 && (
 <div>
-<p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Test Results</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Test Results</p>
 <div className="space-y-2">
 {patientLabTests.filter(t => t.recordId === continueRecord.id).map(t => (
 <div key={t.id} className="flex items-center justify-between p-2 bg-slate-50 rounded-lg border border-slate-100">
-<span className="text-xs font-medium text-slate-700">{t.testType}{familyLabel(t.familyMemberId) && <span className="ml-2 text-[11px] font-bold text-amber-700">For: {familyLabel(t.familyMemberId)}</span>}</span>
+<span className="text-xs font-medium text-slate-700">{t.testType}{familyLabel(t.familyMemberId) && <span className="ml-2 text-xs font-bold text-amber-700">For: {familyLabel(t.familyMemberId)}</span>}</span>
 {t.result ? (
 <button onClick={() => setPrintTest(t)} className="text-xs font-bold text-blue-600 underline">View Result</button>
 ) : (
-<span className="text-[11px] text-orange-500 italic">Still pending</span>
+<span className="text-xs text-orange-500 italic">Still pending</span>
 )}
 </div>
 ))}
@@ -2370,11 +2370,11 @@ className="bg-white rounded-2xl shadow-xl border border-slate-100 w-full max-w-l
 </div>
 )}
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700 flex items-center justify-between">
+<label htmlFor="doctornurseportal-field-6" className="text-sm font-bold text-slate-700 flex items-center justify-between">
 Follow-up Note (optional)
 <VoiceDictationButton onFinalResult={text => setContinueNote((continueNote ? continueNote + ' ' : '') + text)} />
 </label>
-<textarea
+<textarea id="doctornurseportal-field-6"
 value={continueNote}
 onChange={e => setContinueNote(e.target.value)}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm min-h-[70px]"
@@ -2396,7 +2396,7 @@ placeholder="Search pharmacy drugs & injections by name..."
 {continueDrugSearch && (
 <div className="absolute z-10 w-full mt-1 top-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden max-h-56 overflow-y-auto">
 {continueFilteredDrugs.length === 0 ? (
-<p className="px-4 py-3 text-sm text-slate-400">No matching drugs.</p>
+<p className="px-4 py-3 text-sm text-slate-500">No matching drugs.</p>
 ) : (
 continueFilteredDrugs.map(drug => (
 <button
@@ -2405,7 +2405,7 @@ type="button"
 onClick={() => addContinueDrug(drug)}
 className="w-full flex items-center justify-between text-left px-4 py-2 text-sm hover:bg-slate-50"
 >
-<span className={cn("font-medium", expiryStatus(drug.expiryDate).state === 'expired' && "text-slate-400 line-through")}>{drug.name}</span>
+<span className={cn("font-medium", expiryStatus(drug.expiryDate).state === 'expired' && "text-slate-500 line-through")}>{drug.name}</span>
 <span className={cn("text-xs font-bold", expiryStatus(drug.expiryDate).state === 'expired' ? "text-red-600" : "text-slate-500")}>
 {expiryStatus(drug.expiryDate).state === 'expired' ? 'EXPIRED' : `₦${drug.price.toLocaleString()}`}
 </span>
@@ -2494,8 +2494,8 @@ setIsNewConsultation(true);
 }, 1000);
 }} className="space-y-4">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Patient Card ID</label>
-<input
+<label htmlFor="doctornurseportal-field-7" className="text-sm font-bold text-slate-700">Patient Card ID</label>
+<input id="doctornurseportal-field-7"
 type="text"
 value={globalConsultationSearch}
 onChange={e => setGlobalConsultationSearch(e.target.value)}

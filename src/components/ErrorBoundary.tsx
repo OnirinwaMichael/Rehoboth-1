@@ -43,7 +43,7 @@ The application encountered an unexpected error. Don't worry, your data is safe.
 </div>
 {this.state.error && (
 <div className="p-4 bg-slate-50 rounded-xl text-left overflow-auto max-h-32">
-<code className="text-[10px] text-red-500 font-mono break-all">
+<code className="text-xs text-red-500 font-mono break-all">
 {this.state.error.toString()}
 </code>
 </div>
@@ -64,7 +64,7 @@ className="w-full flex items-center justify-center gap-2 bg-white border border-
 Reset App State
 </button>
 </div>
-<p className="text-[10px] text-slate-400 font-medium">
+<p className="text-xs text-slate-500 font-medium">
 If the problem persists, please contact technical support.
 </p>
 </motion.div>

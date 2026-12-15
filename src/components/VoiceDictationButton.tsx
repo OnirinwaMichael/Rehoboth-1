@@ -32,7 +32,7 @@ export const VoiceDictationButton: React.FC<Props> = ({ onFinalResult, className
         {isListening ? <MicOff className={size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4'} /> : <Mic className={size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4'} />}
       </button>
       {isListening && interimText && (
-        <div className="absolute z-30 top-full right-0 mt-1 w-56 bg-slate-900 text-white text-[10px] p-2 rounded-lg shadow-xl">
+        <div className="absolute z-30 top-full right-0 mt-1 w-56 bg-slate-900 text-white text-xs p-2 rounded-lg shadow-xl">
           {interimText}
         </div>
       )}

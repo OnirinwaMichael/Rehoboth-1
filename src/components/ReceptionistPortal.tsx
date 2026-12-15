@@ -57,12 +57,12 @@ const PatientCard = memo(({ patient }: { patient: Patient }) => (
 <div className="p-4 rounded-xl border border-slate-50 bg-slate-50/50 hover:bg-slate-50 transition-colors">
 <div className="flex justify-between items-start mb-1">
 <p className="font-bold text-slate-900">{patient.name}</p>
-<span className="text-[11px] font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full uppercase">
+<span className="text-xs font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full uppercase">
 {patient.cardId}
 </span>
 </div>
 <p className="text-xs text-slate-500">{patient.category}</p>
-<p className="text-[11px] text-slate-400 mt-2"><Time value={patient.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
+<p className="text-xs text-slate-500 mt-2"><Time value={patient.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
 </div>
 ));
 const localDay = (iso: string) => format(new Date(iso), 'yyyy-MM-dd');
@@ -678,7 +678,7 @@ className={cn(
 regDay === day ? "bg-emerald-500 border-emerald-600 text-white" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
 )}
 >
-<span className="block text-[11px] font-bold uppercase tracking-wider opacity-80">
+<span className="block text-xs font-bold uppercase tracking-wider opacity-80">
 {day === format(new Date(), 'yyyy-MM-dd') ? 'Today' : format(new Date(`${day}T12:00:00`), 'EEE')}
 </span>
 <span className="block text-sm font-bold">{format(new Date(`${day}T12:00:00`), 'MMM d, yyyy')}</span>
@@ -711,7 +711,7 @@ Couldn't load the patient list. <button type="button" onClick={fetchAllPatients}
 <div className="flex flex-col items-end gap-1.5 shrink-0">
 <span className="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded-full uppercase">{p.cardId}</span>
 <span className={cn(
-"text-[11px] font-bold px-2 py-0.5 rounded-full uppercase",
+"text-xs font-bold px-2 py-0.5 rounded-full uppercase",
 p.registrationType === 'old' ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
 )}>
 {p.registrationType === 'old' ? 'Old' : 'Fresh'}
@@ -736,7 +736,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 <span className="w-8 h-8 rounded-lg bg-teal-50 ring-1 ring-teal-100 text-teal-500 flex items-center justify-center">
 <UsersIcon className="w-4 h-4" />
 </span>
-<p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Patients</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Patients</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
@@ -752,7 +752,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
-<span className="text-slate-400">vs last week</span>
+<span className="text-slate-500">vs last week</span>
 <span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", registrationsTrendPct >= 0 ? "text-teal-600 bg-teal-50" : "text-red-500 bg-red-50")}>
 {registrationsTrendPct >= 0 ? '↑' : '↓'} {Math.abs(registrationsTrendPct)}%
 </span>
@@ -767,7 +767,7 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 <UserPlus className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">New Today</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">New Today</p>
 <h4 className="text-3xl font-bold text-slate-900">{stats.today}</h4>
 </div>
 </button>
@@ -781,7 +781,7 @@ className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-left 
 <span className="w-8 h-8 rounded-lg bg-violet-50 ring-1 ring-violet-100 text-violet-500 flex items-center justify-center">
 <Calendar className="w-4 h-4" />
 </span>
-<p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Today's Appts</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Today's Appts</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
@@ -797,7 +797,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
-<span className="text-slate-400">vs yesterday</span>
+<span className="text-slate-500">vs yesterday</span>
 <span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", appointmentsTrendPct >= 0 ? "text-violet-600 bg-violet-50" : "text-red-500 bg-red-50")}>
 {appointmentsTrendPct >= 0 ? '↑' : '↓'} {Math.abs(appointmentsTrendPct)}%
 </span>
@@ -812,14 +812,14 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 <DollarSign className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div className="min-w-0">
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Bills</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Pending Bills</p>
 <h4 className="text-3xl font-bold text-slate-900">{stats.pendingBills}</h4>
-<p className="text-xs text-slate-400 mt-0.5">{stats.pendingBills === 1 ? 'patient owing' : 'patients owing'}</p>
+<p className="text-xs text-slate-500 mt-0.5">{stats.pendingBills === 1 ? 'patient owing' : 'patients owing'}</p>
 </div>
 </button>
 <div className="lg:col-span-3 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-6 flex items-center gap-2">
-<History className="w-5 h-5 text-slate-400" /> Recent Activity
+<History className="w-5 h-5 text-slate-500" /> Recent Activity
 </h3>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 {patients.map((p, idx) => (
@@ -833,12 +833,12 @@ className="p-4 rounded-xl border border-slate-100 bg-slate-50/50 text-left hover
 >
 <div className="flex justify-between items-start mb-2">
 <p className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{p.name}</p>
-<span className="text-[11px] font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full uppercase">
+<span className="text-xs font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full uppercase">
 {p.cardId}
 </span>
 </div>
 <p className="text-xs text-slate-500">{p.category}</p>
-<p className="text-[11px] text-slate-400 mt-2"><Time value={p.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
+<p className="text-xs text-slate-500 mt-2"><Time value={p.createdAt} pattern="MMM d, yyyy HH:mm" /></p>
 </button>
 ))}
 </div>
@@ -865,7 +865,7 @@ strokeDashoffset={seg.dashoffset}
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center">
 <span className="text-2xl font-bold text-slate-900">{registeredPatients.length}</span>
-<span className="text-[11px] text-slate-400 uppercase tracking-wider">Total</span>
+<span className="text-xs text-slate-500 uppercase tracking-wider">Total</span>
 </div>
 </div>
 <div className="space-y-2">
@@ -948,10 +948,10 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 )}
 {editingPatient && (
 <div className="space-y-2 pb-2 border-b border-slate-100">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-1" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <CreditCard className="w-4 h-4" /> Card ID
 </label>
-<input
+<input id="receptionistportal-field-1"
 required
 value={editCardId}
 onChange={e => setEditCardId(e.target.value)}
@@ -965,10 +965,10 @@ placeholder="e.g. 000045"
 )}
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-2" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <UserIcon className="w-4 h-4" /> Full Name
 </label>
-<input
+<input id="receptionistportal-field-2"
 required
 value={formData.name}
 onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -977,10 +977,10 @@ placeholder="John Doe"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-3" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <CreditCard className="w-4 h-4" /> Card Category
 </label>
-<select
+<select id="receptionistportal-field-3"
 value={formData.category}
 onChange={e => setFormData({ ...formData, category: e.target.value as any })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -1015,7 +1015,7 @@ Returning Patient
 </div>
 )}
 {!editingPatient && entryMode === 'auto' && (
-<p className="text-xs text-slate-400 pt-1">
+<p className="text-xs text-slate-500 pt-1">
 Registration fee: <span className="font-bold text-slate-600">₦{getRegistrationFee(formData.category, formData.antenatalStatus).toLocaleString()}</span>
 {formData.category === "children's card" && ' (no price set)'}
 {' · '}
@@ -1038,8 +1038,8 @@ Edit prices
 )}
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700">Gender</label>
-<select
+<label htmlFor="receptionistportal-field-4" className="text-sm font-semibold text-slate-700">Gender</label>
+<select id="receptionistportal-field-4"
 value={formData.gender}
 onChange={e => setFormData({ ...formData, gender: e.target.value as any })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -1049,8 +1049,8 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </select>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700">Age</label>
-<input
+<label htmlFor="receptionistportal-field-5" className="text-sm font-semibold text-slate-700">Age</label>
+<input id="receptionistportal-field-5"
 type="text"
 required
 value={formData.age}
@@ -1060,10 +1060,10 @@ placeholder="e.g. 25, 3 months, 2 weeks, 90+"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-6" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <Briefcase className="w-4 h-4" /> Occupation
 </label>
-<input
+<input id="receptionistportal-field-6"
 value={formData.occupation}
 onChange={e => setFormData({ ...formData, occupation: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -1071,10 +1071,10 @@ placeholder="e.g. Trader, Civil Servant, Student"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-7" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <Phone className="w-4 h-4" /> Phone Number
 </label>
-<input
+<input id="receptionistportal-field-7"
 required
 value={formData.phone}
 onChange={e => setFormData({ ...formData, phone: e.target.value })}
@@ -1084,10 +1084,10 @@ placeholder="08012345678"
 </div>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700 flex items-center gap-2">
+<label htmlFor="receptionistportal-field-8" className="text-sm font-semibold text-slate-700 flex items-center gap-2">
 <MapPin className="w-4 h-4" /> Address
 </label>
-<textarea
+<textarea id="receptionistportal-field-8"
 required
 value={formData.address}
 onChange={e => setFormData({ ...formData, address: e.target.value })}
@@ -1101,8 +1101,8 @@ placeholder="Residential address"
 </h4>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700">NOK Name</label>
-<input
+<label htmlFor="receptionistportal-field-9" className="text-sm font-semibold text-slate-700">NOK Name</label>
+<input id="receptionistportal-field-9"
 required
 value={formData.nextOfKin}
 onChange={e => setFormData({ ...formData, nextOfKin: e.target.value })}
@@ -1110,8 +1110,8 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700">Relationship</label>
-<select
+<label htmlFor="receptionistportal-field-10" className="text-sm font-semibold text-slate-700">Relationship</label>
+<select id="receptionistportal-field-10"
 required
 value={formData.relationship}
 onChange={e => setFormData({ ...formData, relationship: e.target.value })}
@@ -1127,8 +1127,8 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </select>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-semibold text-slate-700">NOK Phone</label>
-<input
+<label htmlFor="receptionistportal-field-11" className="text-sm font-semibold text-slate-700">NOK Phone</label>
+<input id="receptionistportal-field-11"
 required
 value={formData.nokPhone}
 onChange={e => setFormData({ ...formData, nokPhone: e.target.value })}
@@ -1142,7 +1142,7 @@ className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
 <UsersIcon className="w-4 h-4 text-blue-500" /> Family Members
 </h4>
-<p className="text-xs text-slate-400 mb-4">Add each person covered by this card, so staff can pick who a visit is for.</p>
+<p className="text-xs text-slate-500 mb-4">Add each person covered by this card, so staff can pick who a visit is for.</p>
 <div className="space-y-3">
 {familyMembers.map((member, i) => (
 <div key={i} className="flex items-center gap-2">
@@ -1206,7 +1206,7 @@ Cancel
 <div className="space-y-6">
 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-<History className="w-5 h-5 text-slate-400" /> Recent Registrations
+<History className="w-5 h-5 text-slate-500" /> Recent Registrations
 </h3>
 <div className="space-y-4">
 {patients.map((p, idx) => (
@@ -1251,7 +1251,7 @@ className="flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-xl f
 <p className="text-xs text-slate-500">ID: {appt.patientId}</p>
 </div>
 <span className={cn(
-"px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shrink-0",
+"px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider shrink-0",
 appt.status === 'scheduled' && "bg-blue-100 text-blue-700",
 appt.status === 'completed' && "bg-green-100 text-green-700",
 appt.status === 'cancelled' && "bg-red-100 text-red-700",
@@ -1311,7 +1311,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 <tr key={appt.id} className="hover:bg-slate-50/50 transition-colors">
 <td className="p-4">
 <p className="font-bold text-slate-900">{appt.patientName}</p>
-<p className="text-[11px] text-slate-400">ID: {appt.patientId}</p>
+<p className="text-xs text-slate-500">ID: {appt.patientId}</p>
 </td>
 <td className="p-4">
 <p className="font-medium text-slate-700">{appt.doctorName}</p>
@@ -1321,7 +1321,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 <Calendar className="w-3 h-3" />
 <span className="text-sm">{format(new Date(appt.date), 'MMM d, yyyy')}</span>
 </div>
-<div className="flex items-center gap-2 text-slate-400">
+<div className="flex items-center gap-2 text-slate-500">
 <Clock className="w-3 h-3" />
 <span className="text-xs">{appt.time}</span>
 </div>
@@ -1331,7 +1331,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 </td>
 <td className="p-4">
 <span className={cn(
-"px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider",
+"px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider",
 appt.status === 'scheduled' && "bg-blue-100 text-blue-600",
 appt.status === 'completed' && "bg-green-100 text-green-600",
 appt.status === 'cancelled' && "bg-red-100 text-red-600",
@@ -1371,7 +1371,7 @@ title="Delete"
 ))}
 {appointments.length === 0 && (
 <tr>
-<td colSpan={6} className="p-12 text-center text-slate-400 italic">
+<td colSpan={6} className="p-12 text-center text-slate-500 italic">
 No appointments found.
 </td>
 </tr>
@@ -1390,7 +1390,7 @@ No appointments found.
 </h3>
 <div className="flex items-center gap-3">
 <div className="relative w-72">
-<Search className="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+<Search className="w-5 h-5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
 <input
 type="text"
 placeholder="Search by name or ID..."
@@ -1446,7 +1446,7 @@ Registered Today
 <div className="flex flex-col items-end gap-1.5 shrink-0">
 <span className="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded-full uppercase">{p.cardId}</span>
 <span className={cn(
-"text-[11px] font-bold px-2 py-0.5 rounded-full uppercase",
+"text-xs font-bold px-2 py-0.5 rounded-full uppercase",
 p.registrationType === 'old' ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
 )}>
 {p.registrationType === 'old' ? 'Old' : 'Fresh'}
@@ -1544,7 +1544,7 @@ Couldn't load the patient list. Check your connection and{' '}
 <td className="p-4 text-sm text-slate-600 capitalize">{p.category}</td>
 <td className="p-4">
 <span className={cn(
-"text-[11px] font-bold px-2 py-1 rounded-full uppercase",
+"text-xs font-bold px-2 py-1 rounded-full uppercase",
 p.registrationType === 'old' ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700"
 )}>
 {p.registrationType === 'old' ? 'Old' : 'Fresh'}
@@ -1615,7 +1615,7 @@ title="Delete Patient"
 ))}
 {patientsLoading && allPatients.length === 0 && (
 <tr>
-<td colSpan={6} className="p-12 text-center text-slate-400 italic">
+<td colSpan={6} className="p-12 text-center text-slate-500 italic">
 Loading patients...
 </td>
 </tr>
@@ -1632,14 +1632,14 @@ try again
 )}
 {!patientsLoading && !patientsLoadError && allPatients.length === 0 && (
 <tr>
-<td colSpan={6} className="p-12 text-center text-slate-400 italic">
+<td colSpan={6} className="p-12 text-center text-slate-500 italic">
 No patients found.
 </td>
 </tr>
 )}
 {!patientsLoading && !patientsLoadError && allPatients.length > 0 && filteredDirectoryPatients.length === 0 && (
 <tr>
-<td colSpan={6} className="p-12 text-center text-slate-400 italic">
+<td colSpan={6} className="p-12 text-center text-slate-500 italic">
 No patients match your search.
 </td>
 </tr>
@@ -1733,7 +1733,7 @@ className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-
 {editingAppointment ? 'Edit Appointment' : 'Book New Appointment'}
 </h3>
 <button onClick={() => setShowAppointmentModal(false)} className="p-2 hover:bg-slate-200 rounded-full transition-colors">
-<X className="w-5 h-5 text-slate-400" />
+<X className="w-5 h-5 text-slate-500" />
 </button>
 </div>
 <form onSubmit={handleAppointmentSubmit} className="p-4 sm:p-8 space-y-4">
@@ -1772,8 +1772,8 @@ className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-blue-600 hover:bg-
 </div>
 </div>
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Patient Name</label>
-<input
+<label htmlFor="receptionistportal-field-12" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Patient Name</label>
+<input id="receptionistportal-field-12"
 required
 value={appointmentForm.patientName}
 onChange={e => setAppointmentForm({ ...appointmentForm, patientName: e.target.value })}
@@ -1792,8 +1792,8 @@ options={doctors.map(d => ({ value: d.uid, label: d.name }))}
 </div>
 <div className="grid grid-cols-2 gap-4">
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Date</label>
-<input
+<label htmlFor="receptionistportal-field-13" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Date</label>
+<input id="receptionistportal-field-13"
 type="date"
 required
 value={appointmentForm.date}
@@ -1802,8 +1802,8 @@ className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focu
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Time</label>
-<input
+<label htmlFor="receptionistportal-field-14" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Time</label>
+<input id="receptionistportal-field-14"
 type="time"
 required
 value={appointmentForm.time}
@@ -1813,8 +1813,8 @@ className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focu
 </div>
 </div>
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Reason for Visit</label>
-<textarea
+<label htmlFor="receptionistportal-field-15" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Reason for Visit</label>
+<textarea id="receptionistportal-field-15"
 required
 value={appointmentForm.reason}
 onChange={e => setAppointmentForm({ ...appointmentForm, reason: e.target.value })}
@@ -1889,26 +1889,26 @@ onCancel={() => setAppointmentToDelete(null)}
 </div>
 <form onSubmit={handleSaveFees} className="p-6 space-y-4">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Single Card (₦)</label>
-<input type="number" required min="0" value={feeEditorForm.single}
+<label htmlFor="receptionistportal-field-16" className="text-sm font-bold text-slate-700">Single Card (₦)</label>
+<input id="receptionistportal-field-16" type="number" required min="0" value={feeEditorForm.single}
 onChange={e => setFeeEditorForm({ ...feeEditorForm, single: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold" />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Family Card (₦)</label>
-<input type="number" required min="0" value={feeEditorForm.family}
+<label htmlFor="receptionistportal-field-17" className="text-sm font-bold text-slate-700">Family Card (₦)</label>
+<input id="receptionistportal-field-17" type="number" required min="0" value={feeEditorForm.family}
 onChange={e => setFeeEditorForm({ ...feeEditorForm, family: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold" />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Antenatal — New Registration (₦)</label>
-<input type="number" required min="0" value={feeEditorForm.antenatalNew}
+<label htmlFor="receptionistportal-field-18" className="text-sm font-bold text-slate-700">Antenatal — New Registration (₦)</label>
+<input id="receptionistportal-field-18" type="number" required min="0" value={feeEditorForm.antenatalNew}
 onChange={e => setFeeEditorForm({ ...feeEditorForm, antenatalNew: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold" />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Antenatal — Returning Patient (₦)</label>
-<input type="number" required min="0" value={feeEditorForm.antenatalReturning}
+<label htmlFor="receptionistportal-field-19" className="text-sm font-bold text-slate-700">Antenatal — Returning Patient (₦)</label>
+<input id="receptionistportal-field-19" type="number" required min="0" value={feeEditorForm.antenatalReturning}
 onChange={e => setFeeEditorForm({ ...feeEditorForm, antenatalReturning: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold" />
 </div>
@@ -1929,11 +1929,11 @@ Save Prices
 <div className="p-6 space-y-4">
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
 <p className="text-xs font-bold text-slate-500">{pendingRegPayment.name}</p>
-<p className="text-[11px] text-slate-400 mt-1">Card ID: {pendingRegPayment.cardId}</p>
+<p className="text-xs text-slate-500 mt-1">Card ID: {pendingRegPayment.cardId}</p>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Amount Paid (₦)</label>
-<input
+<label htmlFor="receptionistportal-field-20" className="text-sm font-bold text-slate-700">Amount Paid (₦)</label>
+<input id="receptionistportal-field-20"
 type="number"
 autoFocus
 value={pendingRegPayment.amount}

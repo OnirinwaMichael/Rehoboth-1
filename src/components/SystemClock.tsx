@@ -68,7 +68,7 @@ return (
 <div className="hidden sm:flex items-center gap-2 text-slate-600">
 <CalendarIcon className="w-3.5 h-3.5 sm:w-4 h-4 text-blue-500" />
 <div className="flex flex-col leading-tight">
-<span className="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+<span className="text-xs sm:text-xs font-bold text-slate-500 uppercase tracking-wider">
 {format(displayedTime, 'EEE')}
 </span>
 <span className="text-xs sm:text-sm font-bold text-slate-900 whitespace-nowrap">
@@ -91,7 +91,7 @@ return (
 onClick={() => setShowManualForm(!showManualForm)}
 className={cn(
 "p-2 rounded-lg transition-all",
-showManualForm ? "bg-blue-100 text-blue-600" : "hover:bg-slate-200 text-slate-400"
+showManualForm ? "bg-blue-100 text-blue-600" : "hover:bg-slate-200 text-slate-500"
 )}
 title="System time settings"
 aria-label="System time settings"
@@ -110,7 +110,7 @@ setShowManualForm(false);
 setManualDate(format(new Date(), 'yyyy-MM-dd'));
 setManualTime(format(new Date(), 'HH:mm'));
 }}
-className="flex items-center gap-1.5 px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 text-[10px] font-bold transition-colors"
+className="flex items-center gap-1.5 px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-600 text-xs font-bold transition-colors"
 title="Reset to Automatic"
 >
 <RotateCcw className="w-3 h-3" /> AUTO
@@ -118,8 +118,8 @@ title="Reset to Automatic"
 </div>
 <div className="grid grid-cols-2 gap-4">
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-400 uppercase">Set Date</label>
-<input 
+<label htmlFor="systemclock-field-1" className="text-xs font-bold text-slate-500 uppercase">Set Date</label>
+<input id="systemclock-field-1" 
 type="date" 
 value={manualDate}
 onChange={(e) => {
@@ -130,8 +130,8 @@ className="w-full p-2 rounded-lg border border-slate-200 text-xs outline-none fo
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-400 uppercase">Set Time</label>
-<input 
+<label htmlFor="systemclock-field-2" className="text-xs font-bold text-slate-500 uppercase">Set Time</label>
+<input id="systemclock-field-2" 
 type="time" 
 value={manualTime}
 onChange={(e) => {
@@ -143,7 +143,7 @@ className="w-full p-2 rounded-lg border border-slate-200 text-xs outline-none fo
 </div>
 </div>
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-400 uppercase">Time Format</label>
+<label className="text-xs font-bold text-slate-500 uppercase">Time Format</label>
 <div className="grid grid-cols-2 gap-1 p-1 bg-slate-200/70 rounded-xl" role="radiogroup" aria-label="Time format">
 {([['12h', '12-hour', '2:30 PM'], ['24h', '24-hour', '14:30']] as const).map(([opt, label, example]) => (
 <button
@@ -160,21 +160,21 @@ timeFormat === opt ? "bg-white text-blue-700 shadow ring-1 ring-blue-200" : "tex
 )}
 >
 <span className="text-xs font-bold">{label}</span>
-<span className="text-[10px] font-mono opacity-70">{example}</span>
+<span className="text-xs font-mono opacity-70">{example}</span>
 </button>
 ))}
 </div>
-<p className="text-[10px] text-slate-400">
+<p className="text-xs text-slate-500">
 {isCmd ? 'Applies to every user in the clinic.' : 'Set by the CMD for the whole clinic.'}
 </p>
 </div>
 {isCmd && (
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-400 uppercase">Auto-logout when idle</label>
+<label className="text-xs font-bold text-slate-500 uppercase">Auto-logout when idle</label>
 <div className="grid grid-cols-2 gap-3">
 {([['standard', 'All other staff'], ['clinical', 'Doctors & nurses']] as const).map(([group, label]) => (
 <div key={group} className="space-y-1">
-<span className="block text-[11px] font-semibold text-slate-600">{label}</span>
+<span className="block text-xs font-semibold text-slate-600">{label}</span>
 <select
 aria-label={`Idle timeout for ${label}`}
 value={idleSettings[group]}
@@ -189,7 +189,7 @@ className="w-full min-h-11 px-2 rounded-lg border border-slate-200 bg-white text
 </div>
 ))}
 </div>
-<p className="text-[10px] text-slate-400">A warning shows 60 seconds before sign-out. Applies to the whole clinic.</p>
+<p className="text-xs text-slate-500">A warning shows 60 seconds before sign-out. Applies to the whole clinic.</p>
 </div>
 )}
 <div className="space-y-4">
@@ -197,16 +197,16 @@ className="w-full min-h-11 px-2 rounded-lg border border-slate-200 bg-white text
 <h5 className="text-xs font-bold text-slate-900">{format(calendarMonth, 'MMMM yyyy')}</h5>
 <div className="flex gap-1">
 <button onClick={() => setCalendarMonth(subMonths(calendarMonth, 1))} className="p-1 hover:bg-slate-100 rounded">
-<ChevronLeft className="w-4 h-4 text-slate-400" />
+<ChevronLeft className="w-4 h-4 text-slate-500" />
 </button>
 <button onClick={() => setCalendarMonth(addMonths(calendarMonth, 1))} className="p-1 hover:bg-slate-100 rounded">
-<ChevronRight className="w-4 h-4 text-slate-400" />
+<ChevronRight className="w-4 h-4 text-slate-500" />
 </button>
 </div>
 </div>
 <div className="grid grid-cols-7 gap-1 text-center">
 {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day, i) => (
-<span key={i} className="text-[10px] font-bold text-slate-400">{day.charAt(0)}</span>
+<span key={i} className="text-xs font-bold text-slate-500">{day.charAt(0)}</span>
 ))}
 {calendarDays.map((day, i) => (
 <button

@@ -328,7 +328,7 @@ export const LabGroupEntryPanel: React.FC<Props> = ({
                 <span className="font-bold text-slate-900 flex-1 min-w-0 truncate">{t.testType}</span>
                 {dirty && <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" title="Unsaved changes" />}
                 {locked ? (
-                  <span className="text-[10px] font-bold px-2 py-1 rounded-full uppercase bg-orange-100 text-orange-600 shrink-0">Awaiting payment</span>
+                  <span className="text-xs font-bold px-2 py-1 rounded-full uppercase bg-orange-100 text-orange-600 shrink-0">Awaiting payment</span>
                 ) : t.result ? (
                   <span className="flex items-center gap-1 text-green-600 text-xs font-bold shrink-0"><CheckCircle className="w-3 h-3" /> Completed</span>
                 ) : (
@@ -360,7 +360,7 @@ export const LabGroupEntryPanel: React.FC<Props> = ({
                   </div>
 
                   {t.reportType === 'legacy' && t.result && (
-                    <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                    <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
                       This result was recorded in the old free-form layout. It is shown in Lab Result below; saving moves it onto the new form.
                     </p>
                   )}

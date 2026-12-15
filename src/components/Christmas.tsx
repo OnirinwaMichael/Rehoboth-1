@@ -2,24 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { cn } from '../lib/utils';
 import { isFestiveSeason } from '../lib/season';
 
-/** "Merry Christmas" with letters that rise and shimmer one after another. */
-const Greeting = ({ className }: { className?: string }) => {
-  let i = 0;
-  return (
-    <p className={cn('xmas-greeting', className)} aria-label="Merry Christmas">
-      {['Merry', 'Christmas'].map((word) => (
-        <span key={word} aria-hidden="true" className="inline-block whitespace-nowrap mx-[0.15em]">
-          {word.split('').map((ch) => (
-            <span key={i} className="xmas-letter" style={{ animationDelay: `${i++ * 0.12}s` }}>{ch}</span>
-          ))}
-        </span>
-      ))}
-    </p>
-  );
-};
+const Greeting = ({ className }: { className?: string }) => (
+  <p className={cn('xmas-greeting', className)}>Merry Christmas</p>
+);
 
 // Fixed positions (percent) so the sky does not reshuffle on every render.
-const SKY = [[4,18],[11,62],[17,30],[24,8],[31,48],[39,16],[47,70],[55,10],[63,42],[69,20],[76,66],[83,12],[90,46],[96,24],[8,86],[93,80]];
+const SKY = [[5,20],[18,62],[34,10],[66,14],[82,58],[94,26]];
 
 const Flake = () => (
   <svg viewBox="-10 -10 20 20" className="w-full h-full" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round">
@@ -31,7 +19,7 @@ const Sky = () => (
   <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
     {SKY.map(([x, y], n) => (
       <span key={n} className="xmas-flake absolute opacity-70"
-        style={{ left: `${x}%`, top: `${y}%`, width: 7 + (n % 4) * 3, height: 7 + (n % 4) * 3, animationDelay: `-${(n % 8) * 0.9}s` }}>
+        style={{ left: `${x}%`, top: `${y}%`, width: 7 + (n % 4) * 3, height: 7 + (n % 4) * 3, animationDelay: `-${n * 1.6}s` }}>
         <Flake />
       </span>
     ))}
@@ -71,9 +59,9 @@ const Scene = ({ className }: { className?: string }) => {
       <path d="M80 52 L112 96 H96 L124 132 H106 L136 166 H24 L54 132 H36 L64 96 H48Z" fill={`url(#${id}leaf)`} />
       <path d="M55 120 Q82 134 106 112 M42 152 Q84 170 122 144" fill="none" stroke="#fcd34d" strokeWidth="2" opacity="0.8" />
       {([[80,82,'red'],[66,112,'gold'],[96,116,'snow'],[52,150,'snow'],[82,142,'red'],[112,154,'gold']] as const).map(([x, y, k], n) => (
-        <circle key={n} className="xmas-twinkle" cx={x} cy={y} r="6" fill={`url(#${id}${k})`} style={{ animationDelay: `${n * 0.3}s` }} />
+        <circle key={n} cx={x} cy={y} r="6" fill={`url(#${id}${k})`} />
       ))}
-      <path className="xmas-star" fill="#fde047" d="M80 34 l5 11 12 2 -9 8 2 12 -10-6 -10 6 2-12 -9-8 12-2Z" />
+      <path fill="#fde047" d="M80 34 l5 11 12 2 -9 8 2 12 -10-6 -10 6 2-12 -9-8 12-2Z" />
 
       {/* gift boxes and candy cane */}
       <g>
@@ -94,7 +82,7 @@ const Scene = ({ className }: { className?: string }) => {
       <ellipse className="xmas-glow" cx="240" cy="138" rx="66" ry="46" fill={`url(#${id}g)`} />
 
       {/* baby in swaddling clothes */}
-      <g className="xmas-breathe">
+      <g>
         <circle cx="218" cy="134" r="17" fill="none" stroke="#fde047" strokeWidth="2.5" />
         <path d="M226 130 Q250 122 272 138 Q276 146 268 150 H228 Q220 142 226 130Z" fill="#f8fafc" />
         <path d="M240 128 L250 150 M255 129 L264 149" stroke="#cbd5e1" strokeWidth="2" />
@@ -126,7 +114,6 @@ export const ChristmasHero = ({ className }: { className?: string }) => (
 /** Slim banner shown on top of every dashboard. */
 export const ChristmasBanner = () => (
   <div className="xmas-night relative overflow-hidden rounded-2xl shadow-sm flex items-center gap-2 sm:gap-4 pl-3 pr-1 sm:px-5 print:hidden">
-    <Sky />
     <div className="relative flex-1 min-w-0 py-3 text-center sm:text-left">
       <Greeting className="text-xl sm:text-3xl lg:text-4xl" />
       <p className="text-[11px] sm:text-sm text-emerald-50">and a Happy New Year</p>

@@ -117,7 +117,7 @@ onClick={(e) => e.stopPropagation()}
 <div className="flex justify-between items-center mb-6">
 <h2 className="text-xl font-bold text-slate-900">Edit Profile</h2>
 <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
-<X className="w-5 h-5 text-slate-400" />
+<X className="w-5 h-5 text-slate-500" />
 </button>
 </div>
 <div className="space-y-6">
@@ -138,15 +138,15 @@ onClick={(e) => e.stopPropagation()}
 <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
 </label>
 </div>
-<p className="text-xs text-slate-400">Max size: 10MB</p>
+<p className="text-xs text-slate-500">Max size: 10MB</p>
 </div>
 {/* Form Fields */}
 <div className="space-y-4">
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+<label htmlFor="profilesettings-field-1" className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
 <UserIcon className="w-3 h-3" /> Full Name
 </label>
-<input
+<input id="profilesettings-field-1"
 type="text"
 value={name}
 onChange={(e) => setName(e.target.value)}
@@ -155,10 +155,10 @@ placeholder="Enter your full name"
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+<label htmlFor="profilesettings-field-2" className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
 <Phone className="w-3 h-3" /> Phone Number
 </label>
-<input
+<input id="profilesettings-field-2"
 type="tel"
 value={phone}
 onChange={(e) => setPhone(e.target.value)}
@@ -167,16 +167,16 @@ placeholder="Enter your phone number"
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+<label htmlFor="profilesettings-field-3" className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
 Email Address
 </label>
-<input
+<input id="profilesettings-field-3"
 type="email"
 value={user.email}
 disabled
-className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 cursor-not-allowed outline-none"
+className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-500 cursor-not-allowed outline-none"
 />
-<p className="text-[10px] text-slate-400 italic">Email cannot be changed.</p>
+<p className="text-xs text-slate-500 italic">Email cannot be changed.</p>
 </div>
 </div>
 {/* Password Change Section */}
@@ -199,8 +199,8 @@ exit={{ height: 0, opacity: 0 }}
 className="overflow-hidden space-y-4 pt-4"
 >
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Current Password</label>
-<input
+<label htmlFor="profilesettings-field-4" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Current Password</label>
+<input id="profilesettings-field-4"
 type="password"
 value={currentPassword}
 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -209,8 +209,8 @@ placeholder="••••••••"
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">New Password</label>
-<input
+<label htmlFor="profilesettings-field-5" className="text-xs font-bold text-slate-500 uppercase tracking-wider">New Password</label>
+<input id="profilesettings-field-5"
 type="password"
 value={newPassword}
 onChange={(e) => setNewPassword(e.target.value)}
@@ -219,8 +219,8 @@ placeholder="Min 8 characters"
 />
 </div>
 <div className="space-y-1.5">
-<label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Confirm New Password</label>
-<input
+<label htmlFor="profilesettings-field-6" className="text-xs font-bold text-slate-500 uppercase tracking-wider">Confirm New Password</label>
+<input id="profilesettings-field-6"
 type="password"
 value={confirmPassword}
 onChange={(e) => setConfirmPassword(e.target.value)}

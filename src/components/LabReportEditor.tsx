@@ -22,8 +22,8 @@ const FormField: React.FC<{
   label: string; value?: string; onChange: (v: string) => void;
 }> = ({ label, value, onChange }) => (
   <div>
-    <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wide block">{label}</label>
-    <input
+    <label htmlFor="labreporteditor-field-1" className="text-xs font-bold text-slate-500 uppercase tracking-wide block">{label}</label>
+    <input id="labreporteditor-field-1"
       value={value || ''}
       onChange={e => onChange(e.target.value)}
       className="w-full border-0 border-b border-dotted border-slate-400 focus:border-blue-500 outline-none text-xs py-0.5 bg-transparent"
@@ -49,14 +49,14 @@ export const LabReportEditor: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => setSide('front')}
-          className={`flex-1 py-2 text-xs font-black uppercase tracking-widest ${side === 'front' ? 'bg-white text-blue-600' : 'text-slate-400'}`}
+          className={`flex-1 py-2 text-xs font-black uppercase tracking-widest ${side === 'front' ? 'bg-white text-blue-600' : 'text-slate-500'}`}
         >
           Front — Haematology / Widal / Urinalysis / Parasitology
         </button>
         <button
           type="button"
           onClick={() => setSide('back')}
-          className={`flex-1 py-2 text-xs font-black uppercase tracking-widest ${side === 'back' ? 'bg-white text-blue-600' : 'text-slate-400'}`}
+          className={`flex-1 py-2 text-xs font-black uppercase tracking-widest ${side === 'back' ? 'bg-white text-blue-600' : 'text-slate-500'}`}
         >
           Back — Semen / Biochemistry / Culture / Blood / Sensitivity
         </button>
@@ -68,9 +68,9 @@ export const LabReportEditor: React.FC<Props> = ({
             <h1 className="text-base font-black text-blue-800 uppercase tracking-tight">
               The Rehoboth Clinic & Maternity
             </h1>
-            <p className="text-[9px] text-slate-500">Laboratory Report — {side === 'front' ? 'Page 1 of 2' : 'Page 2 of 2'}</p>
+            <p className="text-xs text-slate-500">Laboratory Report — {side === 'front' ? 'Page 1 of 2' : 'Page 2 of 2'}</p>
           </div>
-          <div className="text-right text-[9px] text-slate-500">
+          <div className="text-right text-xs text-slate-500">
             <p>{test.patient?.name} · {test.patientId}</p>
             <p>{format(new Date(test.createdAt), 'MMM d, yyyy')}</p>
           </div>
@@ -124,7 +124,7 @@ export const LabReportEditor: React.FC<Props> = ({
 
             <SectionTitle>Culture / Microscopy</SectionTitle>
             <div className="overflow-x-auto">
-              <table className="w-full text-[9px] border-collapse border border-slate-300">
+              <table className="w-full text-xs border-collapse border border-slate-300">
                 <thead>
                   <tr className="bg-slate-100">
                     <th className="border border-slate-300 px-1 py-1 text-left">Specimen</th>
@@ -142,7 +142,7 @@ export const LabReportEditor: React.FC<Props> = ({
                           <input
                             value={pr.cultureMicroscopy?.[spec]?.[f] || ''}
                             onChange={e => onUpdateCultureCell(spec, f, e.target.value)}
-                            className="w-12 p-1 text-[9px] outline-none focus:bg-blue-50"
+                            className="w-12 p-1 text-xs outline-none focus:bg-blue-50"
                           />
                         </td>
                       ))}
@@ -163,11 +163,11 @@ export const LabReportEditor: React.FC<Props> = ({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {SENSITIVITY_ANTIBIOTICS.map(ab => (
                 <div key={ab} className="flex items-center gap-1 border-b border-dotted border-slate-400 py-0.5">
-                  <span className="text-[9px] font-semibold flex-1 truncate">{ab}</span>
+                  <span className="text-xs font-semibold flex-1 truncate">{ab}</span>
                   <select
                     value={pr.sensitivity?.[ab]?.result || ''}
                     onChange={e => onUpdateSensitivity(ab, 'result', e.target.value)}
-                    className="text-[9px] outline-none bg-transparent"
+                    className="text-xs outline-none bg-transparent"
                   >
                     <option value="">-</option>
                     <option value="S">S</option>
@@ -176,10 +176,10 @@ export const LabReportEditor: React.FC<Props> = ({
                 </div>
               ))}
             </div>
-            <p className="text-[8px] text-slate-500 mt-1">N.B. S = Sensitive, R = Resistant</p>
+            <p className="text-xs text-slate-500 mt-1">N.B. S = Sensitive, R = Resistant</p>
 
             <div className="mt-5">
-              <p className="text-[9px] font-bold text-slate-500 uppercase tracking-wide mb-1">Additional Notes / Comments</p>
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Additional Notes / Comments</p>
               <textarea
                 value={notes}
                 onChange={e => onNotesChange(e.target.value)}

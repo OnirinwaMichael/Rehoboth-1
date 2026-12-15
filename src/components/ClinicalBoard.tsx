@@ -121,7 +121,7 @@ return (
 </div>
 <div className="flex items-center gap-3">
 <div className="relative">
-<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
 <input 
 type="text"
 placeholder="Search patient or test..."
@@ -182,14 +182,14 @@ className="grid grid-cols-1 lg:grid-cols-2 gap-6"
 </div>
 <div>
 <h3 className="font-bold text-slate-900">{record.patientName}</h3>
-<div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
+<div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
 <Clock className="w-3 h-3" />
 {record.timestamp?.toDate ? <Time value={record.timestamp.toDate()} pattern="MMM d, HH:mm" /> : 'Just now'}
 </div>
 </div>
 </div>
 <div className="text-right">
-<span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Recorded By</span>
+<span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Recorded By</span>
 <p className="text-xs font-bold text-slate-600">{record.recordedBy}</p>
 </div>
 </div>
@@ -197,42 +197,42 @@ className="grid grid-cols-1 lg:grid-cols-2 gap-6"
 <div className="p-3 bg-red-50/50 rounded-xl border border-red-100/50">
 <div className="flex items-center gap-2 text-red-600 mb-1">
 <Thermometer className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">Temp</span>
+<span className="text-xs font-bold uppercase">Temp</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.temp}°C</p>
 </div>
 <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100/50">
 <div className="flex items-center gap-2 text-blue-600 mb-1">
 <Heart className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">BP</span>
+<span className="text-xs font-bold uppercase">BP</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.bp}</p>
 </div>
 <div className="p-3 bg-orange-50/50 rounded-xl border border-orange-100/50">
 <div className="flex items-center gap-2 text-orange-600 mb-1">
 <Activity className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">Pulse</span>
+<span className="text-xs font-bold uppercase">Pulse</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.pulse} bpm</p>
 </div>
 <div className="p-3 bg-teal-50/50 rounded-xl border border-teal-100/50">
 <div className="flex items-center gap-2 text-teal-600 mb-1">
 <Wind className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">Resp</span>
+<span className="text-xs font-bold uppercase">Resp</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.resp}</p>
 </div>
 <div className="p-3 bg-indigo-50/50 rounded-xl border border-indigo-100/50">
 <div className="flex items-center gap-2 text-indigo-600 mb-1">
 <Droplets className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">SpO2</span>
+<span className="text-xs font-bold uppercase">SpO2</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.spo2}%</p>
 </div>
 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
 <div className="flex items-center gap-2 text-slate-600 mb-1">
 <FileText className="w-3.5 h-3.5" />
-<span className="text-[11px] font-bold uppercase">Weight</span>
+<span className="text-xs font-bold uppercase">Weight</span>
 </div>
 <p className="text-lg font-bold text-slate-900">{record.vitals.weight}kg</p>
 </div>
@@ -258,7 +258,7 @@ className="space-y-4"
 <div className="flex items-center gap-3 mb-1">
 <h3 className="font-bold text-slate-900">{result.patientName}</h3>
 <span className={cn(
-"text-[11px] font-bold px-2 py-0.5 rounded-full uppercase",
+"text-xs font-bold px-2 py-0.5 rounded-full uppercase",
 result.status === 'completed' ? "bg-green-100 text-green-600" : "bg-orange-100 text-orange-600"
 )}>
 {result.status}
@@ -266,11 +266,11 @@ result.status === 'completed' ? "bg-green-100 text-green-600" : "bg-orange-100 t
 </div>
 <p className="text-sm font-bold text-blue-600">{result.testName}</p>
 <div className="flex items-center gap-4 mt-2">
-<div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+<div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
 <Calendar className="w-3.5 h-3.5" />
 {result.timestamp?.toDate ? format(result.timestamp.toDate(), 'MMM d, yyyy') : 'Today'}
 </div>
-<div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+<div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
 <User className="w-3.5 h-3.5" />
 {result.technicianName}
 </div>
@@ -279,10 +279,10 @@ result.status === 'completed' ? "bg-green-100 text-green-600" : "bg-orange-100 t
 </div>
 <div className="flex items-center gap-8">
 <div className="text-right">
-<span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Result</span>
+<span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Result</span>
 <p className="text-lg font-bold text-slate-900">{result.result || 'Pending...'}</p>
 </div>
-<button className="p-3 bg-slate-50 text-slate-400 rounded-xl group-hover:bg-blue-500 group-hover:text-white transition-all">
+<button className="p-3 bg-slate-50 text-slate-500 rounded-xl group-hover:bg-blue-500 group-hover:text-white transition-all">
 <ChevronRight className="w-5 h-5" />
 </button>
 </div>

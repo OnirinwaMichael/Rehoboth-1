@@ -80,7 +80,7 @@ return (
 {/* Search Panel */}
 <div className="lg:col-span-4 space-y-6">
 <form onSubmit={handleSearch} className="relative group">
-<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+<Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 group-focus-within:text-blue-500 transition-colors" />
 <input
 value={searchTerm}
 onChange={e => setSearchTerm(e.target.value)}
@@ -96,8 +96,8 @@ Search
 </form>
 <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
 <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
-<History className="w-4 h-4 text-slate-400" />
-<h3 className="text-xs font-black text-slate-400 uppercase tracking-widest">Recently Registered</h3>
+<History className="w-4 h-4 text-slate-500" />
+<h3 className="text-xs font-black text-slate-500 uppercase tracking-widest">Recently Registered</h3>
 </div>
 <div className="divide-y divide-slate-50">
 {(searchTerm ? patients : recentPatients).map((p) => (
@@ -115,7 +115,7 @@ selectedPatientId === p.cardId ? "bg-blue-50" : ""
 </div>
 <div>
 <p className="text-sm font-bold text-slate-900">{p.name}</p>
-<p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{p.cardId}</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-widest">{p.cardId}</p>
 </div>
 </div>
 <ChevronRight className={cn(
@@ -134,7 +134,7 @@ Show 50 more
 )}
 {patients.length === 0 && searchTerm && !loading && (
 <div className="p-5 sm:p-8 text-center">
-<p className="text-xs text-slate-400 font-bold">No patients found matching "{searchTerm}"</p>
+<p className="text-xs text-slate-500 font-bold">No patients found matching "{searchTerm}"</p>
 </div>
 )}
 </div>

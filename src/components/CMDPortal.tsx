@@ -48,13 +48,13 @@ member.name.charAt(0)
 </div>
 <div>
 <p className="text-sm font-bold text-slate-900">{member.name}</p>
-<p className="text-xs text-slate-400">{member.email}</p>
+<p className="text-xs text-slate-500">{member.email}</p>
 </div>
 </div>
 </td>
 <td className="px-6 py-4">
 <span className={cn(
-"text-[11px] font-bold px-2 py-1 rounded-full uppercase",
+"text-xs font-bold px-2 py-1 rounded-full uppercase",
 roleTone(member.role)
 )}>
 {member.role}
@@ -90,13 +90,13 @@ title="Remove Staff"
 const LogItem = memo(({ log, staffName }: { log: AuditLog, staffName: string }) => (
 <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
 <div className="flex justify-between items-start">
-<span className="text-[11px] font-bold text-blue-600 uppercase tracking-widest">{log.action}</span>
-<span className="text-[11px] text-slate-400">
+<span className="text-xs font-bold text-blue-600 uppercase tracking-widest">{log.action}</span>
+<span className="text-xs text-slate-500">
 {log.timestamp ? <Time value={log.timestamp} pattern="HH:mm:ss" /> : '...'}
 </span>
 </div>
 <p className="text-xs text-slate-700 font-medium">{log.details}</p>
-<p className="text-[11px] text-slate-400">Staff: {staffName}</p>
+<p className="text-xs text-slate-500">Staff: {staffName}</p>
 </div>
 ));
 export const CMDPortal = ({ showLogsOnly = false }: { showLogsOnly?: boolean }) => {
@@ -376,7 +376,7 @@ member.name.charAt(0)
 <p className="text-xs text-slate-500 truncate">{member.email}</p>
 </div>
 <span className={cn(
-"text-[11px] font-bold px-2.5 py-1 rounded-full uppercase shrink-0",
+"text-xs font-bold px-2.5 py-1 rounded-full uppercase shrink-0",
 roleTone(member.role)
 )}>
 {member.role}
@@ -408,7 +408,7 @@ className="flex-1 flex items-center justify-center gap-2 min-h-11 rounded-xl bg-
 {/* Tablet and desktop: table */}
 <table className="hidden w-full text-left border-collapse">
 <thead>
-<tr className="bg-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider border-b border-slate-100">
+<tr className="bg-slate-50 text-slate-500 text-xs font-bold uppercase tracking-wider border-b border-slate-100">
 <th className="px-6 py-4 w-10">
 <input 
 type="checkbox" 
@@ -445,13 +445,13 @@ member.name.charAt(0)
 </div>
 <div>
 <p className="text-sm font-bold text-slate-900">{member.name}</p>
-<p className="text-xs text-slate-400">{member.email}</p>
+<p className="text-xs text-slate-500">{member.email}</p>
 </div>
 </div>
 </td>
 <td className="px-6 py-4">
 <span className={cn(
-"text-[11px] font-bold px-2 py-1 rounded-full uppercase",
+"text-xs font-bold px-2 py-1 rounded-full uppercase",
 roleTone(member.role)
 )}>
 {member.role}
@@ -500,7 +500,7 @@ logs.map((log) => (
 <LogItem key={log.id} log={log} staffName={staffNameById[log.staffId] || 'Unknown Staff'} />
 ))
 ) : (
-<div className="flex flex-col items-center justify-center h-full text-slate-400 space-y-2">
+<div className="flex flex-col items-center justify-center h-full text-slate-500 space-y-2">
 <EyeOff className="w-12 h-12 opacity-20" />
 <p className="font-medium">Audit logs are hidden</p>
 </div>
@@ -552,7 +552,7 @@ Add Staff
 <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Staff</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Total Staff</p>
 <h4 className="text-3xl font-bold text-slate-900">{staff.length}</h4>
 </div>
 </div>
@@ -561,7 +561,7 @@ Add Staff
 <CheckCircle className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Active Staff</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Active Staff</p>
 <h4 className="text-3xl font-bold text-slate-900">{activeStaffCount}</h4>
 </div>
 </div>
@@ -571,7 +571,7 @@ Add Staff
 <span className="w-8 h-8 rounded-lg bg-blue-50 ring-1 ring-blue-100 text-blue-500 flex items-center justify-center">
 <Activity className="w-4 h-4" />
 </span>
-<p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Audit Activity</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Audit Activity</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
@@ -587,7 +587,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
-<span className="text-slate-400">vs yesterday</span>
+<span className="text-slate-500">vs yesterday</span>
 <span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", auditActivityTrendPct >= 0 ? "text-blue-500 bg-blue-50" : "text-red-500 bg-red-50")}>
 {auditActivityTrendPct >= 0 ? '↑' : '↓'} {Math.abs(auditActivityTrendPct)}%
 </span>
@@ -619,7 +619,7 @@ strokeDashoffset={seg.dashoffset}
 </div>
 <div className="space-y-1.5">
 {staffByRole.map(seg => (
-<div key={seg.key} className="flex items-center justify-between text-[11px]">
+<div key={seg.key} className="flex items-center justify-between text-xs">
 <div className="flex items-center gap-2 min-w-0">
 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: seg.color }} />
 <span className="text-slate-600 truncate">{seg.label}</span>
@@ -662,7 +662,7 @@ showLogs ? "lg:col-span-8" : "lg:col-span-12"
 <h3 className="font-bold text-slate-900 flex items-center gap-2">
 <ShieldCheck className="w-5 h-5 text-blue-500" /> Staff Directory
 </h3>
-<span className="text-xs font-bold text-slate-400 uppercase">{staff.length} Members</span>
+<span className="text-xs font-bold text-slate-500 uppercase">{staff.length} Members</span>
 </div>
 {staffTable}
 </div>
@@ -791,14 +791,14 @@ setStaffForm({ ...staffForm, photoURL: publicUrlData.publicUrl });
 />
 </label>
 </div>
-<p className="text-[11px] font-bold text-slate-400 uppercase">Profile Picture (Optional)</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Profile Picture (Optional)</p>
 </div>
 <div className="space-y-4 flex-1">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700 flex items-center gap-2">
+<label htmlFor="cmdportal-field-1" className="text-sm font-bold text-slate-700 flex items-center gap-2">
 <UserIcon className="w-4 h-4" /> Full Name
 </label>
-<input
+<input id="cmdportal-field-1"
 required
 value={staffForm.name}
 onChange={e => setStaffForm({ ...staffForm, name: e.target.value })}
@@ -807,10 +807,10 @@ placeholder="Dr. Jane Smith"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700 flex items-center gap-2">
+<label htmlFor="cmdportal-field-2" className="text-sm font-bold text-slate-700 flex items-center gap-2">
 <Mail className="w-4 h-4" /> Email Address
 </label>
-<input
+<input id="cmdportal-field-2"
 type="email"
 required
 value={staffForm.email}
@@ -820,10 +820,10 @@ placeholder="jane@rehoboth.com"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700 flex items-center gap-2">
+<label htmlFor="cmdportal-field-3" className="text-sm font-bold text-slate-700 flex items-center gap-2">
 <Shield className="w-4 h-4" /> Assigned Role
 </label>
-<select
+<select id="cmdportal-field-3"
 value={staffForm.role}
 onChange={e => setStaffForm({ ...staffForm, role: e.target.value as UserRole })}
 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none min-h-[48px]"
@@ -837,10 +837,10 @@ className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 </select>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700 flex items-center gap-2">
+<label htmlFor="cmdportal-field-4" className="text-sm font-bold text-slate-700 flex items-center gap-2">
 <Lock className="w-4 h-4" /> Temporary Password (optional)
 </label>
-<input
+<input id="cmdportal-field-4"
 type="text"
 value={customPassword}
 onChange={e => setCustomPassword(e.target.value)}
@@ -848,7 +848,7 @@ placeholder="Leave blank to auto-generate a secure one"
 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none min-h-[48px]"
 minLength={8}
 />
-<p className="text-xs text-slate-400">
+<p className="text-xs text-slate-500">
 They'll be required to set their own password on first login. You'll relay this one to them directly.
 </p>
 </div>
@@ -885,11 +885,11 @@ Share these credentials with {createdCredentials.name} directly — this passwor
 </div>
 <div className="bg-slate-50 rounded-xl p-4 space-y-3 border border-slate-200">
 <div>
-<p className="text-xs font-bold text-slate-400 uppercase">Email</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Email</p>
 <p className="text-sm font-mono text-slate-900">{createdCredentials.email}</p>
 </div>
 <div>
-<p className="text-xs font-bold text-slate-400 uppercase">Temporary Password</p>
+<p className="text-xs font-bold text-slate-500 uppercase">Temporary Password</p>
 <p className="text-sm font-mono text-slate-900 select-all">{createdCredentials.password}</p>
 </div>
 </div>

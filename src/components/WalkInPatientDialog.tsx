@@ -54,14 +54,14 @@ export const WalkInPatientDialog: React.FC<Props> = ({ userId, onClose, onCreate
         <div className="p-5 space-y-4">
           <p className="text-xs text-slate-500">For someone with no clinic card. No registration fee is charged. Their tests and bills appear in Pending Bills under a WALKIN number.</p>
           <div className="space-y-1">
-            <label className="text-sm font-bold text-slate-700">Full name</label>
-            <input value={name} onChange={e => setName(e.target.value)} autoFocus
+            <label htmlFor="walkinpatientdialog-field-1" className="text-sm font-bold text-slate-700">Full name</label>
+            <input id="walkinpatientdialog-field-1" value={name} onChange={e => setName(e.target.value)} autoFocus
               className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Full name" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-sm font-bold text-slate-700">Gender</label>
-              <select value={gender} onChange={e => setGender(e.target.value as 'male' | 'female' | '')}
+              <label htmlFor="walkinpatientdialog-field-2" className="text-sm font-bold text-slate-700">Gender</label>
+              <select id="walkinpatientdialog-field-2" value={gender} onChange={e => setGender(e.target.value as 'male' | 'female' | '')}
                 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
                 <option value="">Select</option>
                 <option value="male">Male</option>
@@ -69,14 +69,14 @@ export const WalkInPatientDialog: React.FC<Props> = ({ userId, onClose, onCreate
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-bold text-slate-700">Age <span className="font-normal text-slate-400">(optional)</span></label>
-              <input value={age} onChange={e => setAge(e.target.value)} inputMode="numeric"
+              <label htmlFor="walkinpatientdialog-field-3" className="text-sm font-bold text-slate-700">Age <span className="font-normal text-slate-500">(optional)</span></label>
+              <input id="walkinpatientdialog-field-3" value={age} onChange={e => setAge(e.target.value)} inputMode="numeric"
                 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Age" />
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-bold text-slate-700">Phone <span className="font-normal text-slate-400">(optional)</span></label>
-            <input value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel"
+            <label htmlFor="walkinpatientdialog-field-4" className="text-sm font-bold text-slate-700">Phone <span className="font-normal text-slate-500">(optional)</span></label>
+            <input id="walkinpatientdialog-field-4" value={phone} onChange={e => setPhone(e.target.value)} inputMode="tel"
               className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Phone number" />
           </div>
           <button type="submit" disabled={saving}

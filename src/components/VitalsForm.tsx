@@ -59,7 +59,7 @@ return (
 <h3 className="font-bold text-slate-900">Record Vital Signs</h3>
 </div>
 {onCancel && (
-<button onClick={onCancel} className="text-slate-400 hover:text-slate-600">
+<button onClick={onCancel} className="text-slate-500 hover:text-slate-600">
 <X className="w-5 h-5" />
 </button>
 )}
@@ -67,10 +67,10 @@ return (
 <form onSubmit={handleSubmit} className="p-8 space-y-8">
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-1" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Heart className="w-3 h-3" /> Blood Pressure
 </label>
-<input
+<input id="vitalsform-field-1"
 required
 value={formData.bloodPressure}
 onChange={e => setFormData({ ...formData, bloodPressure: e.target.value })}
@@ -79,10 +79,10 @@ placeholder="120/80 mmHg"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-2" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Thermometer className="w-3 h-3" /> Temperature
 </label>
-<input
+<input id="vitalsform-field-2"
 required
 value={formData.temperature}
 onChange={e => setFormData({ ...formData, temperature: e.target.value })}
@@ -91,10 +91,10 @@ placeholder="36.5 °C"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-3" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Droplets className="w-3 h-3" /> Sugar Level
 </label>
-<input
+<input id="vitalsform-field-3"
 value={formData.sugarLevel}
 onChange={e => setFormData({ ...formData, sugarLevel: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -102,10 +102,10 @@ placeholder="95 mg/dL"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-4" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Activity className="w-3 h-3" /> Pulse Rate
 </label>
-<input
+<input id="vitalsform-field-4"
 value={formData.pulse}
 onChange={e => setFormData({ ...formData, pulse: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -113,10 +113,10 @@ placeholder="72 bpm"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-5" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Wind className="w-3 h-3" /> Resp. Rate
 </label>
-<input
+<input id="vitalsform-field-5"
 value={formData.respiratoryRate}
 onChange={e => setFormData({ ...formData, respiratoryRate: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -124,10 +124,10 @@ placeholder="16 breaths/min"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-6" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <Droplets className="w-3 h-3 text-blue-500" /> SpO2
 </label>
-<input
+<input id="vitalsform-field-6"
 value={formData.spo2}
 onChange={e => setFormData({ ...formData, spo2: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -135,10 +135,10 @@ placeholder="98 %"
 />
 </div>
 <div className="space-y-2">
-<label className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+<label htmlFor="vitalsform-field-7" className="text-xs font-semibold text-slate-500 flex items-center gap-1">
 <User className="w-3 h-3" /> Weight
 </label>
-<input
+<input id="vitalsform-field-7"
 value={formData.weight}
 onChange={e => setFormData({ ...formData, weight: e.target.value })}
 className="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"

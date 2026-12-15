@@ -86,19 +86,19 @@ export default function SearchSelect({
               type="button"
               onMouseDown={e => e.preventDefault()}
               onClick={() => { onChange(''); setQuery(''); }}
-              className="p-1 text-slate-400 hover:text-red-500"
+              className="p-1 text-slate-500 hover:text-red-500"
               aria-label="Clear"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
-          <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none" />
+          <ChevronDown className="w-4 h-4 text-slate-500 pointer-events-none" />
         </div>
       </div>
       {open && !disabled && (
         <div className="absolute z-20 w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden max-h-64 overflow-y-auto">
           {filtered.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-slate-400">{emptyText}</p>
+            <p className="px-4 py-3 text-sm text-slate-500">{emptyText}</p>
           ) : (
             filtered.map(o => (
               <button
@@ -112,7 +112,7 @@ export default function SearchSelect({
                 )}
               >
                 <span className="font-medium">{o.label}</span>
-                {o.hint && <span className="text-xs text-slate-400 ml-2 shrink-0">{o.hint}</span>}
+                {o.hint && <span className="text-xs text-slate-500 ml-2 shrink-0">{o.hint}</span>}
               </button>
             ))
           )}

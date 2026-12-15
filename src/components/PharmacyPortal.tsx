@@ -417,7 +417,7 @@ view === 'inventory' ? "bg-blue-500 text-white" : "bg-white text-slate-600 borde
 <Package className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Total Drugs</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Total Drugs</p>
 <h4 className="text-3xl font-bold text-slate-900">{stats.totalDrugs}</h4>
 </div>
 </div>
@@ -430,7 +430,7 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 <AlertCircle className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Low Stock</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Low Stock</p>
 <h4 className="text-3xl font-bold text-slate-900">{stats.lowStock}</h4>
 </div>
 </button>
@@ -443,7 +443,7 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 <TrendingUp className="w-6 h-6 sm:w-7 sm:h-7" />
 </div>
 <div>
-<p className="text-sm font-bold text-slate-400 uppercase tracking-wider">Pending Rx</p>
+<p className="text-sm font-bold text-slate-500 uppercase tracking-wider">Pending Rx</p>
 <h4 className="text-3xl font-bold text-slate-900">
 {stats.pendingPrescriptions + pendingRxGroups.length}
 </h4>
@@ -455,7 +455,7 @@ className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 fle
 <span className="w-8 h-8 rounded-lg bg-emerald-50 ring-1 ring-emerald-100 text-emerald-500 flex items-center justify-center">
 <Package className="w-4 h-4" />
 </span>
-<p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Dispensed This Week</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Dispensed This Week</p>
 </div>
 </div>
 <div className="flex items-end justify-between gap-4">
@@ -471,7 +471,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 </div>
 <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-50 text-xs">
-<span className="text-slate-400">vs yesterday</span>
+<span className="text-slate-500">vs yesterday</span>
 <span className={cn("flex items-center gap-1 font-bold px-1.5 py-0.5 rounded-full", dispensedTrendPct >= 0 ? "text-emerald-600 bg-emerald-50" : "text-red-500 bg-red-50")}>
 {dispensedTrendPct >= 0 ? '↑' : '↓'} {Math.abs(dispensedTrendPct)}%
 </span>
@@ -479,7 +479,7 @@ style={{ height: `${Math.max((d.count / max) * 100, 8)}%` }} title={`${d.label}:
 </div>
 <div className="md:col-span-2 lg:col-span-4 bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
 <h3 className="font-bold text-slate-900 mb-6 flex items-center gap-2">
-<History className="w-5 h-5 text-slate-400" /> Recent Prescriptions
+<History className="w-5 h-5 text-slate-500" /> Recent Prescriptions
 </h3>
 <div className="space-y-4">
 {prescriptions.slice(0, 5).map((rx, idx) => (
@@ -491,13 +491,13 @@ Rx
 <div>
 <p className="font-bold text-slate-900">{rx.patient?.name || rx.patientId}</p>
 {rx.familyMemberId && familyNameById[rx.familyMemberId] && (
-<p className="text-[11px] font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
+<p className="text-xs font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
 )}
 <p className="text-xs text-slate-500">{rx.prescriptions.join(', ')}</p>
 </div>
 </div>
 <div className="text-right">
-<p className="text-[11px] text-slate-400"><Time value={rx.createdAt} pattern="MMM d, HH:mm" /></p>
+<p className="text-xs text-slate-500"><Time value={rx.createdAt} pattern="MMM d, HH:mm" /></p>
 </div>
 </div>
 ))}
@@ -545,7 +545,7 @@ showLowStockOnly ? "bg-red-100 text-red-600 ring-1 ring-red-200" : "bg-red-50 te
 <AlertCircle className="w-3.5 h-3.5" /> Low Stock Only
 </button>
 <div className="relative w-64">
-<Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+<Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
 <input
 type="text"
 placeholder="Search drugs..."
@@ -576,22 +576,22 @@ return (
 <div className="flex items-start justify-between gap-3">
 <div className="min-w-0">
 <p className="text-base font-bold text-slate-900">{item.name}</p>
-<span className="inline-block mt-1 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] font-bold uppercase">{item.category || 'General'}</span>
+<span className="inline-block mt-1 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-xs font-bold uppercase">{item.category || 'General'}</span>
 </div>
 <p className="text-lg font-bold text-blue-500 shrink-0">₦{item.price.toLocaleString()}</p>
 </div>
 {!item.priceVerified && <p className="text-xs font-bold uppercase text-amber-600">Price not confirmed</p>}
 <div className="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl px-3 py-2.5">
 <div>
-<p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Stock</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Stock</p>
 <p className={cn("text-sm font-bold", (item.stock || 0) < 10 ? "text-red-500" : "text-slate-700")}>{item.stock || 0}</p>
 </div>
 <div>
-<p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Billed</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Billed</p>
 <p className="text-sm font-semibold text-slate-700">{item.billingBasis === 'per_pack' ? 'Per pack' : 'Per unit'}</p>
 </div>
 <div>
-<p className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Expiry</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Expiry</p>
 <p className={cn("text-sm font-bold", ex.state === 'expired' ? "text-red-500" : ex.state === 'soon' ? "text-amber-600" : "text-slate-700")}>
 {ex.state === 'none' ? 'Not set' : formatExpiry(item.expiryDate as string)}
 </p>
@@ -660,14 +660,14 @@ busy={rxBusy}
 {pendingRxGroups.length === 0 && (
 <div className="col-span-full py-20 text-center bg-white rounded-2xl border border-dashed border-slate-200">
 <Pill className="w-12 h-12 text-slate-200 mx-auto mb-4" />
-<p className="text-slate-400 font-medium">No pending prescriptions</p>
+<p className="text-slate-500 font-medium">No pending prescriptions</p>
 </div>
 )}
 </div>
 </div>
 <div className="space-y-6">
 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-<ClipboardList className="w-6 h-6 text-slate-400" /> Older Prescriptions (Legacy Format)
+<ClipboardList className="w-6 h-6 text-slate-500" /> Older Prescriptions (Legacy Format)
 </h3>
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 {prescriptions.filter(rx => !rx.dispensed).map((rx) => (
@@ -679,17 +679,17 @@ busy={rxBusy}
 </div>
 <div>
 <p className="font-bold text-slate-900">{rx.patient?.name}</p>
-<p className="text-[11px] text-slate-400">{rx.patientId}</p>
+<p className="text-xs text-slate-500">{rx.patientId}</p>
 {rx.familyMemberId && familyNameById[rx.familyMemberId] && (
-<p className="text-[11px] font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
+<p className="text-xs font-bold text-amber-600">For: {familyNameById[rx.familyMemberId]}</p>
 )}
 </div>
 </div>
 <div className="text-right">
-<span className="text-[11px] text-slate-400 block"><Time value={rx.createdAt} pattern="HH:mm" /></span>
+<span className="text-xs text-slate-500 block"><Time value={rx.createdAt} pattern="HH:mm" /></span>
 {rx.paymentStatus && (
 <span className={cn(
-"text-[11px] font-bold uppercase",
+"text-xs font-bold uppercase",
 rx.paymentStatus === 'paid' ? "text-green-600" : "text-amber-600"
 )}>
 {rx.paymentStatus}
@@ -698,7 +698,7 @@ rx.paymentStatus === 'paid' ? "text-green-600" : "text-amber-600"
 </div>
 </div>
 <div className="space-y-2">
-<p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Prescriptions</p>
+<p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Prescriptions</p>
 <div className="flex flex-wrap gap-2">
 {rx.prescriptions.map((p, i) => (
 <span key={i} className="px-3 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-medium border border-blue-100">
@@ -718,7 +718,7 @@ Mark as Dispensed
 {prescriptions.filter(rx => !rx.dispensed).length === 0 && (
 <div className="col-span-full py-20 text-center bg-white rounded-2xl border border-dashed border-slate-200">
 <Pill className="w-12 h-12 text-slate-200 mx-auto mb-4" />
-<p className="text-slate-400 font-medium">No pending prescriptions</p>
+<p className="text-slate-500 font-medium">No pending prescriptions</p>
 </div>
 )}
 </div>
@@ -745,8 +745,8 @@ className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-md max-
 </div>
 <form onSubmit={handleSaveDrug} className="p-4 sm:p-8 space-y-6">
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Drug Name</label>
-<input
+<label htmlFor="pharmacyportal-field-1" className="text-sm font-bold text-slate-700">Drug Name</label>
+<input id="pharmacyportal-field-1"
 required
 value={drugForm.name}
 onChange={e => setDrugForm({ ...drugForm, name: e.target.value })}
@@ -755,8 +755,8 @@ placeholder="e.g. Paracetamol 500mg"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Price (₦)</label>
-<input
+<label htmlFor="pharmacyportal-field-2" className="text-sm font-bold text-slate-700">Price (₦)</label>
+<input id="pharmacyportal-field-2"
 type="number"
 required
 value={drugForm.price}
@@ -766,8 +766,8 @@ placeholder="0.00"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Stock (units in hand)</label>
-<input
+<label htmlFor="pharmacyportal-field-3" className="text-sm font-bold text-slate-700">Stock (units in hand)</label>
+<input id="pharmacyportal-field-3"
 type="number"
 required
 min="0"
@@ -778,8 +778,8 @@ placeholder="0"
 />
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">Expiry date</label>
-<input
+<label htmlFor="pharmacyportal-field-4" className="text-sm font-bold text-slate-700">Expiry date</label>
+<input id="pharmacyportal-field-4"
 type="date"
 value={drugForm.expiryDate}
 onChange={e => setDrugForm({ ...drugForm, expiryDate: e.target.value })}
@@ -788,8 +788,8 @@ className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring
 <p className="text-xs text-slate-500">Expiry of the stock on the shelf. If batches differ, enter the earliest, and update it when a new batch arrives. Expired drugs can't be prescribed or dispensed. Leave blank if unknown.</p>
 </div>
 <div className="space-y-2">
-<label className="text-sm font-bold text-slate-700">How is this drug billed?</label>
-<select
+<label htmlFor="pharmacyportal-field-5" className="text-sm font-bold text-slate-700">How is this drug billed?</label>
+<select id="pharmacyportal-field-5"
 value={drugForm.billingBasis}
 onChange={e => setDrugForm({ ...drugForm, billingBasis: e.target.value as 'per_unit' | 'per_pack' })}
 className="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none font-bold bg-white"
