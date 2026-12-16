@@ -65,7 +65,7 @@ export function startCinema(
       y += s * 1.12;
     }
     const data = x.getImageData(0, 0, W, H).data;
-    dotSize = Math.max(3, Math.round(Math.sqrt(W * H) / 300));
+    dotSize = Math.max(H < 500 ? 2 : 3, Math.round(Math.sqrt(W * H) / 300));
     const step = dotSize;
     const out: [number, number][] = [];
     for (let j = 0; j < H; j += step) for (let i = 0; i < W; i += step) if (data[(j * W + i) * 4 + 3] > 128) out.push([i, j]);
@@ -77,7 +77,8 @@ export function startCinema(
     scene = next;
     options.onScene(next);
     if (next === 'star') return;
-    const big = Math.min(W * 0.2, H * 0.12, 140);
+    const short = H < 500;
+    const big = Math.min(W * 0.2, H * (short ? 0.16 : 0.12), 140);
     const script = "400 #px 'Great Vibes', cursive";
     const serif = "600 #px 'Cormorant Garamond', serif";
     const narrow = W < 600;
