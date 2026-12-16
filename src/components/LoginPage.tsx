@@ -10,7 +10,7 @@ import { isFestiveSeason } from '../lib/season';
 export const ECGLogo = () => {
 return (
 <div className="flex flex-col items-center justify-center mb-8 sm:mb-12">
-<div className="relative w-64 h-24 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-800 flex items-center justify-center">
+<div className="ecg-monitor relative w-64 h-24 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-800 flex items-center justify-center">
 <div
 className="absolute inset-0"
 style={{
@@ -78,7 +78,7 @@ setSubmitting(false);
 };
 return (
 <div className={`min-h-dvh flex flex-col items-center justify-center bg-slate-50 p-4 pt-safe pb-safe ${festive ? 'lg:flex-row lg:gap-10 lg:py-6' : ''}`}>
-{festive && <ChristmasHero className="w-full max-w-md md:max-w-xl mt-4 mb-6 lg:my-0" />}
+{festive && <ChristmasHero className="w-full max-w-md md:max-w-xl mt-0 mb-3 sm:mt-4 sm:mb-6 lg:my-0" />}
 <div className={`w-full max-w-md flex flex-col items-center ${festive ? 'xmas-login-col' : ''}`}>
 <ECGLogo />
 <motion.div

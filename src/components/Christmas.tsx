@@ -1,125 +1,74 @@
 import React, { useEffect, useState } from 'react';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/great-vibes/latin-400.css';
 import { cn } from '../lib/utils';
 import { isFestiveSeason } from '../lib/season';
+import { FestiveSky, FairyLights } from './FestiveEffects';
+import { DecoratedTree, Snowflake, WinterLand } from './FestiveArt';
 
-const Greeting = ({ className }: { className?: string }) => (
-  <p className={cn('xmas-greeting', className)}>Merry Christmas</p>
-);
-
-// Fixed positions (percent) so the sky does not reshuffle on every render.
-const SKY = [[5,20],[18,62],[34,10],[66,14],[82,58],[94,26]];
-
-const Flake = () => (
-  <svg viewBox="-10 -10 20 20" className="w-full h-full" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round">
-    {[0, 60, 120].map((r) => <path key={r} d="M0 -9 V9 M-3 -7 L0 -4 L3 -7 M-3 7 L0 4 L3 7" transform={`rotate(${r})`} />)}
-  </svg>
-);
-
-const Sky = () => (
-  <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-    {SKY.map(([x, y], n) => (
-      <span key={n} className="xmas-flake absolute opacity-70"
-        style={{ left: `${x}%`, top: `${y}%`, width: 7 + (n % 4) * 3, height: 7 + (n % 4) * 3, animationDelay: `-${n * 1.6}s` }}>
-        <Flake />
-      </span>
-    ))}
-  </div>
-);
-
-const Scene = ({ className }: { className?: string }) => {
-  const id = React.useId().replace(/:/g, '');
-  return (
-    <svg viewBox="0 0 360 200" className={className} role="img"
-      aria-label="Christmas tree, the star of Bethlehem and baby Jesus glowing in the manger">
-      <defs>
-        <radialGradient id={`${id}g`}>
-          <stop offset="0" stopColor="#fef3c7" stopOpacity="0.95" />
-          <stop offset="0.45" stopColor="#fbbf24" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#fbbf24" stopOpacity="0" />
-        </radialGradient>
-        {([['red', '#fca5a5', '#b91c1c'], ['gold', '#fef08a', '#d97706'], ['leaf', '#4ade80', '#14532d'], ['snow', '#ffffff', '#cbd5e1']] as const).map(([k, light, dark]) => (
-          <radialGradient key={k} id={`${id}${k}`} cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stopColor={light} />
-            <stop offset="1" stopColor={dark} />
-          </radialGradient>
-        ))}
-      </defs>
-
-      {/* ground */}
-      <path d="M0 184 Q90 168 180 180 T360 176 V200 H0Z" fill={`url(#${id}snow)`} />
-
-      {/* star of Bethlehem and its light falling on the manger */}
-      <path d="M238 34 L196 150 H292 Z" fill="#fde68a" opacity="0.09" />
-      <circle className="xmas-glow" cx="240" cy="30" r="30" fill={`url(#${id}g)`} />
-      <path className="xmas-star" fill="#fef9c3"
-        d="M240 4 L244 25 L266 30 L244 35 L240 66 L236 35 L214 30 L236 25Z" />
-
-      {/* tree */}
-      <rect x="72" y="160" width="16" height="22" rx="2" fill="#78350f" />
-      <path d="M80 52 L112 96 H96 L124 132 H106 L136 166 H24 L54 132 H36 L64 96 H48Z" fill={`url(#${id}leaf)`} />
-      <path d="M55 120 Q82 134 106 112 M42 152 Q84 170 122 144" fill="none" stroke="#fcd34d" strokeWidth="2" opacity="0.8" />
-      {([[80,82,'red'],[66,112,'gold'],[96,116,'snow'],[52,150,'snow'],[82,142,'red'],[112,154,'gold']] as const).map(([x, y, k], n) => (
-        <circle key={n} cx={x} cy={y} r="6" fill={`url(#${id}${k})`} />
-      ))}
-      <path fill="#fde047" d="M80 34 l5 11 12 2 -9 8 2 12 -10-6 -10 6 2-12 -9-8 12-2Z" />
-
-      {/* gift boxes and candy cane */}
-      <g>
-        <rect x="126" y="158" width="30" height="26" rx="5" fill={`url(#${id}red)`} />
-        <path d="M141 158 V184 M126 169 H156" stroke="#fef9c3" strokeWidth="4" />
-        <path d="M141 158 q-13 -13 -10 0 M141 158 q13 -13 10 0" fill="none" stroke="#fef9c3" strokeWidth="3" />
-        <rect x="14" y="166" width="24" height="20" rx="4" fill={`url(#${id}gold)`} />
-        <path d="M26 166 V186" stroke="#b91c1c" strokeWidth="4" />
-        <path d="M336 184 V146 a10 10 0 0 0 -20 0" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-        <path d="M336 184 V146 a10 10 0 0 0 -20 0" fill="none" stroke="#dc2626" strokeWidth="7" strokeDasharray="6 9" />
-      </g>
-
-      {/* stable roof */}
-      <path d="M170 104 L240 72 L310 104" fill="none" stroke="#a16207" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M184 100 V180 M296 100 V180" stroke="#854d0e" strokeWidth="6" strokeLinecap="round" />
-
-      {/* glow around the child */}
-      <ellipse className="xmas-glow" cx="240" cy="138" rx="66" ry="46" fill={`url(#${id}g)`} />
-
-      {/* baby in swaddling clothes */}
-      <g>
-        <circle cx="218" cy="134" r="17" fill="none" stroke="#fde047" strokeWidth="2.5" />
-        <path d="M226 130 Q250 122 272 138 Q276 146 268 150 H228 Q220 142 226 130Z" fill="#f8fafc" />
-        <path d="M240 128 L250 150 M255 129 L264 149" stroke="#cbd5e1" strokeWidth="2" />
-        <circle cx="219" cy="137" r="11" fill="#a9714b" />
-        <path d="M213 136 q3 2.5 6 0 M222 136 q2 2 4 0 M217 143 q3 2 6 0" fill="none" stroke="#3f2313" strokeWidth="1.3" strokeLinecap="round" />
-      </g>
-
-      {/* straw and wooden manger */}
-      <path d="M204 150 l-8-7 M212 150 l-4-8 M262 150 l7-9 M272 151 l11-5 M236 150 l-3-6 M248 150 l5-6" stroke="#fbbf24" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M200 148 H280 L268 168 H212Z" fill="#92400e" />
-      <path d="M205 156 H275" stroke="#b45309" strokeWidth="2" />
-      <path d="M216 166 L202 184 M264 166 L278 184 M214 184 L250 166 M266 184 L230 166" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  );
+// King James Version.
+const NATIVITY = [
+  { ref: 'Isaiah 9:6', text: 'For unto us a child is born, unto us a son is given.' },
+  { ref: 'Luke 2:11', text: 'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.' },
+  { ref: 'Luke 2:14', text: 'Glory to God in the highest, and on earth peace, good will toward men.' },
+  { ref: 'Matthew 2:10', text: 'When they saw the star, they rejoiced with exceeding great joy.' },
+];
+const BLESSING = {
+  ref: 'Numbers 6:24–26',
+  text: 'The Lord bless thee, and keep thee: the Lord make his face shine upon thee, and be gracious unto thee: the Lord lift up his countenance upon thee, and give thee peace.',
 };
+const verseOfTheDay = () => NATIVITY[new Date().getDate() % NATIVITY.length];
 
-/** Large scene for the sign-in (front) page. */
-export const ChristmasHero = ({ className }: { className?: string }) => (
-  <div className={cn('xmas-night relative overflow-hidden rounded-3xl shadow-xl px-3 pt-4 pb-0 text-center print:hidden', className)}>
-    <Sky />
-    <div className="relative">
-      <Greeting className="text-3xl sm:text-5xl" />
-      <p className="text-xs sm:text-sm text-emerald-50 mt-1">and a Happy New Year from Rehoboth Clinic &amp; Maternity</p>
-      <Scene className="w-full max-h-52 sm:max-h-72 lg:max-h-96 mt-2 [@media(max-height:500px)]:max-h-40" />
+// The year being welcomed: next year in December, this year in early January.
+const newYear = () => new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+
+const Heading = ({ size }: { size: 'lg' | 'md' | 'sm' }) => (
+  <div className="xmas-rise">
+    <h2 className={cn('xmas-script xmas-shine', { lg: 'text-4xl sm:text-6xl', md: 'text-4xl', sm: 'text-3xl sm:text-4xl' }[size])}>Merry Christmas</h2>
+    <div className="flex items-center justify-center gap-2 text-[#f4e3b5]" aria-hidden="true">
+      <span className="h-px w-10 sm:w-16 bg-current opacity-60" /><Snowflake className="h-3 w-3 sm:h-4 sm:w-4" /><span className="h-px w-10 sm:w-16 bg-current opacity-60" />
     </div>
+    <p className={cn('xmas-caps xmas-sub', size === 'lg' ? 'text-xs sm:text-base' : 'text-xs sm:text-sm')}>Happy New Year {newYear()}</p>
   </div>
 );
 
-/** Slim banner shown on top of every dashboard. */
-export const ChristmasBanner = () => (
-  <div className="xmas-night relative overflow-hidden rounded-2xl shadow-sm flex items-center gap-2 sm:gap-4 pl-3 pr-1 sm:px-5 print:hidden">
-    <div className="relative flex-1 min-w-0 py-3 text-center sm:text-left">
-      <Greeting className="text-xl sm:text-3xl lg:text-4xl" />
-      <p className="text-[11px] sm:text-sm text-emerald-50">and a Happy New Year</p>
+const Verse = ({ verse, className }: { verse: { ref: string; text: string }; className?: string }) => (
+  <figure className={className}>
+    <blockquote className="xmas-serif italic">&ldquo;{verse.text}&rdquo;</blockquote>
+    <figcaption className="mt-1 text-xs opacity-80">{verse.ref}</figcaption>
+  </figure>
+);
+
+/** Panel for the sign-in (front) page. Kept short on phones so staff can sign in quickly. */
+export const ChristmasHero = ({ className }: { className?: string }) => (
+  <section className={cn('xmas-panel relative overflow-hidden rounded-2xl text-center shadow-xl print:hidden', className)}>
+    <FestiveSky fireworks />
+    <FairyLights />
+    <div className="relative px-3 pt-1 pb-2 sm:pt-20 lg:pt-24 sm:px-6 sm:pb-4 lg:pb-14">
+      <Heading size="lg" />
+      <Verse verse={NATIVITY[1]} className="xmas-verse xmas-rise xmas-later mx-auto mt-1 sm:mt-4 max-w-sm text-sm sm:text-xl leading-snug" />
+      <p className="xmas-verse xmas-rise xmas-latest mt-4 hidden sm:block text-sm">A blessed Christmas and New Year from Rehoboth Clinic &amp; Maternity</p>
     </div>
-    <Scene className="relative w-28 sm:w-48 lg:w-56 shrink-0 self-end" />
-  </div>
+    {/* The village scene also shows on tall phones, where there is room for it above the sign-in boxes. */}
+    <div className="relative hidden sm:block [@media(min-height:50rem)]:block">
+      <DecoratedTree className="absolute bottom-1 right-2 z-10 w-12 sm:w-20" />
+      <WinterLand />
+    </div>
+  </section>
+);
+
+/** Slim banner on top of every dashboard, with a verse that changes daily. */
+export const ChristmasBanner = () => (
+  <section className="xmas-panel relative overflow-hidden rounded-2xl shadow-sm print:hidden">
+    <FestiveSky />
+    <FairyLights />
+    <DecoratedTree className="absolute bottom-0 right-1 w-12 sm:w-16" />
+    <div className="relative flex flex-col items-center gap-2 px-12 sm:px-20 pt-1 pb-3 text-center lg:flex-row lg:justify-between lg:gap-6">
+      <div className="shrink-0"><Heading size="sm" /></div>
+      <Verse verse={verseOfTheDay()} className="xmas-verse xmas-rise xmas-later text-sm sm:text-lg leading-snug lg:max-w-xl" />
+    </div>
+  </section>
 );
 
 // Set at sign-in, cleared when the greeting is closed, so it shows once per login.
@@ -140,19 +89,21 @@ export const ChristmasPopup = ({ name }: { name: string }) => {
   }, [open]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[60] flex overflow-y-auto bg-slate-900/70 p-4 print:hidden" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+    <div className="fixed inset-0 z-[60] flex overflow-y-auto bg-slate-950/70 p-4 print:hidden" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div role="dialog" aria-modal="true" aria-label="Christmas greeting"
-        className="xmas-night relative m-auto w-full max-w-sm md:max-w-md overflow-hidden rounded-3xl p-4 sm:p-6 text-center shadow-2xl">
-        <Sky />
-        <div className="relative space-y-2">
-          <Greeting className="text-3xl sm:text-4xl [@media(max-height:500px)]:text-2xl" />
-          <Scene className="w-full max-h-[34dvh] [@media(max-height:500px)]:max-h-[22dvh]" />
-          <p className="text-sm sm:text-base text-emerald-50 [@media(max-height:500px)]:text-xs">
-            Dear <span className="font-bold break-words">{name}</span>, thank you for caring for our patients this year.
-            Wishing you and your family a joyful Christmas and a happy, healthy New Year.
-          </p>
-          <button autoFocus onClick={close} className="min-h-11 w-full rounded-xl bg-amber-300 px-4 py-2 font-bold text-emerald-950 hover:bg-amber-200">
-            Thank you
+        className="m-auto w-full max-w-sm md:max-w-md overflow-hidden rounded-2xl bg-[#fbf7ec] text-center shadow-2xl">
+        <div className="xmas-panel relative overflow-hidden">
+          <FestiveSky fireworks />
+          <FairyLights />
+          <div className="relative pt-4 pb-3 px-4 [@media(max-height:500px)]:pt-1"><Heading size="md" /></div>
+          <div className="[@media(max-height:500px)]:hidden"><WinterLand /></div>
+        </div>
+        <div className="px-5 py-4 sm:px-8 sm:py-6 text-[#14213d]">
+          <p className="mt-2 text-sm break-words">Dear <strong>{name}</strong>,</p>
+          <Verse verse={BLESSING} className="xmas-rise xmas-later mt-2 text-lg sm:text-xl leading-snug" />
+          <p className="xmas-rise xmas-latest mt-3 text-sm">Thank you for your service this year. We wish you and your family a blessed Christmas and a happy New Year.</p>
+          <button autoFocus onClick={close} className="mt-4 min-h-11 w-full rounded-lg bg-[#14213d] px-4 py-2 font-semibold text-[#f4e3b5] hover:bg-[#1f3058]">
+            Amen, thank you
           </button>
         </div>
       </div>
