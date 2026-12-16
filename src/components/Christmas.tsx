@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource/great-vibes/latin-400.css';
 import { cn } from '../lib/utils';
@@ -48,7 +47,6 @@ export const ChristmasHero = ({ className }: { className?: string }) => (
     <div className="relative px-3 pt-1 pb-2 sm:pt-20 lg:pt-24 sm:px-6 sm:pb-4 lg:pb-14">
       <Heading size="lg" />
       <Verse verse={NATIVITY[1]} className="xmas-verse xmas-rise xmas-later mx-auto mt-1 sm:mt-4 max-w-sm text-sm sm:text-xl leading-snug" />
-      <p className="xmas-verse xmas-rise xmas-latest mt-4 hidden sm:block text-sm">A blessed Christmas and New Year from Rehoboth Clinic &amp; Maternity</p>
     </div>
     {/* The village scene also shows on tall phones, where there is room for it above the sign-in boxes. */}
     <div className="relative hidden sm:block [@media(min-height:50rem)]:block">
@@ -62,10 +60,10 @@ export const ChristmasHero = ({ className }: { className?: string }) => (
 export const ChristmasBanner = () => (
   <section className="xmas-panel relative overflow-hidden rounded-2xl shadow-sm print:hidden">
     <FestiveSky />
-    <FairyLights />
+    <FairyLights still />
     <DecoratedTree className="absolute bottom-0 right-1 w-12 sm:w-16" />
     <div className="relative flex flex-col items-center gap-2 px-12 sm:px-20 pt-1 pb-3 text-center lg:flex-row lg:justify-between lg:gap-6">
-      <div className="shrink-0"><Heading size="sm" /></div>
+      <div className="shrink-0 [&_.xmas-shine]:[animation-iteration-count:1]"><Heading size="sm" /></div>
       <Verse verse={verseOfTheDay()} className="xmas-verse xmas-rise xmas-later text-sm sm:text-lg leading-snug lg:max-w-xl" />
     </div>
   </section>
@@ -101,9 +99,9 @@ export const ChristmasPopup = ({ name }: { name: string }) => {
         <div className="px-5 py-4 sm:px-8 sm:py-6 text-[#14213d]">
           <p className="mt-2 text-sm break-words">Dear <strong>{name}</strong>,</p>
           <Verse verse={BLESSING} className="xmas-rise xmas-later mt-2 text-lg sm:text-xl leading-snug" />
-          <p className="xmas-rise xmas-latest mt-3 text-sm">Thank you for your service this year. We wish you and your family a blessed Christmas and a happy New Year.</p>
+          <p className="xmas-rise xmas-later mt-3 text-sm">Thank you for your service this year.</p>
           <button autoFocus onClick={close} className="mt-4 min-h-11 w-full rounded-lg bg-[#14213d] px-4 py-2 font-semibold text-[#f4e3b5] hover:bg-[#1f3058]">
-            Amen, thank you
+            Amen
           </button>
         </div>
       </div>

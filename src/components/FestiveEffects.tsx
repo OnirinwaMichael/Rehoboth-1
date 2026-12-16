@@ -16,13 +16,13 @@ export const FestiveSky = ({ fireworks = false }: { fireworks?: boolean }) => {
     let flakes: { x: number; y: number; r: number; s: number; p: number }[] = [];
     let stars: { x: number; y: number; p: number }[] = [];
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = w * h;
-      flakes = Array.from({ length: Math.min(90, Math.round(area / 2600)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, s: 14 + Math.random() * 30, p: Math.random() * 6 }));
-      stars = Array.from({ length: Math.min(50, Math.round(area / 5000)) }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.7, p: Math.random() * 6 }));
+      flakes = Array.from({ length: Math.min(fireworks ? 50 : 24, Math.round(area / 4000)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, s: 14 + Math.random() * 30, p: Math.random() * 6 }));
+      stars = Array.from({ length: Math.min(24, Math.round(area / 8000)) }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.7, p: Math.random() * 6 }));
     };
     const burst = () => {
       // Alternate left and right so the bursts stay clear of the wording.
@@ -31,16 +31,19 @@ export const FestiveSky = ({ fireworks = false }: { fireworks?: boolean }) => {
       const y = h * (0.12 + Math.random() * 0.3);
       const color = GOLDS[Math.floor(Math.random() * GOLDS.length)];
       const speed = Math.min(230, Math.min(w, h) * 0.7);
-      for (let i = 0; i < 56; i++) {
-        const a = (i / 56) * Math.PI * 2, v = speed * (0.55 + Math.random() * 0.45);
+      for (let i = 0; i < 40; i++) {
+        const a = (i / 40) * Math.PI * 2, v = speed * (0.55 + Math.random() * 0.45);
         sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color });
       }
     };
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
+      if (last && now - last < 32) return; // 30 frames a second is plenty for snow
       const dt = Math.min((now - (last || now)) / 1000, 0.05);
       last = now; clock += dt;
       ctx.clearRect(0, 0, w, h);
+      // Dashboards stay open all day: let their snow finish after 15 seconds.
+      if (!fireworks && clock > 15) { cancelAnimationFrame(frame); return; }
       ctx.fillStyle = '#fff6dc';
       for (const s of stars) { ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(clock * 1.4 + s.p)); ctx.fillRect(s.x, s.y, 2, 2); }
       // Shooting star every 6 seconds.
@@ -71,19 +74,25 @@ export const FestiveSky = ({ fireworks = false }: { fireworks?: boolean }) => {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    frame = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+    // Draw only while the panel is on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    });
+    visibility.observe(canvas);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); visibility.disconnect(); };
   }, [fireworks]);
   return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none" />;
 };
 
 /** A string of glowing festive bulbs. */
-export const FairyLights = ({ className }: { className?: string }) => (
+export const FairyLights = ({ className, still = false }: { className?: string; still?: boolean }) => (
   <div aria-hidden="true" className={cn('relative flex justify-between overflow-hidden px-2 h-5', className)}>
     <div className="absolute inset-x-0 top-0.5 h-px bg-[#e9c877]/50" />
     {Array.from({ length: 16 }, (_, i) => {
       const color = ['#ffd978', '#ff5c5c', '#54d68a', '#6fb4ff'][i % 4];
-      return <span key={i} className={cn('xmas-bulb relative mt-1 h-3 w-2 shrink-0 rounded-full', i % 2 && 'mt-2')}
+      return <span key={i} className={cn(still ? '' : 'xmas-bulb', 'relative mt-1 h-3 w-2 shrink-0 rounded-full', i % 2 && 'mt-2')}
         style={{ backgroundColor: color, boxShadow: `0 0 10px 3px ${color}`, animationDelay: `${(i % 4) * 0.35}s` }} />;
     })}
   </div>

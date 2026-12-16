@@ -17,7 +17,7 @@ export const DecoratedTree = ({ className }: { className?: string }) => (
     ))}
     <path d="M42 54 Q62 66 80 50 M32 84 Q62 102 90 76 M20 114 Q62 138 100 104" fill="none" stroke="#b4231f" strokeWidth="3.5" />
     {[[60, 40], [48, 72], [74, 66], [38, 100], [66, 96], [86, 106], [28, 132], [54, 126], [80, 132], [96, 136]].map(([x, y], i) => (
-      <circle key={i} className="xmas-bulb" cx={x} cy={y} r="4.5" fill={['#c62f2a', '#e3b23c', '#f7f3e8'][i % 3]} style={{ animationDelay: `${(i % 4) * 0.35}s` }} />
+      <circle key={i} cx={x} cy={y} r="4.5" fill={['#c62f2a', '#e3b23c', '#f7f3e8'][i % 3]} />
     ))}
     <path fill="#e3b23c" d="M60 0 l4 10 11 1 -8 7 3 11 -10-6 -10 6 3-11 -8-7 11-1Z" />
     <rect x="18" y="142" width="18" height="16" rx="2" fill="#b4231f" /><path d="M27 142 V158" stroke="#f7e3a1" strokeWidth="3" />
