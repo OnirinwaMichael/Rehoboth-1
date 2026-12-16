@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
+import { lazyNamed } from '../lib/lazyNamed';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource/great-vibes/latin-400.css';
 import { cn } from '../lib/utils';
@@ -13,10 +14,6 @@ const NATIVITY = [
   { ref: 'Luke 2:14', text: 'Glory to God in the highest, and on earth peace, good will toward men.' },
   { ref: 'Matthew 2:10', text: 'When they saw the star, they rejoiced with exceeding great joy.' },
 ];
-const BLESSING = {
-  ref: 'Numbers 6:24–26',
-  text: 'The Lord bless thee, and keep thee: the Lord make his face shine upon thee, and be gracious unto thee: the Lord lift up his countenance upon thee, and give thee peace.',
-};
 const verseOfTheDay = () => NATIVITY[new Date().getDate() % NATIVITY.length];
 
 // The year being welcomed: next year in December, this year in early January.
@@ -74,37 +71,36 @@ const GREET_KEY = 'hms.xmasGreet';
 export const queueChristmasGreeting = () => { try { sessionStorage.setItem(GREET_KEY, '1'); } catch { /* storage unavailable: skip the pop-up */ } };
 export const clearChristmasGreeting = () => { try { sessionStorage.removeItem(GREET_KEY); } catch { /* nothing to clear */ } };
 
+// Loaded only when it is about to play.
+const CinematicGreeting = lazyNamed(() => import('./CinematicGreeting'), 'default');
+const MIDNIGHT_SEEN = 'hms.newYearSeen';
+
+/** Plays once after each sign-in, and again when the clock strikes midnight on 31 December. */
 export const ChristmasPopup = ({ name }: { name: string }) => {
-  const [open, setOpen] = useState(() => {
-    try { return isFestiveSeason() && sessionStorage.getItem(GREET_KEY) === '1'; } catch { return false; }
+  const [mode, setMode] = useState<'login' | 'midnight' | null>(() => {
+    try { return isFestiveSeason() && sessionStorage.getItem(GREET_KEY) === '1' ? 'login' : null; } catch { return null; }
   });
-  const close = () => { clearChristmasGreeting(); setOpen(false); };
+  const close = () => { clearChristmasGreeting(); setMode(null); };
+
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-  if (!open) return null;
+    if (new Date().getMonth() !== 11) return; // only December is waiting for midnight
+    const year = new Date().getFullYear() + 1;
+    const midnight = new Date(year, 0, 1).getTime();
+    // Checked against the clock, because a sleeping device delays long timers.
+    const timer = window.setInterval(() => {
+      const past = Date.now() - midnight;
+      if (past < 0) return;
+      window.clearInterval(timer);
+      try { if (localStorage.getItem(MIDNIGHT_SEEN) === String(year)) return; localStorage.setItem(MIDNIGHT_SEEN, String(year)); } catch { /* storage unavailable: play it anyway */ }
+      if (past < 5 * 60_000) setMode('midnight');
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  if (!mode) return null;
   return (
-    <div className="fixed inset-0 z-[60] flex overflow-y-auto bg-slate-950/70 p-4 print:hidden" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div role="dialog" aria-modal="true" aria-label="Christmas greeting"
-        className="m-auto w-full max-w-sm md:max-w-md overflow-hidden rounded-2xl bg-[#fbf7ec] text-center shadow-2xl">
-        <div className="xmas-panel relative overflow-hidden">
-          <FestiveSky fireworks />
-          <FairyLights />
-          <div className="relative pt-4 pb-3 px-4 [@media(max-height:500px)]:pt-1"><Heading size="md" /></div>
-          <div className="[@media(max-height:500px)]:hidden"><WinterLand /></div>
-        </div>
-        <div className="px-5 py-4 sm:px-8 sm:py-6 text-[#14213d]">
-          <p className="mt-2 text-sm break-words">Dear <strong>{name}</strong>,</p>
-          <Verse verse={BLESSING} className="xmas-rise xmas-later mt-2 text-lg sm:text-xl leading-snug" />
-          <p className="xmas-rise xmas-later mt-3 text-sm">Thank you for your service this year.</p>
-          <button autoFocus onClick={close} className="mt-4 min-h-11 w-full rounded-lg bg-[#14213d] px-4 py-2 font-semibold text-[#f4e3b5] hover:bg-[#1f3058]">
-            Amen
-          </button>
-        </div>
-      </div>
-    </div>
+    <Suspense fallback={null}>
+      <CinematicGreeting name={name} year={newYear()} midnight={mode === 'midnight'} onClose={close} />
+    </Suspense>
   );
 };
