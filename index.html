@@ -5,10 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Home-screen install details; the festive set is used from 1 Dec to 6 Jan.
+      (function () {
+        var d = new Date(), m = d.getMonth(), festive = m === 11 || (m === 0 && d.getDate() <= 6);
+        var tag = festive ? '-xmas' : '';
+        window.__festive = festive;
+        [['manifest', '/manifest' + tag + '.webmanifest'], ['apple-touch-icon', '/apple-touch-icon' + tag + '.png']].forEach(function (l) {
+          var el = document.createElement('link'); el.rel = l[0]; el.href = l[1]; document.head.appendChild(el);
+        });
+        if (festive) {
+          document.querySelector('link[rel="icon"]').href = '/icon-xmas.svg';
+          document.querySelector('meta[name="theme-color"]').content = '#03110f';
+        }
+      })();
+    </script>
     <title>Rehoboth Clinic HMS</title>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Festive opening: shown once when the app is opened, fades out by itself (CSS only). -->
+    <div id="xsplash" aria-hidden="true">
+      <style>
+        #xsplash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(80% 55% at 50% 38%,#0f5238,#03110f 100%);color:#f4e3b5;font:italic 600 clamp(26px,7vmin,40px)/1.2 Georgia,serif;animation:xs-out .5s ease 2.6s forwards;cursor:pointer}
+        #xsplash svg{width:clamp(180px,44vmin,260px);height:auto;overflow:visible}
+        #xsplash .pulse{stroke-dasharray:1 1;stroke-dashoffset:1;animation:xs-draw .9s ease .2s forwards}
+        #xsplash .hat{transform-box:view-box;transform-origin:372px 140px;animation:xs-drop .9s cubic-bezier(.3,1.5,.5,1) .7s both,xs-sway .9s ease-in-out 1.6s 2 alternate}
+        #xsplash .pom{transform-box:fill-box;transform-origin:center;animation:xs-pom .45s ease-in-out 1.6s 4 alternate}
+        #xsplash p{margin:0;animation:xs-rise .7s ease 1.2s both}
+        #xsplash i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:xs-snow 3.2s linear both}
+        @keyframes xs-draw{to{stroke-dashoffset:0}}
+        @keyframes xs-drop{from{opacity:0;transform:translateY(-260px) rotate(-30deg)}to{opacity:1;transform:none}}
+        @keyframes xs-sway{to{transform:rotate(6deg)}}
+        @keyframes xs-pom{to{transform:translate(4px,10px)}}
+        @keyframes xs-rise{from{opacity:0;transform:translateY(14px)}}
+        @keyframes xs-snow{to{transform:translate3d(12px,75vh,0)}}
+        @keyframes xs-out{to{opacity:0;visibility:hidden}}
+        @media (prefers-reduced-motion:reduce){#xsplash *{animation:none!important}#xsplash .pulse{stroke-dashoffset:0}#xsplash i{display:none}#xsplash{animation-delay:1s}}
+        @media print{#xsplash{display:none}}
+      </style>
+      <i style="left:8%"></i><i style="left:21%;animation-delay:.5s"></i><i style="left:37%;animation-delay:.2s"></i><i style="left:52%;animation-delay:.9s"></i><i style="left:66%;animation-delay:.35s"></i><i style="left:80%;animation-delay:.7s"></i><i style="left:92%;animation-delay:.1s"></i>
+      <svg viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="115" fill="#141d31" stroke="#e9c877" stroke-opacity=".5" stroke-width="4"/>
+        <rect x="64" y="64" width="384" height="384" rx="85" fill="#fff"/>
+        <path class="pulse" pathLength="1" d="M100 256H180L210 160L260 380L300 190L330 256H412" fill="none" stroke="#0d9488" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="hat"><g transform="translate(372 118) rotate(24)">
+          <path d="M-92 22C-78-62-20-118 34-104C82-92 104-48 112 6L82 14C72-28 54-46 40-40C58-12 70 8 84 22Z" fill="#d42a2a"/>
+          <path d="M40-40C58-12 70 8 84 22L40 26C46 2 46-20 40-40Z" fill="#a81d1d"/>
+          <rect x="-108" y="10" width="206" height="44" rx="22" fill="#fff" stroke="#d9e2ea" stroke-width="5"/>
+          <circle class="pom" cx="102" cy="16" r="30" fill="#fff" stroke="#d9e2ea" stroke-width="5"/>
+        </g></g>
+      </svg>
+      <p>Merry Christmas</p>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('xsplash'), seen = false;
+        try { seen = sessionStorage.getItem('hms.splash') === '1'; sessionStorage.setItem('hms.splash', '1'); } catch (e) {}
+        if (!window.__festive || seen) { el.remove(); return; }
+        el.onclick = function () { el.remove(); };
+        setTimeout(function () { el.remove(); }, 3200);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

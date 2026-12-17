@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "Rehoboth Clinic HMS",
+  "short_name": "Rehoboth",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#03110f",
+  "theme_color": "#03110f",
+  "icons": [
+    {
+      "src": "/icon-xmas-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-xmas-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-xmas-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
