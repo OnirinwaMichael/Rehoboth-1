@@ -21,6 +21,7 @@ const timeLeft = (year: number) => {
 /** Full-screen Christmas and New Year opening. `midnight` starts straight at the New Year. */
 const CinematicGreeting = ({ name, year, midnight = false, onClose }: { name: string; year: number; midnight?: boolean; onClose: () => void }) => {
   const sky = useRef<HTMLCanvasElement>(null);
+  const ink = useRef<HTMLCanvasElement>(null);
   const fx = useRef<HTMLCanvasElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [scene, setScene] = useState<Scene>('star');
@@ -28,8 +29,8 @@ const CinematicGreeting = ({ name, year, midnight = false, onClose }: { name: st
   const [countdown, setCountdown] = useState(() => timeLeft(year));
 
   useEffect(() => {
-    if (!sky.current || !fx.current) return;
-    return startCinema(sky.current, fx.current, {
+    if (!sky.current || !ink.current || !fx.current) return;
+    return startCinema(sky.current, ink.current, fx.current, {
       year,
       startAt: midnight ? 9.2 : 0,
       still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -55,6 +56,7 @@ const CinematicGreeting = ({ name, year, midnight = false, onClose }: { name: st
   return (
     <div role="dialog" aria-modal="true" aria-label={`Merry Christmas and Happy New Year ${year}`} className="fixed inset-0 z-[60] bg-[#020a0a] text-[#f6f1df] print:hidden">
       <canvas ref={sky} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+      <canvas ref={ink} aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none opacity-0" />
       <canvas ref={fx} aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 px-5 text-center pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div aria-live="polite" className="min-h-24 flex flex-col justify-end [text-shadow:0_2px_12px_#000]">

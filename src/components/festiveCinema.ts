@@ -26,12 +26,14 @@ const sprite = (inner: string, outer: string) => {
 
 export function startCinema(
   sky: HTMLCanvasElement,
+  ink: HTMLCanvasElement,
   fx: HTMLCanvasElement,
   options: { year: number; startAt?: number; still?: boolean; onScene: (scene: Scene) => void; onBlessing: () => void },
 ) {
   const g = sky.getContext('2d');
   const f = fx.getContext('2d');
-  if (!g || !f) return () => {};
+  const k = ink.getContext('2d');
+  if (!g || !f || !k) return () => {};
   const glowW = sprite('#fff', 'rgba(255,255,255,.55)');
   const glowG = sprite('#fff', 'rgba(255,196,80,.5)');
   const aur = document.createElement('canvas');
@@ -43,6 +45,7 @@ export function startCinema(
   let scene: Scene | null = null;
   let blessed = false;
   let snow: Flake[] = [], stars: { x: number; y: number; p: number; s: number }[] = [];
+  let born = 0;
   let dots: Dot[] = [], rockets: Rocket[] = [], sparks: Spark[] = [];
 
   const setSize = () => {
@@ -50,20 +53,55 @@ export function startCinema(
     for (const c of [sky, fx]) { c.width = W * d; c.height = H * d; c.getContext('2d')!.setTransform(d, 0, 0, d, 0, 0); }
   };
 
+  type Line = { text: string; font: string; size: number; y: number };
+
+  const layout = (lines: [string, string, number][]) => {
+    const x = document.createElement('canvas').getContext('2d')!;
+    let y = H * 0.27;
+    return lines.map(([text, font, size]): Line => {
+      let s = size;
+      do { x.font = font.replace('#', String(s)); s -= 2; } while (x.measureText(text).width > W * 0.9 && s > 16);
+      const line = { text, font: x.font, size: s, y };
+      y += s * 1.12;
+      return line;
+    });
+  };
+
+  const letter = (x: CanvasRenderingContext2D, line: Line) => {
+    x.font = line.font; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.lineWidth = Math.max(1, line.size * 0.012);
+    x.strokeText(line.text, W / 2, line.y); x.fillText(line.text, W / 2, line.y);
+  };
+
+  // The finished lettering: solid text at the screen's own resolution, so it stays sharp.
+  // It is painted once per scene and faded in as the gold particles arrive.
+  const engrave = (lines: Line[]) => {
+    const d = Math.min(window.devicePixelRatio || 1, 3);
+    ink.width = W * d; ink.height = H * d;
+    k.setTransform(d, 0, 0, d, 0, 0);
+    for (const line of lines) {
+      const fill = k.createLinearGradient(0, line.y - line.size / 2, 0, line.y + line.size / 2);
+      fill.addColorStop(0, '#fffbea'); fill.addColorStop(0.55, '#ffe39a'); fill.addColorStop(1, '#f2bd45');
+      k.fillStyle = k.strokeStyle = fill;
+      k.shadowColor = 'rgba(0,0,0,.75)'; k.shadowBlur = 6 * d; k.shadowOffsetY = 2 * d;
+      letter(k, line);
+      k.shadowColor = 'transparent';
+      letter(k, line);
+    }
+    ink.style.transition = 'none';
+    ink.style.opacity = '0';
+    void ink.offsetWidth;
+    ink.style.transition = options.still ? 'none' : 'opacity .8s ease 1.1s';
+    ink.style.opacity = '1';
+  };
+
   // Points that fill the lettering; particles fly to them.
-  const words = (lines: [string, string, number][]) => {
+  const words = (lines: Line[]) => {
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const x = c.getContext('2d', { willReadFrequently: true })!;
-    x.fillStyle = x.strokeStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    let y = H * 0.27;
-    for (const [text, font, size] of lines) {
-      let s = size;
-      do { x.font = font.replace('#', String(s)); s -= 2; } while (x.measureText(text).width > W * 0.9 && s > 16);
-      x.lineWidth = Math.max(1, s * 0.012);
-      x.strokeText(text, W / 2, y); x.fillText(text, W / 2, y);
-      y += s * 1.12;
-    }
+    x.fillStyle = x.strokeStyle = '#fff';
+    for (const line of lines) letter(x, line);
     const data = x.getImageData(0, 0, W, H).data;
     dotSize = Math.max(H < 500 ? 2 : 3, Math.round(Math.sqrt(W * H) / 300));
     const step = dotSize;
@@ -82,10 +120,13 @@ export function startCinema(
     const script = "400 #px 'Great Vibes', cursive";
     const serif = "600 #px 'Cormorant Garamond', serif";
     const narrow = W < 600;
-    const points = words(next === 'christmas'
+    const lines = layout(next === 'christmas'
       ? (narrow ? [['Merry', script, big * 1.25], ['Christmas', script, big * 1.25]] : [['Merry Christmas', script, big * 1.2]])
       : (narrow ? [['Happy', script, big * 1.2], ['New Year', script, big * 1.2], [String(options.year), serif, big * 1.2]]
         : [['Happy New Year', script, big * 1.1], [String(options.year), serif, big * 1.3]]));
+    const points = words(lines);
+    engrave(lines);
+    born = options.still ? -99 : t;
     while (dots.length < points.length) {
       dots.push({ x: W / 2 + (R() - 0.5) * W * 0.3, y: H * 0.14, vx: (R() - 0.5) * 300, vy: (R() - 0.5) * 300, p: R() * 9, d: 0, tx: null, ty: 0 });
     }
@@ -210,7 +251,10 @@ export function startCinema(
     star(sx, sy, 0.5 + 0.5 * ease);
 
     g.globalCompositeOperation = 'lighter';
-    for (const d of dots) {
+    // Once the solid lettering has faded in, only a few dots remain, as sparkles.
+    const settled = Math.min(1, Math.max(0, (t - born - 1.2) / 0.8));
+    for (let i = 0; i < dots.length; i++) {
+      const d = dots[i];
       if (d.tx != null) {
         if (d.d > 0) d.d -= dt;
         else {
@@ -220,9 +264,10 @@ export function startCinema(
       } else { d.vy += 40 * dt; d.vx *= 0.99; }
       d.x += d.vx * dt; d.y += d.vy * dt;
       if (d.tx == null && d.y > H) continue;
+      if (d.tx != null && settled === 1 && i % 14) continue;
       const tw = Math.sin(t * 3 + d.p), sweep = Math.abs(d.x - (((t * 0.45) % 1.6) - 0.3) * W) < 22;
       if (sweep || tw > 0.93) { const z = tw > 0.93 ? 12 : 6.5; g.globalAlpha = 1; g.drawImage(glowW, d.x - z / 2, d.y - z / 2, z, z); }
-      else { g.globalAlpha = d.tx == null ? 0.2 : 0.9; g.fillStyle = d.p > 4.5 ? '#ffe9ae' : '#f2c14e'; g.fillRect(d.x - dotSize / 2, d.y - dotSize / 2, dotSize + 0.4, dotSize + 0.4); }
+      else { g.globalAlpha = d.tx == null ? 0.2 : 0.9 * (1 - settled); g.fillStyle = d.p > 4.5 ? '#ffe9ae' : '#f2c14e'; g.fillRect(d.x - dotSize / 2, d.y - dotSize / 2, dotSize + 0.4, dotSize + 0.4); }
     }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     town();
