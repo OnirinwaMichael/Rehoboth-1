@@ -11,6 +11,7 @@ import { SystemClock } from './components/SystemClock';
 import { TimeFormatSync } from './components/TimeFormatSync';
 import { IdleLogout } from './components/IdleLogout';
 import { ChristmasBanner, ChristmasPopup } from './components/Christmas';
+import { FestiveBackdrop } from './components/FestiveBackdrop';
 import { isFestiveSeason } from './lib/season';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { usePendingBillsAlert } from './lib/usePendingBillsAlert';
@@ -86,8 +87,11 @@ const menuItems = [
 { icon: ShieldCheck, label: 'Staff Management', role: ['CMD'], color: 'text-slate-300 bg-slate-700', group: 'Administration' },
 { icon: History, label: 'Audit Logs', role: ['CMD'], color: 'text-slate-300 bg-slate-700', group: 'Administration' },
 ];
+const festive = isFestiveSeason();
+
 return (
-<div className="min-h-dvh bg-slate-50 flex relative">
+<div className={cn("min-h-dvh flex relative", festive ? "festive-app" : "bg-slate-50")}>
+      {festive && <FestiveBackdrop />}
 {/* Mobile drawer backdrop */}
 {isMobileNavOpen && (
 <div
@@ -98,7 +102,7 @@ aria-hidden="true"
 )}
 {/* Sidebar: slide-in drawer on phones/tablets, sticky column on desktop */}
 <aside className={cn(
-"bg-slate-900 text-white flex flex-col h-dvh z-50 transition-all duration-300 pt-safe pb-safe",
+"festive-side bg-slate-900 text-white flex flex-col h-dvh z-50 transition-all duration-300 pt-safe pb-safe",
 "fixed inset-y-0 left-0 w-72 max-w-[85vw] shadow-2xl",
 isMobileNavOpen ? "translate-x-0" : "-translate-x-full",
 )}>
@@ -177,7 +181,7 @@ className="w-full flex items-center gap-4 p-3 min-h-12 rounded-xl hover:bg-red-9
 </aside>
 {/* Main Content */}
 <main className="flex-1 min-w-0 h-dvh flex flex-col overflow-hidden">
-<header className="h-14 sm:h-16 bg-white/95 backdrop-blur border-b border-slate-200 flex items-center justify-between gap-3 px-3 sm:px-6 lg:px-8 shrink-0 sticky top-0 z-30 pt-safe">
+<header className={cn(festive ? "festive-header festive-page" : "bg-white/95 border-slate-200", "h-14 sm:h-16 backdrop-blur border-b flex items-center justify-between gap-3 px-3 sm:px-6 lg:px-8 shrink-0 sticky top-0 z-30 pt-safe")}>
 <div className="flex items-center gap-2 min-w-0">
 <button
 onClick={() => setIsMobileNavOpen(true)}
@@ -211,7 +215,7 @@ user.name.charAt(0)
 </button>
 </div>
 </header>
-<div className="flex-1 min-w-0 overflow-y-auto scroll-thin p-3 sm:p-6 lg:p-8 pb-safe">
+<div className={cn("flex-1 min-w-0 overflow-y-auto scroll-thin p-3 sm:p-6 lg:p-8 pb-safe", festive && "festive-page")}>
 <div className="mx-auto w-full max-w-[1800px]">
 {React.cloneElement(children as React.ReactElement, { currentView, onNavigate: setCurrentView })}
 </div>

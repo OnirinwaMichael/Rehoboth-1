@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { LogIn, Users, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { ChristmasHero, queueChristmasGreeting, clearChristmasGreeting } from './Christmas';
+import { FestiveBackdrop } from './FestiveBackdrop';
 import { isFestiveSeason } from '../lib/season';
 // Unchanged from the original — kept exactly as designed.
 export const ECGLogo = () => {
@@ -77,7 +78,8 @@ setSubmitting(false);
 }
 };
 return (
-<div className={`min-h-dvh flex flex-col items-center justify-center bg-slate-50 p-4 pt-safe pb-safe ${festive ? 'lg:flex-row lg:gap-10 lg:py-6' : ''}`}>
+<div className={`min-h-dvh flex flex-col items-center justify-center p-4 pt-safe pb-safe ${festive ? 'festive-app festive-page lg:flex-row lg:gap-10 lg:py-6' : 'bg-slate-50'}`}>
+{festive && <FestiveBackdrop />}
 {festive && <ChristmasHero className="w-full max-w-md md:max-w-xl mt-0 mb-3 sm:mt-4 sm:mb-6 lg:my-0" />}
 <div className={`w-full max-w-md flex flex-col items-center ${festive ? 'xmas-login-col' : ''}`}>
 <ECGLogo />

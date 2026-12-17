@@ -155,3 +155,52 @@
 @media (max-width: 39.99rem) { .xmas-login-col .ecg-monitor { display: none; } .xmas-login-col > div:first-child { margin-bottom: 0.75rem; } .xmas-login-col h1 { margin-top: 0; font-size: 1.5rem; } }
 /* Short laptop screens: shrink the sign-in column so it fits beside the scene. */
 @media (min-width: 64rem) and (max-height: 56rem) { .xmas-login-col { zoom: 0.82; } }
+
+/* ── Season-only app theme (1 Dec – 6 Jan). Screen only: printing is unchanged. ── */
+.festive-backdrop { display: none; }
+
+@media screen {
+  .festive-app { isolation: isolate; background: #0a3326; }
+  .festive-backdrop {
+    display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background:
+      radial-gradient(70% 45% at 15% 8%, rgb(60 255 170 / .16), transparent 70%),
+      radial-gradient(60% 40% at 85% 12%, rgb(40 190 255 / .13), transparent 70%),
+      radial-gradient(50% 35% at 60% 0%, rgb(170 120 255 / .10), transparent 70%),
+      linear-gradient(#03110f 0%, #0a3326 55%, #0f4a33 100%);
+  }
+  .festive-stars { position: absolute; inset: 0 0 35% 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27320%27%20height%3D%27260%27%3E%3Ccircle%20cx%3D%27169%27%20cy%3D%27246%27%20r%3D%270.6%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.64%27/%3E%3Ccircle%20cx%3D%2741%27%20cy%3D%27214%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.47%27/%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%27236%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.27%27/%3E%3Ccircle%20cx%3D%27226%27%20cy%3D%27111%27%20r%3D%270.6%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.30%27/%3E%3Ccircle%20cx%3D%27221%27%20cy%3D%2719%27%20r%3D%271.2%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.32%27/%3E%3Ccircle%20cx%3D%27118%27%20cy%3D%27165%27%20r%3D%271.1%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.82%27/%3E%3Ccircle%20cx%3D%27299%27%20cy%3D%27153%27%20r%3D%270.9%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.84%27/%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%27146%27%20r%3D%271.3%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.42%27/%3E%3Ccircle%20cx%3D%2777%27%20cy%3D%27142%27%20r%3D%270.6%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.44%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2730%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.63%27/%3E%3Ccircle%20cx%3D%27194%27%20cy%3D%2728%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.29%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%27162%27%20r%3D%270.7%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.66%27/%3E%3Ccircle%20cx%3D%27222%27%20cy%3D%27202%27%20r%3D%270.8%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.60%27/%3E%3Ccircle%20cx%3D%27236%27%20cy%3D%2796%27%20r%3D%270.8%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.73%27/%3E%3Ccircle%20cx%3D%27128%27%20cy%3D%2724%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.57%27/%3E%3Ccircle%20cx%3D%27179%27%20cy%3D%27190%27%20r%3D%270.9%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.62%27/%3E%3Ccircle%20cx%3D%2741%27%20cy%3D%2734%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.35%27/%3E%3Ccircle%20cx%3D%27179%27%20cy%3D%2742%27%20r%3D%271.3%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.50%27/%3E%3Ccircle%20cx%3D%2743%27%20cy%3D%27199%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.72%27/%3E%3Ccircle%20cx%3D%27164%27%20cy%3D%2791%27%20r%3D%271.1%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.61%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27208%27%20r%3D%270.9%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.75%27/%3E%3Ccircle%20cx%3D%27142%27%20cy%3D%27125%27%20r%3D%271.1%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.29%27/%3E%3Ccircle%20cx%3D%27162%27%20cy%3D%27169%27%20r%3D%271.0%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.66%27/%3E%3Ccircle%20cx%3D%27232%27%20cy%3D%2776%27%20r%3D%271.1%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.78%27/%3E%3Ccircle%20cx%3D%27181%27%20cy%3D%279%27%20r%3D%271.3%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.46%27/%3E%3Ccircle%20cx%3D%27316%27%20cy%3D%2733%27%20r%3D%270.9%27%20fill%3D%27%23f4e3b5%27%20opacity%3D%270.38%27/%3E%3C/svg%3E"); }
+  .festive-snow { position: absolute; left: 0; right: 0; top: -420px; bottom: 0; will-change: transform; animation: festive-fall 38s linear infinite; }
+  .festive-snow-far { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Ccircle%20cx%3D%27151%27%20cy%3D%2770%27%20r%3D%271.3%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.35%27/%3E%3Ccircle%20cx%3D%27258%27%20cy%3D%2745%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.35%27/%3E%3Ccircle%20cx%3D%27146%27%20cy%3D%2774%27%20r%3D%271.4%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.47%27/%3E%3Ccircle%20cx%3D%27146%27%20cy%3D%27365%27%20r%3D%271.1%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.34%27/%3E%3Ccircle%20cx%3D%27198%27%20cy%3D%27122%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.29%27/%3E%3Ccircle%20cx%3D%27122%27%20cy%3D%27341%27%20r%3D%271.0%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.37%27/%3E%3Ccircle%20cx%3D%27305%27%20cy%3D%2797%27%20r%3D%271.0%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.25%27/%3E%3Ccircle%20cx%3D%27218%27%20cy%3D%27277%27%20r%3D%271.1%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.39%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%27357%27%20r%3D%271.4%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.49%27/%3E%3Ccircle%20cx%3D%27339%27%20cy%3D%27350%27%20r%3D%271.3%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.36%27/%3E%3Ccircle%20cx%3D%27403%27%20cy%3D%27352%27%20r%3D%271.4%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.35%27/%3E%3Ccircle%20cx%3D%27208%27%20cy%3D%27205%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.41%27/%3E%3Ccircle%20cx%3D%2735%27%20cy%3D%27101%27%20r%3D%270.8%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.30%27/%3E%3Ccircle%20cx%3D%2787%27%20cy%3D%2760%27%20r%3D%271.0%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.26%27/%3E%3Ccircle%20cx%3D%274%27%20cy%3D%27294%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.28%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%27318%27%20r%3D%270.8%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.47%27/%3E%3Ccircle%20cx%3D%27318%27%20cy%3D%27196%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.31%27/%3E%3Ccircle%20cx%3D%27181%27%20cy%3D%27312%27%20r%3D%271.1%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.28%27/%3E%3Ccircle%20cx%3D%27253%27%20cy%3D%27242%27%20r%3D%271.1%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.33%27/%3E%3Ccircle%20cx%3D%2777%27%20cy%3D%2756%27%20r%3D%271.3%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.44%27/%3E%3Ccircle%20cx%3D%27249%27%20cy%3D%27358%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.26%27/%3E%3Ccircle%20cx%3D%27274%27%20cy%3D%27189%27%20r%3D%270.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.39%27/%3E%3C/svg%3E"); }
+  .festive-snow-near { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%27392%27%20r%3D%272.4%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.64%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%27360%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.48%27/%3E%3Ccircle%20cx%3D%2789%27%20cy%3D%27186%27%20r%3D%272.7%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.49%27/%3E%3Ccircle%20cx%3D%27402%27%20cy%3D%27261%27%20r%3D%272.2%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.38%27/%3E%3Ccircle%20cx%3D%27407%27%20cy%3D%27392%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.58%27/%3E%3Ccircle%20cx%3D%27209%27%20cy%3D%27382%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.37%27/%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27186%27%20r%3D%272.7%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.65%27/%3E%3Ccircle%20cx%3D%27408%27%20cy%3D%27147%27%20r%3D%272.4%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.37%27/%3E%3Ccircle%20cx%3D%27313%27%20cy%3D%27180%27%20r%3D%272.3%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.63%27/%3E%3Ccircle%20cx%3D%27182%27%20cy%3D%27190%27%20r%3D%271.9%27%20fill%3D%27%23ffffff%27%20opacity%3D%270.34%27/%3E%3C/svg%3E"); animation-duration: 22s; }
+  .festive-village { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(90px, 18vh, 170px); }
+
+  /* Text that sits straight on the backdrop turns light. Anything on its own
+     surface (card, table, dialog) keeps the normal dark text. */
+  .festive-page { color: #eef8f2; }
+  .festive-page :is(.text-slate-900, .text-slate-800, .text-slate-700, .text-gray-900, .text-gray-800, .text-gray-700):not(:is([class^="bg-"], [class*=" bg-"], table, .xmas-panel), :is([class^="bg-"], [class*=" bg-"], table, .xmas-panel) *) { color: #f4fbf6; }
+  .festive-page :is(.text-slate-600, .text-slate-500, .text-slate-400, .text-gray-600, .text-gray-500, .text-gray-400):not(:is([class^="bg-"], [class*=" bg-"], table, .xmas-panel), :is([class^="bg-"], [class*=" bg-"], table, .xmas-panel) *) { color: #c4ddd0; }
+  .festive-page :is([class*="text-blue-"], [class*="text-emerald-"], [class*="text-indigo-"]):not(:is([class^="bg-"], [class*=" bg-"], table, .xmas-panel), :is([class^="bg-"], [class*=" bg-"], table, .xmas-panel) *) { color: #f4e3b5; }
+  .festive-page .xmas-panel { box-shadow: 0 0 0 1px rgb(233 200 119 / .55), 0 18px 40px rgb(0 0 0 / .35); }
+
+  /* Fields with no background of their own would be unreadable on green. */
+  .festive-page :is(input:not([type="checkbox"], [type="radio"]), select, textarea):not([class*=" bg-"], [class^="bg-"]) { background-color: #fff; color: #0f172a; }
+
+  .festive-header { background: rgb(3 17 15 / .84); border-color: rgb(233 200 119 / .35); }
+  .festive-header [class*="hover:bg-slate-100"]:hover { background: rgb(255 255 255 / .12); }
+
+  .festive-side { --color-slate-900: #04201a; --color-slate-800: #0f4a33; --color-slate-700: #1d6a4b; border-right: 1px solid rgb(233 200 119 / .35); }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .festive-snow { animation: none; }
+}
+
+@keyframes festive-fall { to { transform: translate3d(0, 420px, 0); } }
+
+/* Base layer, so explicit colour classes on these surfaces still win. */
+@layer base {
+  @media screen {
+    .festive-page :where([class^="bg-"], [class*=" bg-"], table, input, select, textarea) { color: #0f172a; }
+  }
+}

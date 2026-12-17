@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { toast } from 'sonner';
 import { Lock } from 'lucide-react';
+import { isFestiveSeason } from '../lib/season';
+import { FestiveBackdrop } from './FestiveBackdrop';
 // Shown when user.mustChangePassword is true (set on every invited
 // staff account). Replaces the old shared-default-password pattern —
 // staff set their own password via Supabase's invite email, and this
@@ -37,7 +39,8 @@ setSubmitting(false);
 }
 };
 return (
-<div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+<div className={`min-h-screen flex items-center justify-center p-4 ${isFestiveSeason() ? 'festive-app' : 'bg-slate-50'}`}>
+{isFestiveSeason() && <FestiveBackdrop />}
 <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-xl p-8 space-y-6 max-w-sm w-full border border-slate-100">
 <div className="text-center space-y-2">
 <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
