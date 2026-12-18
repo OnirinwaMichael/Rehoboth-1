@@ -91,8 +91,8 @@ const LogItem = memo(({ log, staffName }: { log: AuditLog, staffName: string }) 
 <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
 <div className="flex justify-between items-start">
 <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">{log.action}</span>
-<span className="text-xs text-slate-500">
-{log.timestamp ? <Time value={log.timestamp} pattern="HH:mm:ss" /> : '...'}
+<span className="text-xs text-slate-500 text-right shrink-0 ml-3">
+{log.timestamp ? <Time value={log.timestamp} pattern="EEE, d MMM yyyy, HH:mm:ss" /> : '...'}
 </span>
 </div>
 <p className="text-xs text-slate-700 font-medium">{log.details}</p>
